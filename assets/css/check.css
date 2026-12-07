@@ -862,8 +862,7 @@ td .fix-cell { color: var(--ink-2); font-size: 12.5px; line-height: 1.6; }
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    break-inside: auto;
     animation: none;
   }
   .report + .report { break-before: page; page-break-before: always; }

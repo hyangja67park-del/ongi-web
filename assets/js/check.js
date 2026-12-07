@@ -446,7 +446,7 @@
   }
 
   function tableHtml(items, isCro) {
-    var html = '<details class="checklist"><summary><span>전체 항목 ' + items.length + "개 보기</span></summary><div class=\"table-wrap\"><table class=\"check ' + (isCro ? 'cro' : 'seo') + '\">" +
+    var html = '<details class="checklist"><summary><span>전체 항목 ' + items.length + '개 보기</span></summary><div class="table-wrap"><table class="check ' + (isCro ? "cro" : "seo") + '">' +
       (isCro ? "<thead><tr><th>영역</th><th>항목</th><th>응답</th><th>점수</th></tr></thead><tbody>"
         : "<thead><tr><th>상태</th><th>항목</th><th>확인 결과</th><th>수리 방법</th></tr></thead><tbody>");
     var lastGroup = "";
@@ -576,7 +576,7 @@
       '<div class="block"><div class="block-head"><h3>가장 먼저 고칠 3가지</h3><p>점수를 가장 많이 잃은 항목입니다</p></div>' + fixHtml + "</div>" +
       '<div class="block"><div class="block-head"><h3>영역별 점수</h3></div>' + areaBars(groups) + "</div>" +
       (wins.length ? '<div class="block"><div class="block-head"><h3>이미 잘 되어 있는 것</h3></div><div class="wins">' +
-        wins.map(function (w) { return '<span class="win-chip">✓ ' + esc(cut(w.label, 34)) + "</span>"; }).join("") + "</div></div>" : "") +
+        wins.map(function (w) { return '<span class="win-chip">✓ ' + esc(cut(w.label, 64)) + "</span>"; }).join("") + "</div></div>" : "") +
       '<div class="block">' + tableHtml(res.items, true) + "</div>" +
       "</div>" + actionsHtml("cro") + "</article>";
 
