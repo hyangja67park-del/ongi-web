@@ -446,7 +446,7 @@
   }
 
   function tableHtml(items, isCro) {
-    var html = '<details class="checklist"><summary><span>전체 항목 ' + items.length + "개 보기</span></summary><div class=\"table-wrap\"><table class=\"check\">" +
+    var html = '<details class="checklist"><summary><span>전체 항목 ' + items.length + "개 보기</span></summary><div class=\"table-wrap\"><table class=\"check ' + (isCro ? 'cro' : 'seo') + '\">" +
       (isCro ? "<thead><tr><th>영역</th><th>항목</th><th>응답</th><th>점수</th></tr></thead><tbody>"
         : "<thead><tr><th>상태</th><th>항목</th><th>확인 결과</th><th>수리 방법</th></tr></thead><tbody>");
     var lastGroup = "";

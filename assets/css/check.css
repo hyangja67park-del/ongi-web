@@ -680,8 +680,16 @@ kbd {
 table.check {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 13.5px;
 }
+table.check.seo th:nth-child(1), table.check.seo td:nth-child(1) { width: 46px; }
+table.check.seo th:nth-child(2), table.check.seo td:nth-child(2) { width: 26%; }
+table.check.seo th:nth-child(3), table.check.seo td:nth-child(3) { width: 27%; }
+table.check.cro th:nth-child(1), table.check.cro td:nth-child(1) { width: 19%; }
+table.check.cro th:nth-child(3), table.check.cro td:nth-child(3) { width: 13%; }
+table.check.cro th:nth-child(4), table.check.cro td:nth-child(4) { width: 13%; }
+table.check td[colspan] { width: auto !important; }
 table.check th, table.check td {
   text-align: left;
   padding: 10px 14px;
@@ -863,6 +871,9 @@ td .fix-cell { color: var(--ink-2); font-size: 12.5px; line-height: 1.6; }
   .report-body { padding: 5mm 0 0; }
   .report-actions { display: none !important; }
   .checklist { border-color: #bbb; }
+  .table-wrap { overflow: visible; }
+  table.check { font-size: 8.6pt; }
+  table.check th, table.check td { padding: 2.2mm 2mm; }
   .checklist > summary { display: none; }
   .checklist .table-wrap { display: block !important; }
   details.checklist:not([open]) > .table-wrap { display: block !important; }
