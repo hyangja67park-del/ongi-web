@@ -479,12 +479,6 @@
       '<span class="status" aria-live="polite"></span></div>';
   }
 
-  function ctaMini() {
-    return '<div class="report-actions no-print" style="border-top:0;background:transparent;padding-top:0">' +
-      '<a class="btn btn-primary btn-sm" href="tel:+821024990516">무료 정밀 진단 문의 · 010-2499-0516</a>' +
-      '<a class="btn btn-ghost btn-sm" href="sms:01024990516">문자로 주소 보내기</a></div>';
-  }
-
   function renderSeo(res) {
     var el = $("#result-seo");
     var meta = [];
@@ -507,7 +501,7 @@
       wins +
       '<div class="block"><div class="block-head"><h3>영역별 점수</h3></div>' + areaBars(res.groups) + "</div>" +
       '<div class="block">' + tableHtml(res.items, false) + "</div>" +
-      "</div>" + actionsHtml("seo") + "</article>" + ctaMini();
+      "</div>" + actionsHtml("seo") + "</article>";
 
     animateRing(el);
     el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -584,7 +578,7 @@
       (wins.length ? '<div class="block"><div class="block-head"><h3>이미 잘 되어 있는 것</h3></div><div class="wins">' +
         wins.map(function (w) { return '<span class="win-chip">✓ ' + esc(cut(w.label, 34)) + "</span>"; }).join("") + "</div></div>" : "") +
       '<div class="block">' + tableHtml(res.items, true) + "</div>" +
-      "</div>" + actionsHtml("cro") + "</article>" + ctaMini();
+      "</div>" + actionsHtml("cro") + "</article>";
 
     animateRing(el);
     el.scrollIntoView({ behavior: "smooth", block: "start" });

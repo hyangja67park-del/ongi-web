@@ -16,7 +16,7 @@
   --serif:"OngiSerif","Noto Serif KR","Nanum Myeongjo",Batang,serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:#e7e1d8;color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#e7e1d8;color:var(--ink);font-family:var(--sans);font-size:12.5px;line-height:1.58;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 table{border-collapse:collapse;width:100%}
 
@@ -30,60 +30,63 @@ table{border-collapse:collapse;width:100%}
 .toolbar .hint{color:#b9aea3;font-size:11.5px}
 
 /* sheet */
-.sheet{width:210mm;min-height:297mm;margin:22px auto;padding:15mm 15mm 13mm;background:var(--paper);box-shadow:0 10px 40px -18px rgba(0,0,0,.45);position:relative;display:flex;flex-direction:column}
+.sheet{width:210mm;min-height:297mm;margin:22px auto;padding:13mm 14mm 11mm;background:var(--paper);box-shadow:0 10px 40px -18px rgba(0,0,0,.45);position:relative;display:flex;flex-direction:column}
 .sheet + .sheet{page-break-before:always}
-.rep-head{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:6mm;border-bottom:1.5px solid var(--ink)}
-.brandline{display:flex;align-items:center;gap:9px}
-.brandline svg{width:30px;height:30px}
-.brandline b{font-size:15px;letter-spacing:-.03em}
-.brandline span{display:block;font-size:7.5px;letter-spacing:.18em;color:var(--muted2)}
+.rep-head{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:4.5mm;border-bottom:1.5px solid var(--ink)}
+.brandline{display:flex;align-items:center;gap:8px}
+.brandline svg{width:26px;height:26px}
+.brandline b{font-size:13.5px;letter-spacing:-.03em}
+.brandline span{display:block;font-size:7px;letter-spacing:.18em;color:var(--muted2)}
 .rep-doc{text-align:right}
-.rep-doc p{font-family:var(--serif);font-size:15px;letter-spacing:-.02em}
-.rep-doc span{font-size:8px;letter-spacing:.16em;color:var(--muted2);text-transform:uppercase}
+.rep-doc p{font-family:var(--serif);font-size:13.5px;letter-spacing:-.02em}
+.rep-doc span{font-size:7.5px;letter-spacing:.16em;color:var(--muted2);text-transform:uppercase}
 
-.rep-title{padding:9mm 0 6mm}
-.kicker{font-size:8.5px;letter-spacing:.24em;color:var(--terra);font-weight:700;margin-bottom:3mm}
-.rep-title h1{font-family:var(--serif);font-size:27px;line-height:1.3;letter-spacing:-.035em;font-weight:600}
+.rep-title{padding:7mm 0 4.5mm}
+.kicker{font-size:8px;letter-spacing:.24em;color:var(--terra);font-weight:700;margin-bottom:2.4mm}
+.rep-title h1{font-family:var(--serif);font-size:25px;line-height:1.3;letter-spacing:-.035em;font-weight:600}
 .rep-title h1 em{font-style:normal;color:var(--terra)}
-.rep-title .sub{margin-top:2.5mm;font-size:11.5px;color:var(--muted)}
+.rep-title .sub{margin-top:2mm;font-size:10.5px;color:var(--muted)}
+.rep-title .sub strong{color:var(--ink2)}
 
-.meta th,.meta td{border:1px solid var(--line);padding:2.4mm 3mm;text-align:left;vertical-align:top;font-size:11px}
-.meta th{background:var(--ivory2);font-weight:600;color:var(--ink2);width:18mm;white-space:nowrap}
+.meta th,.meta td{border:1px solid var(--line);padding:2mm 2.6mm;text-align:left;vertical-align:top;font-size:10.5px}
+.meta th{background:var(--ivory2);font-weight:600;color:var(--ink2);width:17mm;white-space:nowrap}
 .meta td{width:auto}
 
 /* scores */
-.scores{display:flex;gap:6mm;margin:7mm 0 0;align-items:stretch}
-.total{flex:0 0 46mm;border:1.5px solid var(--ink);border-radius:3mm;padding:4mm;display:flex;flex-direction:column;justify-content:center;text-align:center}
-.total span{font-size:9px;letter-spacing:.16em;color:var(--muted)}
-.total strong{font-family:var(--serif);font-size:40px;line-height:1.05;letter-spacing:-.05em}
-.total em{font-style:normal;font-size:10px;color:var(--muted2)}
-.total b{display:inline-block;margin:2mm auto 0;font-size:10px;font-weight:700;color:var(--terra2);background:var(--terra-soft);border-radius:99px;padding:.6mm 3mm}
-.score-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3mm 4mm}
-.score-card{border:1px solid var(--line);border-radius:2.5mm;padding:3mm 3.4mm}
+.scores{display:flex;gap:5mm;margin:5.5mm 0 0;align-items:stretch}
+.total{flex:0 0 42mm;border:1.5px solid var(--ink);border-radius:3mm;padding:3.5mm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.total span{font-size:8px;letter-spacing:.16em;color:var(--muted)}
+.total strong{font-family:var(--serif);font-size:36px;line-height:1.05;letter-spacing:-.05em}
+.total em{font-style:normal;font-size:9px;color:var(--muted2)}
+.total b{display:inline-block;margin:1.6mm auto 0;font-size:9.5px;font-weight:700;color:var(--terra2);background:var(--terra-soft);border-radius:99px;padding:.5mm 2.6mm}
+.score-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 3.4mm}
+.score-card{border:1px solid var(--line);border-radius:2.5mm;padding:2.6mm 3mm}
 .sc-top{display:flex;justify-content:space-between;align-items:baseline}
-.sc-top span{font-weight:700;font-size:11.5px}
-.sc-top small{font-size:8.5px;color:var(--muted2);letter-spacing:.04em}
-.sc-num{display:flex;align-items:baseline;gap:1mm;margin-top:1mm}
-.sc-num strong{font-family:var(--serif);font-size:22px;line-height:1.1;letter-spacing:-.04em}
-.sc-num em{font-style:normal;font-size:9px;color:var(--muted2)}
-.sc-bar{height:1.4mm;background:var(--ivory2);border-radius:99px;margin-top:1.6mm;overflow:hidden}
+.sc-top span{font-weight:700;font-size:11px}
+.sc-top small{font-size:8px;color:var(--muted2);letter-spacing:.04em}
+.sc-num{display:flex;align-items:baseline;gap:1mm;margin-top:.6mm}
+.sc-num strong{font-family:var(--serif);font-size:20px;line-height:1.1;letter-spacing:-.04em}
+.sc-num em{font-style:normal;font-size:8.5px;color:var(--muted2)}
+.sc-bar{height:1.3mm;background:var(--ivory2);border-radius:99px;margin-top:1.4mm;overflow:hidden}
 .sc-bar i{display:block;height:100%;background:var(--terra);border-radius:99px}
 .sc-bar i.g{background:var(--sage)}.sc-bar i.m{background:var(--gold)}
-.score-card p{margin-top:1.8mm;font-size:9.5px;color:var(--muted);line-height:1.5}
+.score-card p{margin-top:1.4mm;font-size:9px;color:var(--muted);line-height:1.45}
 
 /* verdict */
-.verdict{margin-top:6mm;background:var(--ivory);border-left:1.2mm solid var(--terra);padding:4mm 5mm;border-radius:0 2mm 2mm 0}
-.verdict h3{font-size:10px;letter-spacing:.14em;color:var(--terra2);margin-bottom:1.5mm}
-.verdict p{font-family:var(--serif);font-size:14px;line-height:1.6;letter-spacing:-.02em}
+.verdict{margin-top:5mm;background:var(--ivory);border-left:1.1mm solid var(--terra);padding:3.4mm 4.4mm;border-radius:0 2mm 2mm 0}
+.verdict h3{font-size:8.5px;letter-spacing:.14em;color:var(--terra2);margin-bottom:1.2mm}
+.verdict p{font-family:var(--serif);font-size:13px;line-height:1.58;letter-spacing:-.02em}
 
-.section{margin-top:7mm}
-.sec-head{display:flex;align-items:baseline;gap:3mm;padding-bottom:1.8mm;border-bottom:1.5px solid var(--ink);margin-bottom:3mm}
-.sec-head h2{font-family:var(--serif);font-size:15px;letter-spacing:-.02em}
-.sec-head span{font-size:8px;letter-spacing:.18em;color:var(--muted2);text-transform:uppercase}
-.sec-head .right{margin-left:auto;font-size:9px;color:var(--muted2)}
+.section{margin-top:4.5mm}
+.sec-head{display:flex;align-items:baseline;gap:3mm;padding-bottom:1.6mm;border-bottom:1.5px solid var(--ink);margin-bottom:2.2mm}
+.sec-head h2{font-family:var(--serif);font-size:14px;letter-spacing:-.02em}
+.sec-head span{font-size:7.5px;letter-spacing:.18em;color:var(--muted2);text-transform:uppercase}
+.sec-head .right{margin-left:auto;font-size:8.5px;color:var(--muted2)}
 
-.tbl th,.tbl td{border:1px solid var(--line);padding:2.2mm 2.8mm;vertical-align:top;font-size:10.5px;line-height:1.55}
-.tbl thead th{background:var(--ink);color:#fff;font-weight:600;font-size:9.5px;letter-spacing:.04em;text-align:left}
+.tbl{table-layout:fixed}
+.tbl th,.tbl td{border:1px solid var(--line);padding:1.62mm 2.4mm;vertical-align:top;font-size:9.8px;line-height:1.5;overflow-wrap:break-word}
+.tbl td .fill{max-width:100%}
+.tbl thead th{background:var(--ink);color:#fff;font-weight:600;font-size:8.8px;letter-spacing:.04em;text-align:left}
 .tbl tbody th{background:var(--ivory2);font-weight:600;text-align:left;white-space:nowrap}
 .tbl .c{text-align:center}
 .tbl .now{color:var(--muted)}
@@ -92,59 +95,64 @@ table{border-collapse:collapse;width:100%}
 .tbl .bad{color:var(--terra);font-weight:700}
 .tbl tr.total-row td{background:var(--ivory);font-weight:600}
 
-.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
-.win{border:1px solid var(--line);border-radius:2.5mm;padding:3mm 3.4mm}
-.win b{display:block;font-size:10.5px;margin-bottom:1mm}
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6mm}
+.win{border:1px solid var(--line);border-radius:2.5mm;padding:2.6mm 3mm}
+.win b{display:block;font-size:10px;margin-bottom:.8mm}
 .win b::before{content:"✓ ";color:var(--sage)}
-.win p{font-size:9.5px;color:var(--muted);line-height:1.55}
+.win p{font-size:8.9px;color:var(--muted);line-height:1.5}
 
 /* copy before/after */
-.copy-table td{font-size:10.5px}
-.copy-table .lbl{width:22mm;background:var(--ivory2);font-weight:600}
-.copy-table .before{color:var(--muted);background:#fdfbf9;width:52mm}
+.copy-table td{font-size:9.8px}
+.copy-table .lbl{width:20mm;background:var(--ivory2);font-weight:600}
+.copy-table .before{color:var(--muted);background:#fdfbf9;width:50mm}
 .copy-table .after{background:#f4f8f4}
-.copy-table .why{font-size:9.5px;color:var(--muted)}
-.del{text-decoration:line-through;text-decoration-color:#d8b6a8}
+.copy-table .why{font-size:9px;color:var(--muted)}
 
 /* quote */
-.quote{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.quote{display:grid;grid-template-columns:repeat(3,1fr);gap:2.8mm}
 .pkg{border:1px solid var(--line);border-radius:2.5mm;overflow:hidden}
-.pkg header{background:var(--ivory2);padding:2.6mm 3.2mm;border-bottom:1px solid var(--line)}
-.pkg header b{font-size:11px}
-.pkg header span{display:block;font-size:8.5px;color:var(--muted2)}
-.pkg .body{padding:3mm 3.2mm}
-.pkg ul{margin:0;padding-left:4mm;font-size:9.5px;color:var(--ink2)}
-.pkg li{margin:1mm 0}
-.pkg .price{margin-top:2.5mm;padding-top:2mm;border-top:1px dashed var(--line);font-family:var(--serif);font-size:14px}
-.pkg .price small{font-family:var(--sans);font-size:8.5px;color:var(--muted2)}
+.pkg header{background:var(--ivory2);padding:2.2mm 3mm;border-bottom:1px solid var(--line)}
+.pkg header b{font-size:10.5px}
+.pkg header span{display:block;font-size:8px;color:var(--muted2)}
+.pkg .body{padding:2.6mm 3mm}
+.pkg ul{margin:0;padding-left:3.6mm;font-size:9.2px;color:var(--ink2)}
+.pkg li{margin:.8mm 0}
+.pkg .price{margin-top:2mm;padding-top:1.8mm;border-top:1px dashed var(--line);font-family:var(--serif);font-size:13px}
+.pkg .price small{font-family:var(--sans);font-size:8px;color:var(--muted2)}
 .pkg.recommend{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra)}
 .pkg.recommend header{background:var(--terra-soft)}
 
+.fx3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.fx{border-top:1.5px solid var(--terra);padding-top:2mm;display:flex;gap:2.4mm}
+.fx b{font-family:var(--serif);font-size:16px;line-height:1;color:var(--terra)}
+.fx strong{display:block;font-size:10px}
+.fx p{font-size:9px;color:var(--muted);margin-top:.6mm;line-height:1.5}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;counter-reset:step}
-.step{border-top:1.5px solid var(--terra);padding-top:2.4mm}
-.step::before{counter-increment:step;content:"STEP " counter(step,decimal-leading-zero);font-size:8px;letter-spacing:.16em;color:var(--terra)}
-.step b{display:block;margin-top:1mm;font-size:11px}
-.step p{font-size:9.5px;color:var(--muted);margin-top:.8mm}
+.step{border-top:1.5px solid var(--terra);padding-top:2.2mm}
+.step::before{counter-increment:step;content:"STEP " counter(step,decimal-leading-zero);font-size:7.5px;letter-spacing:.16em;color:var(--terra)}
+.step b{display:block;margin-top:.8mm;font-size:10.5px}
+.step p{font-size:9.2px;color:var(--muted);margin-top:.6mm}
 
-.sign{margin-top:auto;padding-top:8mm;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
-.sign .note{font-size:9px;color:var(--muted2);line-height:1.6;max-width:110mm}
+.sign{margin-top:auto;padding-top:7mm;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
+.sign .note{font-size:8.5px;color:var(--muted2);line-height:1.6;max-width:110mm}
 .sign .who{text-align:right}
-.sign .who b{font-family:var(--serif);font-size:14px}
-.sign .who span{display:block;font-size:9px;color:var(--muted)}
-.foot{margin-top:5mm;padding-top:2.5mm;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:8px;color:var(--muted2);letter-spacing:.04em}
+.sign .who b{font-family:var(--serif);font-size:13px}
+.sign .who span{display:block;font-size:8.5px;color:var(--muted)}
+.foot{margin-top:4mm;padding-top:2mm;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:7.5px;color:var(--muted2);letter-spacing:.04em}
 
 /* editable */
-.fill{display:inline-block;min-width:8mm;border-bottom:1px dashed #c9bfb4;outline:none;padding:0 .6mm;transition:background .15s,border-color .15s}
+.fill{display:inline-block;min-width:8mm;border-bottom:1px dashed #c9bfb4;outline:none;padding:0 .5mm;transition:background .15s,border-color .15s}
 .fill:focus{background:#fff6ec;border-bottom-color:var(--terra)}
 .fill:empty::before{content:attr(data-ph);color:#b9aea3}
-.fill.block{display:block;min-height:1.6em}
-.num{min-width:12mm;text-align:center}
+.fill.block{display:block;min-height:1.5em}
+td.fill{display:table-cell}
+.num{min-width:11mm;text-align:center}
 
 @media print{
   @page{size:A4;margin:0}
   body{background:#fff}
   .toolbar{display:none!important}
-  .sheet{margin:0;box-shadow:none;width:210mm;min-height:296mm;padding:14mm 15mm 12mm;page-break-after:always}
+  .sheet{margin:0;box-shadow:none;width:210mm;min-height:296mm;padding:12mm 14mm 10mm;page-break-after:always}
   .sheet:last-of-type{page-break-after:auto}
   .fill{border-bottom-color:transparent;background:transparent!important}
   .fill:empty::before{color:#b9aea3}
@@ -162,7 +170,7 @@ table{border-collapse:collapse;width:100%}
 
 <div class="toolbar">
   <strong>정밀 진단 리포트 양식</strong>
-  <span class="hint">빈칸을 눌러 채우세요 · 인쇄하면 A4 3장</span>
+  <span class="hint">빈칸을 눌러 채우세요 · 인쇄하면 A4 4장</span>
   <span class="grow"></span>
   <button type="button" id="sample">예시 채우기</button>
   <button type="button" id="reset">빈 양식</button>
@@ -256,27 +264,20 @@ table{border-collapse:collapse;width:100%}
     </div>
   </div>
 
-  <div class="section">
-    <div class="sec-head"><h2>가장 급한 수리 5가지</h2><span>Priority</span><span class="right">위에서부터 하나씩</span></div>
-    <table class="tbl">
-      <thead>
-        <tr><th style="width:9mm" class="c">순위</th><th style="width:34mm">항목</th><th style="width:36mm">지금 상태</th><th>수리 방법</th><th style="width:34mm">기대 효과</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="c bad">1</td><td class="fill" data-f="f1" data-ph="항목">구조화 데이터 없음</td><td class="fill now" data-f="f1now" data-ph="현재">JSON-LD 0개</td><td class="fill" data-f="f1fix" data-ph="수리">상호·주소·전화·영업시간을 LocalBusiness 스키마로.</td><td class="fill" data-f="f1ef" data-ph="효과">검색·지도·AI 답변에 가게 정보 노출</td></tr>
-        <tr><td class="c bad">2</td><td class="fill" data-f="f2" data-ph="항목">첫 문단에 핵심 없음</td><td class="fill now" data-f="f2now" data-ph="현재">인사말로 시작</td><td class="fill" data-f="f2fix" data-ph="수리">40자 안에 무엇을·누구에게·어디서.</td><td class="fill" data-f="f2ef" data-ph="효과">AI 검색 인용·체류시간 증가</td></tr>
-        <tr><td class="c warn">3</td><td class="fill" data-f="f3" data-ph="항목">가격·후기 위치</td><td class="fill now" data-f="f3now" data-ph="현재">페이지 하단</td><td class="fill" data-f="f3fix" data-ph="수리">예약 버튼 바로 위로 옮기기.</td><td class="fill" data-f="f3ef" data-ph="효과">예약 전환율 상승</td></tr>
-        <tr><td class="c warn">4</td><td class="fill" data-f="f4" data-ph="항목">카톡 미리보기</td><td class="fill now" data-f="f4now" data-ph="현재">og:image 없음</td><td class="fill" data-f="f4fix" data-ph="수리">1200×630 대표 이미지 지정.</td><td class="fill" data-f="f4ef" data-ph="효과">공유 클릭률 상승</td></tr>
-        <tr><td class="c warn">5</td><td class="fill" data-f="f5" data-ph="항목">사이트맵</td><td class="fill now" data-f="f5now" data-ph="현재">없음</td><td class="fill" data-f="f5fix" data-ph="수리">sitemap.xml 생성 후 서치콘솔 제출.</td><td class="fill" data-f="f5ef" data-ph="효과">새 페이지 색인 단축</td></tr>
-      </tbody>
-    </table>
+  <div class="verdict" style="margin-top:6mm;border-left-color:var(--muted2);background:#fbfaf8">
+    <h3 style="color:var(--muted)">이 리포트를 읽는 순서</h3>
+    <p style="font-family:var(--sans);font-size:10px;line-height:1.65;color:var(--ink2)">
+      ① 2장 <strong>가장 급한 수리 5가지</strong>에서 지금 할 일을 고르고 &nbsp;② 3장 <strong>카피 시안</strong>을 그대로 복사해 쓰고 &nbsp;③ 4장 <strong>견적·일정</strong>으로 범위를 정하시면 됩니다.
+    </p>
   </div>
 
-  <div class="sign">
+  <p style="margin-top:4mm;font-size:8.2px;color:var(--muted2);line-height:1.55">진단 기준 — Google Search Central 검색·AI 검색 가이드(2026), schema.org 구조화 데이터, 전환율 12항목(카피·CRO·오퍼 기준).</p>
+
+  <div class="sign" style="padding-top:4mm">
     <p class="note">이 리포트는 진단 시점의 화면과 소스를 기준으로 작성되었습니다. 검색 순위를 보장하지 않으며, 수리 후 효과는 업종·경쟁·운영에 따라 달라집니다.</p>
     <div class="who"><b>온기웹 스튜디오</b><span>010-2499-0516 · 경기도 남양주시</span></div>
   </div>
-  <div class="foot"><span>ONGI WEB STUDIO · DIAGNOSIS REPORT</span><span>1 / 3</span></div>
+  <div class="foot"><span>ONGI WEB STUDIO · DIAGNOSIS REPORT</span><span>1 / 4</span></div>
 </section>
 
 <!-- ============================ PAGE 2 ============================ -->
@@ -290,58 +291,47 @@ table{border-collapse:collapse;width:100%}
       </svg>
       <div><b>온기웹 스튜디오</b><span>ONGI WEB STUDIO</span></div>
     </div>
-    <div class="rep-doc"><p>SEO · GEO 상세</p><span>Search &amp; AI Search</span></div>
+    <div class="rep-doc"><p>가장 급한 수리 · SEO</p><span>Priority &amp; Search</span></div>
   </div>
 
-  <div class="rep-title" style="padding:7mm 0 4mm">
-    <p class="kicker">01 · SEARCH</p>
-    <h1 style="font-size:22px">검색과 AI 검색, <em>무엇이 빠져 있나</em></h1>
-    <p class="sub">○ 정상 · △ 보완 권장 · × 없음/오류. 오른쪽 조치를 위에서부터 적용하세요.</p>
+  <div class="rep-title" style="padding:5mm 0 3mm">
+    <p class="kicker">01 · PRIORITY</p>
+    <h1 style="font-size:21px">지금 고쳐야 할 <em>다섯 가지</em></h1>
+    <p class="sub">위에서부터 하나씩. 모두 하루 안에 끝나는 일입니다.</p>
   </div>
 
   <table class="tbl">
-    <thead><tr><th style="width:34mm">항목</th><th style="width:9mm" class="c">판정</th><th style="width:52mm">확인 결과</th><th>조치</th></tr></thead>
+    <thead>
+      <tr><th style="width:11mm" class="c">순위</th><th style="width:33mm">항목</th><th style="width:34mm">지금 상태</th><th>수리 방법</th><th style="width:33mm">기대 효과</th></tr>
+    </thead>
     <tbody>
-      <tr><th>페이지 제목</th><td class="c ok">○</td><td class="fill now" data-f="s1" data-ph="결과">"아틀리에 온기" 32자</td><td class="fill" data-f="s1f" data-ph="조치">지역·업종 추가해 20~40자로.</td></tr>
-      <tr><th>검색 설명</th><td class="c ok">○</td><td class="fill now" data-f="s2" data-ph="결과">118자</td><td class="fill" data-f="s2f" data-ph="조치">유지.</td></tr>
-      <tr><th>대표 주소</th><td class="c ok">○</td><td class="fill now" data-f="s3" data-ph="결과">https://.../</td><td class="fill" data-f="s3f" data-ph="조치">유지.</td></tr>
-      <tr><th>카톡 OG 태그</th><td class="c warn">△</td><td class="fill now" data-f="s4" data-ph="결과">og:image 없음</td><td class="fill" data-f="s4f" data-ph="조치">1200×630 이미지 절대주소로.</td></tr>
-      <tr><th>구조화 데이터</th><td class="c bad">×</td><td class="fill now" data-f="s5" data-ph="결과">없음</td><td class="fill" data-f="s5f" data-ph="조치">LocalBusiness 스키마 추가.</td></tr>
-      <tr><th>대표 제목 h1</th><td class="c ok">○</td><td class="fill now" data-f="s6" data-ph="결과">1개</td><td class="fill" data-f="s6f" data-ph="조치">유지.</td></tr>
-      <tr><th>소제목 구조</th><td class="c warn">△</td><td class="fill now" data-f="s7" data-ph="결과">h2 2개</td><td class="fill" data-f="s7f" data-ph="조치">3~5개로 나누기.</td></tr>
-      <tr><th>질문형 소제목·FAQ</th><td class="c bad">×</td><td class="fill now" data-f="s8" data-ph="결과">0개</td><td class="fill" data-f="s8f" data-ph="조치">손님 질문 3개를 소제목으로.</td></tr>
-      <tr><th>첫 문단 요약</th><td class="c bad">×</td><td class="fill now" data-f="s9" data-ph="결과">인사말 22자</td><td class="fill" data-f="s9f" data-ph="조치">40자 안에 핵심 답.</td></tr>
-      <tr><th>사진 설명(alt)</th><td class="c warn">△</td><td class="fill now" data-f="s10" data-ph="결과">12/20개</td><td class="fill" data-f="s10f" data-ph="조치">나머지 8장 alt 채우기.</td></tr>
-      <tr><th>robots.txt</th><td class="c ok">○</td><td class="fill now" data-f="s11" data-ph="결과">Sitemap 연결됨</td><td class="fill" data-f="s11f" data-ph="조치">유지.</td></tr>
-      <tr><th>sitemap.xml</th><td class="c bad">×</td><td class="fill now" data-f="s12" data-ph="결과">없음</td><td class="fill" data-f="s12f" data-ph="조치">생성 후 서치콘솔 제출.</td></tr>
-      <tr><th>noindex</th><td class="c ok">○</td><td class="fill now" data-f="s13" data-ph="결과">없음</td><td class="fill" data-f="s13f" data-ph="조치">유지.</td></tr>
-      <tr><th>수정일 표시</th><td class="c warn">△</td><td class="fill now" data-f="s14" data-ph="결과">없음</td><td class="fill" data-f="s14f" data-ph="조치">dateModified 추가.</td></tr>
+      <tr><td class="c bad">1</td><td class="fill" data-f="f1" data-ph="항목">구조화 데이터 없음</td><td class="fill now" data-f="f1now" data-ph="현재">JSON-LD 0개</td><td class="fill" data-f="f1fix" data-ph="수리">상호·주소·전화·영업시간을 LocalBusiness 스키마로.</td><td class="fill" data-f="f1ef" data-ph="효과">검색·지도·AI 답변에 가게 정보 노출</td></tr>
+      <tr><td class="c bad">2</td><td class="fill" data-f="f2" data-ph="항목">첫 문단에 핵심 없음</td><td class="fill now" data-f="f2now" data-ph="현재">인사말로 시작</td><td class="fill" data-f="f2fix" data-ph="수리">40자 안에 무엇을·누구에게·어디서.</td><td class="fill" data-f="f2ef" data-ph="효과">AI 검색 인용·체류시간 증가</td></tr>
+      <tr><td class="c warn">3</td><td class="fill" data-f="f3" data-ph="항목">가격·후기 위치</td><td class="fill now" data-f="f3now" data-ph="현재">페이지 하단</td><td class="fill" data-f="f3fix" data-ph="수리">예약 버튼 바로 위로 옮기기.</td><td class="fill" data-f="f3ef" data-ph="효과">예약 전환율 상승</td></tr>
+      <tr><td class="c warn">4</td><td class="fill" data-f="f4" data-ph="항목">카톡 미리보기</td><td class="fill now" data-f="f4now" data-ph="현재">og:image 없음</td><td class="fill" data-f="f4fix" data-ph="수리">1200×630 대표 이미지 지정.</td><td class="fill" data-f="f4ef" data-ph="효과">공유 클릭률 상승</td></tr>
+      <tr><td class="c warn">5</td><td class="fill" data-f="f5" data-ph="항목">사이트맵</td><td class="fill now" data-f="f5now" data-ph="현재">없음</td><td class="fill" data-f="f5fix" data-ph="수리">sitemap.xml 생성 후 서치콘솔 제출.</td><td class="fill" data-f="f5ef" data-ph="효과">새 페이지 색인 단축</td></tr>
     </tbody>
   </table>
 
   <div class="section">
-    <div class="sec-head"><h2>카피 수정 전 · 후 시안</h2><span>Copy</span><span class="right">그대로 복사해 쓰실 수 있습니다</span></div>
-    <table class="tbl copy-table">
-      <thead><tr><th style="width:22mm">위치</th><th style="width:52mm">지금</th><th>수정 시안</th><th style="width:40mm">왜 바꾸나</th></tr></thead>
+    <div class="sec-head"><h2>검색·AI 검색 체크리스트</h2><span>SEO · GEO</span><span class="right">○ 정상 · △ 보완 · × 없음</span></div>
+    <table class="tbl">
+      <thead><tr><th style="width:33mm">항목</th><th style="width:11mm" class="c">판정</th><th style="width:50mm">확인 결과</th><th>조치</th></tr></thead>
       <tbody>
-        <tr>
-          <td class="lbl">헤드라인</td>
-          <td class="before"><span class="fill" data-f="c1b" data-ph="현재 문장">정성을 다해 만드는 수제 빵</span></td>
-          <td class="after"><span class="fill" data-f="c1a" data-ph="수정 문장">아침 8시, 화도읍에서 갓 구운 소금빵</span></td>
-          <td class="why fill" data-f="c1w" data-ph="이유">'정성'은 누구나 쓰는 말. 시간·장소·메뉴가 눈에 그려지게.</td>
-        </tr>
-        <tr>
-          <td class="lbl">첫 문단</td>
-          <td class="before"><span class="fill" data-f="c2b" data-ph="현재 문장">안녕하세요. 아틀리에 온기입니다. 저희는 2018년에 문을 열어…</span></td>
-          <td class="after"><span class="fill" data-f="c2a" data-ph="수정 문장">남양주 화도읍에서 매일 아침 8시에 천연발효빵을 굽습니다. 소금빵·식빵·케이크, 예약 없이 오셔도 됩니다.</span></td>
-          <td class="why fill" data-f="c2w" data-ph="이유">첫 40자 안에 무엇을·어디서·언제를 답해야 검색과 AI가 인용합니다.</td>
-        </tr>
-        <tr>
-          <td class="lbl">CTA 버튼</td>
-          <td class="before"><span class="fill" data-f="c3b" data-ph="현재 문장">문의하기</span></td>
-          <td class="after"><span class="fill" data-f="c3a" data-ph="수정 문장">내일 아침 빵 예약하기</span></td>
-          <td class="why fill" data-f="c3w" data-ph="이유">'문의'는 일을 만드는 말, '예약'은 원하는 것을 말합니다.</td>
-        </tr>
+        <tr><th>페이지 제목</th><td class="c ok">○</td><td class="fill now" data-f="s1" data-ph="결과">"아틀리에 온기" 32자</td><td class="fill" data-f="s1f" data-ph="조치">지역·업종 추가해 20~40자로.</td></tr>
+        <tr><th>검색 설명</th><td class="c ok">○</td><td class="fill now" data-f="s2" data-ph="결과">118자</td><td class="fill" data-f="s2f" data-ph="조치">유지.</td></tr>
+        <tr><th>대표 주소</th><td class="c ok">○</td><td class="fill now" data-f="s3" data-ph="결과">https://.../</td><td class="fill" data-f="s3f" data-ph="조치">유지.</td></tr>
+        <tr><th>카톡 OG 태그</th><td class="c warn">△</td><td class="fill now" data-f="s4" data-ph="결과">og:image 없음</td><td class="fill" data-f="s4f" data-ph="조치">1200×630 이미지 절대주소로.</td></tr>
+        <tr><th>구조화 데이터</th><td class="c bad">×</td><td class="fill now" data-f="s5" data-ph="결과">없음</td><td class="fill" data-f="s5f" data-ph="조치">LocalBusiness 스키마 추가.</td></tr>
+        <tr><th>대표 제목 h1</th><td class="c ok">○</td><td class="fill now" data-f="s6" data-ph="결과">1개</td><td class="fill" data-f="s6f" data-ph="조치">유지.</td></tr>
+        <tr><th>소제목 구조</th><td class="c warn">△</td><td class="fill now" data-f="s7" data-ph="결과">h2 2개</td><td class="fill" data-f="s7f" data-ph="조치">3~5개로 나누기.</td></tr>
+        <tr><th>질문형 소제목·FAQ</th><td class="c bad">×</td><td class="fill now" data-f="s8" data-ph="결과">0개</td><td class="fill" data-f="s8f" data-ph="조치">손님 질문 3개를 소제목으로.</td></tr>
+        <tr><th>첫 문단 요약</th><td class="c bad">×</td><td class="fill now" data-f="s9" data-ph="결과">인사말 22자</td><td class="fill" data-f="s9f" data-ph="조치">40자 안에 핵심 답.</td></tr>
+        <tr><th>사진 설명(alt)</th><td class="c warn">△</td><td class="fill now" data-f="s10" data-ph="결과">12/20개</td><td class="fill" data-f="s10f" data-ph="조치">나머지 8장 alt 채우기.</td></tr>
+        <tr><th>robots.txt</th><td class="c ok">○</td><td class="fill now" data-f="s11" data-ph="결과">Sitemap 연결됨</td><td class="fill" data-f="s11f" data-ph="조치">유지.</td></tr>
+        <tr><th>sitemap.xml</th><td class="c bad">×</td><td class="fill now" data-f="s12" data-ph="결과">없음</td><td class="fill" data-f="s12f" data-ph="조치">생성 후 서치콘솔 제출.</td></tr>
+        <tr><th>noindex</th><td class="c ok">○</td><td class="fill now" data-f="s13" data-ph="결과">없음</td><td class="fill" data-f="s13f" data-ph="조치">유지.</td></tr>
+        <tr><th>수정일 표시</th><td class="c warn">△</td><td class="fill now" data-f="s14" data-ph="결과">없음</td><td class="fill" data-f="s14f" data-ph="조치">dateModified 추가.</td></tr>
       </tbody>
     </table>
   </div>
@@ -350,14 +340,14 @@ table{border-collapse:collapse;width:100%}
     <div class="sec-head"><h2>AI 검색(GEO)을 위한 세 가지</h2><span>GEO</span></div>
     <table class="tbl">
       <tbody>
-        <tr><th style="width:34mm">① 답을 앞에</th><td class="fill" data-f="g1" data-ph="조치">소제목 바로 다음 첫 문장에 결론을 씁니다. "소금빵은 매일 8시·14시 두 번 나옵니다."</td></tr>
-        <tr><th style="width:34mm">② 질문으로 나누기</th><td class="fill" data-f="g2" data-ph="조치">"주차 되나요?", "예약 없이 가도 되나요?" 같은 실제 질문을 h2로.</td></tr>
-        <tr><th style="width:34mm">③ 숫자·날짜·출처</th><td class="fill" data-f="g3" data-ph="조치">"120대 주차", "2026년 12월 기준"처럼 확인 가능한 값으로.</td></tr>
+        <tr><th style="width:32mm">① 답을 앞에</th><td class="fill" data-f="g1" data-ph="조치">소제목 바로 다음 첫 문장에 결론을 씁니다. "소금빵은 매일 8시·14시 두 번 나옵니다."</td></tr>
+        <tr><th>② 질문으로 나누기</th><td class="fill" data-f="g2" data-ph="조치">"주차 되나요?", "예약 없이 가도 되나요?" 같은 실제 질문을 h2로.</td></tr>
+        <tr><th>③ 숫자·날짜·출처</th><td class="fill" data-f="g3" data-ph="조치">"120대 주차", "2026년 12월 기준"처럼 확인 가능한 값으로.</td></tr>
       </tbody>
     </table>
   </div>
 
-  <div class="foot"><span>ONGI WEB STUDIO · DIAGNOSIS REPORT</span><span>2 / 3</span></div>
+  <div class="foot"><span>ONGI WEB STUDIO · DIAGNOSIS REPORT</span><span>2 / 4</span></div>
 </section>
 
 <!-- ============================ PAGE 3 ============================ -->
@@ -371,72 +361,128 @@ table{border-collapse:collapse;width:100%}
       </svg>
       <div><b>온기웹 스튜디오</b><span>ONGI WEB STUDIO</span></div>
     </div>
-    <div class="rep-doc"><p>전환율 · 수리 견적</p><span>CRO &amp; Repair Plan</span></div>
+    <div class="rep-doc"><p>카피 · 전환율</p><span>Copy &amp; Conversion</span></div>
   </div>
 
-  <div class="rep-title" style="padding:7mm 0 4mm">
-    <p class="kicker">02 · CONVERSION</p>
-    <h1 style="font-size:22px">손님이 <em>행동하게</em> 되어 있나</h1>
-    <p class="sub">상세페이지 12항목 진단. ○ 그렇다 · △ 애매하다 · × 아니다.</p>
+  <div class="rep-title" style="padding:5mm 0 3mm">
+    <p class="kicker">02 · COPY</p>
+    <h1 style="font-size:21px">문장만 바꿔도 <em>달라집니다</em></h1>
+    <p class="sub">그대로 복사해 쓰실 수 있는 수정 시안입니다. 왼쪽이 지금, 가운데가 바꾼 문장.</p>
   </div>
 
-  <table class="tbl">
-    <thead><tr><th style="width:34mm">영역</th><th>항목</th><th style="width:10mm" class="c">판정</th><th style="width:64mm">코멘트</th></tr></thead>
+  <table class="tbl copy-table">
+    <thead><tr><th style="width:20mm">위치</th><th style="width:50mm">지금</th><th>수정 시안</th><th style="width:38mm">왜 바꾸나</th></tr></thead>
     <tbody>
-      <tr><th rowspan="3">첫 3초</th><td>누구를 위한 곳인지 5초 안에 보임</td><td class="c ok">○</td><td class="fill now" data-f="q1" data-ph="코멘트">첫 화면에 상호·업종이 보임.</td></tr>
-      <tr><td>헤드라인이 손님이 얻는 것을 말함</td><td class="c warn">△</td><td class="fill now" data-f="q2" data-ph="코멘트">'정성' 위주, 결과가 약함.</td></tr>
-      <tr><td>손님의 문제를 손님 말로 짚음</td><td class="c bad">×</td><td class="fill now" data-f="q3" data-ph="코멘트">가게 소개만 있음.</td></tr>
-      <tr><th rowspan="2">증거</th><td>Before/After·전후 변화</td><td class="c warn">△</td><td class="fill now" data-f="q4" data-ph="코멘트">완성 사진만, 과정 없음.</td></tr>
-      <tr><td>후기·사진·숫자가 버튼 가까이</td><td class="c bad">×</td><td class="fill now" data-f="q5" data-ph="코멘트">후기가 하단에 흩어져 있음.</td></tr>
-      <tr><th rowspan="3">오퍼</th><td>가격·비용 범위가 첫 화면에</td><td class="c bad">×</td><td class="fill now" data-f="q6" data-ph="코멘트">'상담 후 안내'만 있음.</td></tr>
-      <tr><td>받는 것이 목록으로 정리됨</td><td class="c warn">△</td><td class="fill now" data-f="q7" data-ph="코멘트">메뉴는 있으나 구성 안내 없음.</td></tr>
-      <tr><td>FAQ가 실제 불안을 다룸</td><td class="c bad">×</td><td class="fill now" data-f="q8" data-ph="코멘트">FAQ 없음.</td></tr>
-      <tr><th rowspan="2">행동</th><td>버튼이 한 가지, 스크롤 없이 보임</td><td class="c ok">○</td><td class="fill now" data-f="q9" data-ph="코멘트">상단 전화 버튼 고정.</td></tr>
-      <tr><td>버튼 문구가 얻는 것을 말함</td><td class="c warn">△</td><td class="fill now" data-f="q10" data-ph="코멘트">'문의하기'로 통일 필요.</td></tr>
-      <tr><th rowspan="2">모바일</th><td>글씨·버튼이 읽고 누르기 편함</td><td class="c ok">○</td><td class="fill now" data-f="q11" data-ph="코멘트">본문 17px, 버튼 46px.</td></tr>
-      <tr><td>한 페이지에 주장 하나</td><td class="c warn">△</td><td class="fill now" data-f="q12" data-ph="코멘트">'저렴'과 '프리미엄'이 섞임.</td></tr>
+      <tr>
+        <td class="lbl">헤드라인</td>
+        <td class="before"><span class="fill" data-f="c1b" data-ph="현재 문장">정성을 다해 만드는 수제 빵</span></td>
+        <td class="after"><span class="fill" data-f="c1a" data-ph="수정 문장">아침 8시, 화도읍에서 갓 구운 소금빵</span></td>
+        <td class="why fill" data-f="c1w" data-ph="이유">'정성'은 누구나 쓰는 말. 시간·장소·메뉴가 눈에 그려지게.</td>
+      </tr>
+      <tr>
+        <td class="lbl">첫 문단</td>
+        <td class="before"><span class="fill" data-f="c2b" data-ph="현재 문장">안녕하세요. 아틀리에 온기입니다. 저희는 2018년에 문을 열어…</span></td>
+        <td class="after"><span class="fill" data-f="c2a" data-ph="수정 문장">남양주 화도읍에서 매일 아침 8시에 천연발효빵을 굽습니다. 소금빵·식빵·케이크, 예약 없이 오셔도 됩니다.</span></td>
+        <td class="why fill" data-f="c2w" data-ph="이유">첫 40자 안에 무엇을·어디서·언제를 답해야 검색과 AI가 인용합니다.</td>
+      </tr>
+      <tr>
+        <td class="lbl">CTA 버튼</td>
+        <td class="before"><span class="fill" data-f="c3b" data-ph="현재 문장">문의하기</span></td>
+        <td class="after"><span class="fill" data-f="c3a" data-ph="수정 문장">내일 아침 빵 예약하기</span></td>
+        <td class="why fill" data-f="c3w" data-ph="이유">'문의'는 일을 만드는 말, '예약'은 원하는 것을 말합니다.</td>
+      </tr>
     </tbody>
   </table>
 
   <div class="section">
-    <div class="sec-head"><h2>수리 견적 · 패키지</h2><span>Plan</span><span class="right">금액은 상담 후 확정</span></div>
-    <div class="quote">
-      <div class="pkg">
-        <header><b>기본 수리</b><span>진단에서 나온 것만</span></header>
-        <div class="body">
-          <ul>
-            <li>제목·설명·OG 태그 정리</li>
-            <li>구조화 데이터 1종</li>
-            <li>사이트맵·서치콘솔 제출</li>
-            <li>카피 3곳 수정</li>
-          </ul>
-          <div class="price"><span class="fill" data-f="p1" data-ph="금액">—</span> <small>원 · VAT 별도</small></div>
-        </div>
+    <div class="sec-head"><h2>전환율, 먼저 고칠 3가지</h2><span>First fix</span><span class="right">점수를 가장 많이 잃은 항목</span></div>
+    <div class="fx3">
+      <div class="fx"><b>1</b><div><strong class="fill" data-f="cf1" data-ph="항목">가격 시작가 넣기</strong><p class="fill" data-f="cf1d" data-ph="처방">"상담 후 안내" 대신 "기본 30만 원부터".</p></div></div>
+      <div class="fx"><b>2</b><div><strong class="fill" data-f="cf2" data-ph="항목">후기를 버튼 위로</strong><p class="fill" data-f="cf2d" data-ph="처방">이름·사진·상황이 있는 후기 3개를 예약 버튼 바로 위에.</p></div></div>
+      <div class="fx"><b>3</b><div><strong class="fill" data-f="cf3" data-ph="항목">헤드라인을 결과로</strong><p class="fill" data-f="cf3d" data-ph="처방">"정성" 대신 "아침 8시, 갓 구운 소금빵".</p></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head"><h2>상세페이지 전환율 12항목</h2><span>CRO</span><span class="right">○ 그렇다 · △ 애매 · × 아니다</span></div>
+    <table class="tbl">
+      <thead><tr><th style="width:24mm">영역</th><th>항목</th><th style="width:11mm" class="c">판정</th><th style="width:58mm">코멘트</th></tr></thead>
+      <tbody>
+        <tr><th rowspan="3">첫 3초</th><td>누구를 위한 곳인지 5초 안에 보임</td><td class="c ok">○</td><td class="fill now" data-f="q1" data-ph="코멘트">첫 화면에 상호·업종이 보임.</td></tr>
+        <tr><td>헤드라인이 손님이 얻는 것을 말함</td><td class="c warn">△</td><td class="fill now" data-f="q2" data-ph="코멘트">'정성' 위주, 결과가 약함.</td></tr>
+        <tr><td>손님의 문제를 손님 말로 짚음</td><td class="c bad">×</td><td class="fill now" data-f="q3" data-ph="코멘트">가게 소개만 있음.</td></tr>
+        <tr><th rowspan="2">증거</th><td>Before/After·전후 변화</td><td class="c warn">△</td><td class="fill now" data-f="q4" data-ph="코멘트">완성 사진만, 과정 없음.</td></tr>
+        <tr><td>후기·사진·숫자가 버튼 가까이</td><td class="c bad">×</td><td class="fill now" data-f="q5" data-ph="코멘트">후기가 하단에 흩어져 있음.</td></tr>
+        <tr><th rowspan="3">오퍼</th><td>가격·비용 범위가 첫 화면에</td><td class="c bad">×</td><td class="fill now" data-f="q6" data-ph="코멘트">'상담 후 안내'만 있음.</td></tr>
+        <tr><td>받는 것이 목록으로 정리됨</td><td class="c warn">△</td><td class="fill now" data-f="q7" data-ph="코멘트">메뉴는 있으나 구성 안내 없음.</td></tr>
+        <tr><td>FAQ가 실제 불안을 다룸</td><td class="c bad">×</td><td class="fill now" data-f="q8" data-ph="코멘트">FAQ 없음.</td></tr>
+        <tr><th rowspan="2">행동</th><td>버튼이 한 가지, 스크롤 없이 보임</td><td class="c ok">○</td><td class="fill now" data-f="q9" data-ph="코멘트">상단 전화 버튼 고정.</td></tr>
+        <tr><td>버튼 문구가 얻는 것을 말함</td><td class="c warn">△</td><td class="fill now" data-f="q10" data-ph="코멘트">'문의하기'로 통일 필요.</td></tr>
+        <tr><th rowspan="2">모바일</th><td>글씨·버튼이 읽고 누르기 편함</td><td class="c ok">○</td><td class="fill now" data-f="q11" data-ph="코멘트">본문 17px, 버튼 46px.</td></tr>
+        <tr><td>한 페이지에 주장 하나</td><td class="c warn">△</td><td class="fill now" data-f="q12" data-ph="코멘트">'저렴'과 '프리미엄'이 섞임.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot"><span>ONGI WEB STUDIO · DIAGNOSIS REPORT</span><span>3 / 4</span></div>
+</section>
+
+<!-- ============================ PAGE 4 ============================ -->
+<section class="sheet">
+  <div class="rep-head">
+    <div class="brandline">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#1c1917" stroke-width="1.4"/>
+        <path d="M9 23.5a11 11 0 0 1 22 0z" fill="#C85A32"/>
+        <path d="M6.5 23.5h27" stroke="#C85A32" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div><b>온기웹 스튜디오</b><span>ONGI WEB STUDIO</span></div>
+    </div>
+    <div class="rep-doc"><p>수리 견적 · 일정</p><span>Repair Plan</span></div>
+  </div>
+
+  <div class="rep-title" style="padding:5mm 0 3mm">
+    <p class="kicker">03 · PLAN</p>
+    <h1 style="font-size:21px">어디까지 <em>고칠까요</em></h1>
+    <p class="sub">필요한 것만 고르시면 됩니다. 금액은 상담에서 확정합니다.</p>
+  </div>
+
+  <div class="quote">
+    <div class="pkg">
+      <header><b>기본 수리</b><span>진단에서 나온 것만</span></header>
+      <div class="body">
+        <ul>
+          <li>제목·설명·OG 태그 정리</li>
+          <li>구조화 데이터 1종</li>
+          <li>사이트맵·서치콘솔 제출</li>
+          <li>카피 3곳 수정</li>
+        </ul>
+        <div class="price"><span class="fill" data-f="p1" data-ph="금액">—</span> <small>원 · VAT 별도</small></div>
       </div>
-      <div class="pkg recommend">
-        <header><b>표준 리뉴얼</b><span>가장 많이 고르는 과정</span></header>
-        <div class="body">
-          <ul>
-            <li>기본 수리 전부</li>
-            <li>첫 화면·상세 구조 재설계</li>
-            <li>카피 전면 재작성</li>
-            <li>FAQ·후기·가격 섹션 신설</li>
-            <li>모바일 점검</li>
-          </ul>
-          <div class="price"><span class="fill" data-f="p2" data-ph="금액">—</span> <small>원 · VAT 별도</small></div>
-        </div>
+    </div>
+    <div class="pkg recommend">
+      <header><b>표준 리뉴얼</b><span>가장 많이 고르는 과정</span></header>
+      <div class="body">
+        <ul>
+          <li>기본 수리 전부</li>
+          <li>첫 화면·상세 구조 재설계</li>
+          <li>카피 전면 재작성</li>
+          <li>FAQ·후기·가격 섹션 신설</li>
+          <li>모바일 점검</li>
+        </ul>
+        <div class="price"><span class="fill" data-f="p2" data-ph="금액">—</span> <small>원 · VAT 별도</small></div>
       </div>
-      <div class="pkg">
-        <header><b>성장 패키지</b><span>리뉴얼 + 운영</span></header>
-        <div class="body">
-          <ul>
-            <li>표준 리뉴얼 전부</li>
-            <li>예약·문의 자동화 도구</li>
-            <li>월 1회 콘텐츠·순위 점검</li>
-            <li>3개월 운영 지원</li>
-          </ul>
-          <div class="price"><span class="fill" data-f="p3" data-ph="금액">—</span> <small>원 · VAT 별도</small></div>
-        </div>
+    </div>
+    <div class="pkg">
+      <header><b>성장 패키지</b><span>리뉴얼 + 운영</span></header>
+      <div class="body">
+        <ul>
+          <li>표준 리뉴얼 전부</li>
+          <li>예약·문의 자동화 도구</li>
+          <li>월 1회 콘텐츠·순위 점검</li>
+          <li>3개월 운영 지원</li>
+        </ul>
+        <div class="price"><span class="fill" data-f="p3" data-ph="금액">—</span> <small>원 · VAT 별도</small></div>
       </div>
     </div>
   </div>
@@ -450,11 +496,27 @@ table{border-collapse:collapse;width:100%}
     </div>
   </div>
 
+  <div class="section">
+    <div class="sec-head"><h2>이번 진단에서 나온 요청</h2><span>Next</span></div>
+    <table class="tbl">
+      <tbody>
+        <tr><th style="width:32mm">바로 할 일</th><td class="fill" data-f="next1" data-ph="요청">구조화 데이터·사이트맵은 이번 주 안에.</td></tr>
+        <tr><th>자료 요청</th><td class="fill" data-f="next2" data-ph="요청">사진 원본 5장, 메뉴·가격표, 실제 후기 3개.</td></tr>
+        <tr><th>함께 정할 것</th><td class="fill" data-f="next3" data-ph="요청">패키지 범위와 시작일.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="verdict" style="margin-top:7mm">
+    <h3>한 줄 약속</h3>
+    <p style="font-size:12.5px">점수를 올리는 일이 아니라, <strong>손님이 찾아와 예약까지 하는 페이지</strong>를 만듭니다. 수리 후 같은 진단으로 변화를 보여 드립니다.</p>
+  </div>
+
   <div class="sign">
     <p class="note">견적은 진단 결과와 필요한 기능을 기준으로 상담 후 확정됩니다. 페이지 상태에 따라 항목이 달라질 수 있습니다.</p>
     <div class="who"><b>온기웹 스튜디오</b><span>010-2499-0516 · 문자 언제든</span></div>
   </div>
-  <div class="foot"><span>ONGI WEB STUDIO · DIAGNOSIS REPORT</span><span>3 / 3</span></div>
+  <div class="foot"><span>ONGI WEB STUDIO · DIAGNOSIS REPORT</span><span>4 / 4</span></div>
 </section>
 
 <script>
@@ -470,12 +532,13 @@ table{border-collapse:collapse;width:100%}
     return "위험";
   }
   function recalc(){
-    var nums = ["seo","geo","copy","cro"].map(function(k){
+    var keys = ["seo","geo","copy","cro"];
+    var nums = keys.map(function(k){
       var el = document.querySelector('[data-f="' + k + '"]');
       return el ? parseInt(el.textContent.replace(/[^0-9]/g,""),10) || 0 : 0;
     });
     nums.forEach(function(v,i){
-      var card = document.querySelector('[data-f="' + ["seo","geo","copy","cro"][i] + '"]');
+      var card = document.querySelector('[data-f="' + keys[i] + '"]');
       var bar = card ? card.closest(".score-card").querySelector(".sc-bar i") : null;
       if (bar){ bar.style.width = Math.max(0, Math.min(100, v)) + "%"; bar.className = v >= 85 ? "g" : v >= 55 ? "m" : ""; }
     });
@@ -520,7 +583,11 @@ table{border-collapse:collapse;width:100%}
     q1:"첫 화면에 상호·업종이 보임.", q2:"'정성' 위주, 결과가 약함.", q3:"가게 소개만 있음.", q4:"완성 사진만, 과정 없음.",
     q5:"후기가 하단에 흩어져 있음.", q6:"'상담 후 안내'만 있음.", q7:"메뉴는 있으나 구성 안내 없음.", q8:"FAQ 없음.",
     q9:"상단 전화 버튼 고정.", q10:"'문의하기'로 통일 필요.", q11:"본문 17px, 버튼 46px.", q12:"'저렴'과 '프리미엄'이 섞임.",
-    p1:"30만", p2:"80만", p3:"120만"
+    p1:"30만", p2:"80만", p3:"120만",
+    cf1:"가격 시작가 넣기", cf1d:'"상담 후 안내" 대신 "기본 30만 원부터".',
+    cf2:"후기를 버튼 위로", cf2d:"이름·사진·상황이 있는 후기 3개를 예약 버튼 바로 위에.",
+    cf3:"헤드라인을 결과로", cf3d:'"정성" 대신 "아침 8시, 갓 구운 소금빵".',
+    next1:"구조화 데이터·사이트맵은 이번 주 안에.", next2:"사진 원본 5장, 메뉴·가격표, 실제 후기 3개.", next3:"패키지 범위와 시작일."
   };
 
   document.getElementById("sample").addEventListener("click", function(){

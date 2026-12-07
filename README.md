@@ -11,7 +11,7 @@
 - `assets/css/style.css` — 디자인 시스템 (아이보리 · 차콜 · 테라코타)
 - `assets/js/main.js` — 포트폴리오 필터, 문의 문구 생성기, 스크롤 리빌
 - `check/` — 무료 자가진단 도구 (① 홈페이지 검색·AI 검색 진단 ② 상세페이지 전환율 진단). API 키 없이 브라우저에서만 동작
-- `templates/diagnosis-report.html` — 영업용 정밀 진단 리포트 양식 (A4 3장, 인쇄/PDF용)
+- `templates/diagnosis-report.html` — 영업용 정밀 진단 리포트 양식 (A4 4장, 인쇄/PDF용)
 - `assets/img/` — 실제 제작 화면 캡처 (WebP)
 - `assets/fonts/` — Pretendard · Noto Serif KR 서브셋 (woff2)
 
