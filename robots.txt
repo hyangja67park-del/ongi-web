@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+Disallow: /ongi-web/check/
+Disallow: /ongi-web/templates/
+Disallow: /check/
+Disallow: /templates/
+
 Sitemap: https://hyangja67park-del.github.io/ongi-web/sitemap.xml

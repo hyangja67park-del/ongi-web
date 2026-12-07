@@ -1,0 +1,197 @@
+/* ==========================================================================
+   온기웹 스튜디오 · 내부 전용 페이지 잠금 (lock.css)
+   /check/ · /templates/diagnosis-report.html 에서만 사용
+   ========================================================================== */
+
+#page-content[hidden],
+.lock-screen[hidden] { display: none !important; }
+
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #f3eee6;
+  background-image:
+    radial-gradient(120% 85% at 50% -10%, #fffdfa 0%, #f5f0e9 52%, #e8e0d5 100%);
+  color: #1c1917;
+  font-family: "Pretendard", "OngiSans", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lock-card {
+  width: 100%;
+  max-width: 392px;
+  margin: auto;
+  padding: 36px 30px 26px;
+  background: #fff;
+  border: 1px solid #ded4c8;
+  border-radius: 20px;
+  box-shadow:
+    0 30px 70px -42px rgba(28, 25, 23, 0.5),
+    0 1px 0 rgba(28, 25, 23, 0.03);
+  text-align: center;
+}
+
+.lock-mark {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #e6d9cc;
+  background: #fbf0ea;
+  color: #c85a32;
+}
+
+.lock-mark svg { width: 21px; height: 21px; display: block; }
+
+.lock-eyebrow {
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #a8451f;
+  text-transform: uppercase;
+}
+
+.lock-title {
+  margin: 0;
+  font-family: "OngiSerif", "Noto Serif KR", "Nanum Myeongjo", Batang, serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  color: #1c1917;
+  word-break: keep-all;
+}
+
+.lock-lead {
+  margin: 12px 0 22px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #6f6660;
+  word-break: keep-all;
+}
+
+.lock-form { display: block; text-align: left; }
+
+.lock-label {
+  display: block;
+  margin: 0 0 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3b3633;
+}
+
+.lock-input {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid #ded4c8;
+  border-radius: 12px;
+  background: #fbf9f6;
+  color: #1c1917;
+  font: inherit;
+  font-size: 17px;
+  letter-spacing: 0.3em;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lock-input::placeholder { color: #b3a79c; letter-spacing: 0.12em; font-size: 14px; }
+
+.lock-input:focus {
+  outline: none;
+  background: #fff;
+  border-color: #c85a32;
+  box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.14);
+}
+
+.lock-btn {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #c85a32;
+  color: #fff;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.lock-btn:hover { background: #b04d28; }
+.lock-btn:active { transform: translateY(1px); }
+
+.lock-error {
+  min-height: 20px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #a8451f;
+  text-align: left;
+}
+
+.lock-card.is-error .lock-input {
+  border-color: #d4573a;
+  background: #fff7f4;
+  animation: lock-shake 0.3s ease;
+}
+
+@keyframes lock-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+}
+
+.lock-foot {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #f0e8de;
+  font-size: 12px;
+  color: #8c8179;
+}
+
+.lock-foot a { color: #6f6660; text-decoration: underline; text-underline-offset: 3px; }
+.lock-foot a:hover { color: #c85a32; }
+
+.lock-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #a89d94;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lock-card.is-error .lock-input { animation: none; }
+}
+
+@media (max-width: 420px) {
+  .lock-screen { padding: 16px; }
+  .lock-card { padding: 30px 22px 22px; border-radius: 16px; }
+  .lock-title { font-size: 19px; }
+}
+
+@media print {
+  .lock-screen { display: none !important; }
+}

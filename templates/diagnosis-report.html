@@ -165,8 +165,35 @@ td.fill{display:table-cell}
   .toolbar{position:static}
 }
 </style>
+<link rel="stylesheet" href="../assets/css/lock.css?v=1">
 </head>
 <body>
+
+<!-- 내부 전용 잠금 -->
+<div class="lock-screen" id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+  <div class="lock-card">
+    <div class="lock-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"></rect>
+        <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path>
+      </svg>
+    </div>
+    <p class="lock-eyebrow">ONGI WEB STUDIO</p>
+    <h1 class="lock-title" id="lock-title">온기웹 스튜디오<br>내부 전용 도구</h1>
+    <p class="lock-lead">이 화면은 온기웹 스튜디오 내부 작업용입니다.<br>비밀번호를 입력하면 열립니다.</p>
+    <form class="lock-form" id="lock-form" autocomplete="off" novalidate>
+      <label class="lock-label" for="lock-password">비밀번호</label>
+      <input class="lock-input" id="lock-password" name="password" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호 입력" required>
+      <button class="lock-btn" type="submit">열기</button>
+    </form>
+    <p class="lock-error" id="lock-error" role="alert" aria-live="polite"></p>
+    <noscript><p class="lock-error">이 화면은 브라우저의 자바스크립트가 켜져 있어야 열립니다.</p></noscript>
+    <p class="lock-foot"><a href="../">← 온기웹 스튜디오 홈으로</a></p>
+    <p class="lock-note">외부 공개용 페이지가 아니며 검색엔진에 노출되지 않습니다.</p>
+  </div>
+</div>
+
+<div id="page-content" hidden>
 
 <div class="toolbar">
   <strong>정밀 진단 리포트 양식</strong>
@@ -607,5 +634,8 @@ td.fill{display:table-cell}
   recalc();
 })();
 </script>
+</div>
+
+<script src="../assets/js/lock.js?v=1"></script>
 </body>
 </html>

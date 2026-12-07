@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>무료 홈페이지·상세페이지 자가진단 | 온기웹 스튜디오</title>
+<title>내부 전용 · 홈페이지 자가진단 | 온기웹 스튜디오</title>
 <meta name="description" content="홈페이지 소스를 붙여넣으면 검색·공유·AI 검색 준비 상태를 100점으로, 상세페이지는 12문항으로 전환율을 진단합니다. 설치·회원가입 없이 브라우저에서 바로, 결과는 A4로 저장.">
 <meta name="theme-color" content="#FAF8F5">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
 <link rel="canonical" href="https://hyangja67park-del.github.io/ongi-web/check/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="무료 홈페이지·상세페이지 자가진단 — 온기웹 스튜디오">
+<meta property="og:title" content="내부 전용 · 홈페이지 자가진단 — 온기웹 스튜디오">
 <meta property="og:description" content="우리 홈페이지는 손님이 찾아오는 페이지인가요? 검색·공유·AI 검색 준비 상태를 100점으로, 상세페이지 전환율을 12문항으로 진단합니다.">
 <meta property="og:url" content="https://hyangja67park-del.github.io/ongi-web/check/">
 <meta property="og:image" content="https://hyangja67park-del.github.io/ongi-web/assets/img/og.jpg">
@@ -21,63 +23,36 @@
 <link rel="preload" href="../assets/fonts/check-pretendard.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/check-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/check.css?v=2">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "name": "온기웹 무료 홈페이지·상세페이지 자가진단",
-      "url": "https://hyangja67park-del.github.io/ongi-web/check/",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "웹 브라우저",
-      "inLanguage": "ko",
-      "description": "홈페이지 HTML 소스로 검색·공유·AI 검색 준비 상태를 100점 진단하고, 상세페이지는 12문항으로 전환율을 진단합니다. 입력한 내용은 서버로 전송되지 않습니다.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "provider": {
-        "@type": "ProfessionalService",
-        "name": "온기웹 스튜디오",
-        "telephone": "+82-10-2499-0516",
-        "areaServed": "대한민국"
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "진단은 정말 무료인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "네. 자가진단 도구는 회원가입 없이 무료로 쓰실 수 있습니다. 결과지를 보시고 더 정확한 정밀 진단·수리가 필요할 때만 연락 주시면 됩니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "홈페이지 주소만 넣으면 되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "주소만으로는 페이지 안을 읽을 수 없습니다. PC 크롬에서 Ctrl+U로 페이지 소스를 열어 복사해 붙여넣으시면 됩니다. 휴대폰만 있으시면 전화 주시면 대신 진단해 드립니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "입력한 홈페이지 소스가 저장되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 지금 쓰고 계신 브라우저 안에서만 이루어지고, 서버로 보내거나 저장하지 않습니다." }
-        },
-        {
-          "@type": "Question",
-          "name": "점수가 낮으면 검색에 안 나오나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "이 점수는 검색 순위 예측이 아니라, 검색·공유·AI 검색에 필요한 기본 항목을 얼마나 갖췄는지 보는 체크리스트 점수입니다. 낮은 항목부터 고치면 손님이 찾아올 확률이 올라갑니다." }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "온기웹 스튜디오", "item": "https://hyangja67park-del.github.io/ongi-web/" },
-        { "@type": "ListItem", "position": 2, "name": "무료 자가진단", "item": "https://hyangja67park-del.github.io/ongi-web/check/" }
-      ]
-    }
-  ]
-}
-</script>
+<link rel="stylesheet" href="../assets/css/lock.css?v=1">
+
 </head>
 <body>
+
+<!-- 내부 전용 잠금 -->
+<div class="lock-screen" id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+  <div class="lock-card">
+    <div class="lock-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"></rect>
+        <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path>
+      </svg>
+    </div>
+    <p class="lock-eyebrow">ONGI WEB STUDIO</p>
+    <h1 class="lock-title" id="lock-title">온기웹 스튜디오<br>내부 전용 도구</h1>
+    <p class="lock-lead">이 화면은 온기웹 스튜디오 내부 작업용입니다.<br>비밀번호를 입력하면 열립니다.</p>
+    <form class="lock-form" id="lock-form" autocomplete="off" novalidate>
+      <label class="lock-label" for="lock-password">비밀번호</label>
+      <input class="lock-input" id="lock-password" name="password" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호 입력" required>
+      <button class="lock-btn" type="submit">열기</button>
+    </form>
+    <p class="lock-error" id="lock-error" role="alert" aria-live="polite"></p>
+    <noscript><p class="lock-error">이 화면은 브라우저의 자바스크립트가 켜져 있어야 열립니다.</p></noscript>
+    <p class="lock-foot"><a href="../">← 온기웹 스튜디오 홈으로</a></p>
+    <p class="lock-note">외부 공개용 페이지가 아니며 검색엔진에 노출되지 않습니다.</p>
+  </div>
+</div>
+
+<div id="page-content" hidden>
 <a class="skip" href="#main">본문으로 바로가기</a>
 
 <div class="print-head" id="print-head" aria-hidden="true">
@@ -402,6 +377,9 @@
   <div class="wrap"><p class="noscript">이 진단 도구는 브라우저에서 동작하는 자바스크립트가 필요합니다. 켜 주시거나, 전화(010-2499-0516)로 문의해 주세요.</p></div>
 </noscript>
 
+</div>
+
+<script src="../assets/js/lock.js?v=1"></script>
 <script src="../assets/js/check.js?v=2" defer></script>
 </body>
 </html>
