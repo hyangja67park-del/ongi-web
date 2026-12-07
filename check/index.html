@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 홈페이지·상세페이지 자가진단 | 온기웹 스튜디오</title>
+<meta name="description" content="홈페이지 소스를 붙여넣으면 검색·공유·AI 검색 준비 상태를 100점으로, 상세페이지는 12문항으로 전환율을 진단합니다. 설치·회원가입 없이 브라우저에서 바로, 결과는 A4로 저장.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="canonical" href="https://hyangja67park-del.github.io/ongi-web/check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무료 홈페이지·상세페이지 자가진단 — 온기웹 스튜디오">
+<meta property="og:description" content="우리 홈페이지는 손님이 찾아오는 페이지인가요? 검색·공유·AI 검색 준비 상태를 100점으로, 상세페이지 전환율을 12문항으로 진단합니다.">
+<meta property="og:url" content="https://hyangja67park-del.github.io/ongi-web/check/">
+<meta property="og:image" content="https://hyangja67park-del.github.io/ongi-web/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="온기웹 스튜디오">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/check-pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/check-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/check.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "온기웹 무료 홈페이지·상세페이지 자가진단",
+      "url": "https://hyangja67park-del.github.io/ongi-web/check/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "웹 브라우저",
+      "inLanguage": "ko",
+      "description": "홈페이지 HTML 소스로 검색·공유·AI 검색 준비 상태를 100점 진단하고, 상세페이지는 12문항으로 전환율을 진단합니다. 입력한 내용은 서버로 전송되지 않습니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "provider": {
+        "@type": "ProfessionalService",
+        "name": "온기웹 스튜디오",
+        "telephone": "+82-10-2499-0516",
+        "areaServed": "대한민국"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "진단은 정말 무료인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 자가진단 도구는 회원가입 없이 무료로 쓰실 수 있습니다. 결과지를 보시고 더 정확한 정밀 진단·수리가 필요할 때만 연락 주시면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "홈페이지 주소만 넣으면 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "주소만으로는 페이지 안을 읽을 수 없습니다. PC 크롬에서 Ctrl+U로 페이지 소스를 열어 복사해 붙여넣으시면 됩니다. 휴대폰만 있으시면 전화 주시면 대신 진단해 드립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 홈페이지 소스가 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 지금 쓰고 계신 브라우저 안에서만 이루어지고, 서버로 보내거나 저장하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "점수가 낮으면 검색에 안 나오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 점수는 검색 순위 예측이 아니라, 검색·공유·AI 검색에 필요한 기본 항목을 얼마나 갖췄는지 보는 체크리스트 점수입니다. 낮은 항목부터 고치면 손님이 찾아올 확률이 올라갑니다." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "온기웹 스튜디오", "item": "https://hyangja67park-del.github.io/ongi-web/" },
+        { "@type": "ListItem", "position": 2, "name": "무료 자가진단", "item": "https://hyangja67park-del.github.io/ongi-web/check/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="온기웹 스튜디오 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M9 23.5a11 11 0 0 1 22 0z" fill="#C85A32"/>
+        <path d="M6.5 23.5h27" stroke="#C85A32" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text"><strong>온기웹</strong><span>스튜디오</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../">홈</a>
+      <a href="../#works">포트폴리오</a>
+      <a href="../#contact">제작 문의</a>
+    </nav>
+    <a class="btn btn-call" href="tel:+821024990516">
+      <span>전화 상담</span><em>010-2499-0516</em>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">FREE SELF-CHECK · 무료 자가진단</p>
+      <h1>홈페이지가 <em>일하고 있는지</em>,<br>5분이면 알 수 있습니다.</h1>
+      <p class="lead">손님이 검색에서 찾아오고, 카톡으로 공유되고, AI가 답변에 인용하는 페이지인지. 겉모습이 아니라 <strong>속을</strong> 봅니다. 설치도 회원가입도 없이, 지금 쓰는 브라우저에서 바로.</p>
+      <ul class="hero-points">
+        <li><strong>2가지</strong><span>검색 진단 · 전환율 진단</span></li>
+        <li><strong>100점</strong><span>항목별 점수와 수리 순서</span></li>
+        <li><strong>0원</strong><span>설치·회원가입 없음</span></li>
+      </ul>
+      <p class="privacy">입력한 내용은 서버로 보내지 않습니다. 이 브라우저 안에서만 계산되고, 새로고침하면 사라집니다.</p>
+    </div>
+  </section>
+
+  <section class="tool">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="진단 종류">
+        <button type="button" class="tab is-active" id="tab-seo" role="tab" aria-selected="true" aria-controls="panel-seo">
+          <span class="tab-num">①</span>
+          <span class="tab-label">홈페이지 검색진단<small>SEO · AI 검색 · 100점</small></span>
+        </button>
+        <button type="button" class="tab" id="tab-cro" role="tab" aria-selected="false" aria-controls="panel-cro" tabindex="-1">
+          <span class="tab-num">②</span>
+          <span class="tab-label">상세페이지 전환율<small>카피 · CRO · 12문항</small></span>
+        </button>
+      </div>
+
+      <!-- ============ PANEL 1 : SEO ============ -->
+      <div class="panel" id="panel-seo" role="tabpanel" aria-labelledby="tab-seo">
+        <div class="card form-card no-print">
+          <div class="card-head">
+            <span class="step">01</span>
+            <div>
+              <h2>홈페이지 주소 <small>선택</small></h2>
+              <p>넣어 주시면 결과지에 바로 확인 링크(robots.txt·sitemap.xml)를 만들어 드립니다.</p>
+            </div>
+          </div>
+          <input type="url" id="site-url" class="input" placeholder="https://내가게주소.com" autocomplete="url" inputmode="url">
+          <p class="field-hint">예: <code>https://hyangja67park-del.github.io/ongi-web/</code></p>
+
+          <div class="card-head mt">
+            <span class="step">02</span>
+            <div>
+              <h2>페이지 소스(HTML) 붙여넣기</h2>
+              <p>페이지 전체 소스를 붙여넣으면 본문 구조까지, <code>&lt;head&gt;</code>만 붙여넣으면 검색·공유 설정만 진단합니다.</p>
+            </div>
+          </div>
+          <textarea id="html-input" class="textarea code" spellcheck="false" placeholder="<!DOCTYPE html>&#10;<html lang=&quot;ko&quot;>&#10;<head>&#10;  <title>...</title>&#10;  ..."></textarea>
+
+          <details class="mini">
+            <summary>소스 보는 방법 (PC 크롬 기준, 30초)</summary>
+            <ol>
+              <li>진단할 홈페이지를 엽니다.</li>
+              <li><kbd>Ctrl</kbd> + <kbd>U</kbd> 를 누릅니다. (맥은 <kbd>⌘</kbd> + <kbd>⌥</kbd> + <kbd>U</kbd>)</li>
+              <li>새로 열린 소스 창에서 <kbd>Ctrl</kbd> + <kbd>A</kbd> 로 전체 선택 후 복사해, 위 칸에 붙여넣습니다.</li>
+            </ol>
+            <p>휴대폰만 있으시면 어렵습니다. <a href="tel:+821024990516">전화 주시면</a> 대신 진단해 드립니다.</p>
+          </details>
+
+          <details class="mini">
+            <summary>크롤링 파일 3개 <span class="tag-opt">선택 · 있으면 더 정확</span></summary>
+            <p class="mini-note">주소 끝에 <code>/robots.txt</code>, <code>/sitemap.xml</code>, <code>/llms.txt</code>를 붙여 열리는 내용을 붙여넣으세요. 모르시면 아래에서 <strong>모르겠어요</strong>를 고르세요.</p>
+            <div class="crawl-grid">
+              <div class="crawl-item">
+                <label for="robots-input">robots.txt</label>
+                <textarea id="robots-input" rows="4" spellcheck="false" placeholder="User-agent: *&#10;Allow: /&#10;Sitemap: https://..."></textarea>
+                <select id="robots-state" aria-label="robots.txt 상태">
+                  <option value="unknown">모르겠어요</option>
+                  <option value="yes">있습니다</option>
+                  <option value="no">없습니다</option>
+                </select>
+              </div>
+              <div class="crawl-item">
+                <label for="sitemap-input">sitemap.xml</label>
+                <textarea id="sitemap-input" rows="4" spellcheck="false" placeholder="&lt;urlset&gt;&#10;  &lt;url&gt;&lt;loc&gt;https://...&lt;/loc&gt;&lt;/url&gt;"></textarea>
+                <select id="sitemap-state" aria-label="sitemap.xml 상태">
+                  <option value="unknown">모르겠어요</option>
+                  <option value="yes">있습니다</option>
+                  <option value="no">없습니다</option>
+                </select>
+              </div>
+              <div class="crawl-item">
+                <label for="llms-input">llms.txt <span class="tag-opt">참고</span></label>
+                <textarea id="llms-input" rows="4" spellcheck="false" placeholder="# 가게 이름&#10;&gt; 한 줄 소개"></textarea>
+                <select id="llms-state" aria-label="llms.txt 상태">
+                  <option value="unknown">모르겠어요</option>
+                  <option value="yes">있습니다</option>
+                  <option value="no">없습니다</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="run-seo">진단하기</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="sample-seo">예시로 해보기</button>
+            <button type="button" class="btn btn-quiet btn-sm" id="clear-seo">비우기</button>
+          </div>
+          <p class="form-note" id="seo-note" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="result" id="result-seo" aria-live="polite"></div>
+      </div>
+
+      <!-- ============ PANEL 2 : CRO ============ -->
+      <div class="panel" id="panel-cro" role="tabpanel" aria-labelledby="tab-cro" hidden>
+        <form class="card form-card cro-form no-print" id="cro-form" novalidate>
+          <div class="cro-intro">
+            <p class="eyebrow">LANDING · DETAIL PAGE</p>
+            <h2>상세페이지·랜딩, 손님이 <em>행동하게</em> 되어 있나요?</h2>
+            <p>우리 페이지를 떠올리며 12문항에 답해 주세요. 정답은 없습니다. 솔직하게 고를수록 처방이 정확해집니다.</p>
+            <div class="cro-progress" aria-hidden="true"><span id="cro-bar"></span></div>
+            <p class="cro-count" id="cro-count" role="status" aria-live="polite">0 / 12 응답</p>
+          </div>
+
+          <div class="questions" id="questions">
+            <fieldset class="q" data-id="q1" data-w="3" data-group="첫 3초·메시지">
+              <legend><span class="q-num">01</span> 첫 화면(스크롤 전)만 봐도 "누구를 위한, 무엇을 하는 곳"인지 5초 안에 알 수 있다.</legend>
+              <p class="q-hint">예: 첫 화면에 "남양주 화도읍, 매일 아침 굽는 천연발효 빵" 한 문장.</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q1" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q1" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q1" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-id="q2" data-w="3" data-group="첫 3초·메시지">
+              <legend><span class="q-num">02</span> 헤드라인이 기능이 아니라 <strong>손님이 얻는 것</strong>을 말한다.</legend>
+              <p class="q-hint">"최고의 기술력" 대신 "예약 없이 5분, 줄 서지 않는 점심".</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q2" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q2" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q2" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-id="q3" data-w="2" data-group="첫 3초·메시지">
+              <legend><span class="q-num">03</span> 손님이 겪는 문제를 <strong>손님이 쓰는 말</strong>로 짚어 준다.</legend>
+              <p class="q-hint">"고객 맞춤 솔루션" 대신 "인테리어 후 청소, 언제 해야 할지 모르시죠".</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q3" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q3" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q3" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-id="q4" data-w="2" data-group="증거·신뢰">
+              <legend><span class="q-num">04</span> Before/After, 또는 사용 전·후 변화를 사진이나 문장으로 보여 준다.</legend>
+              <p class="q-hint">시공 전후, 수리 전후, 다이어트 전후 — 같은 각도로 찍은 사진이 가장 강합니다.</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q4" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q4" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q4" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-id="q5" data-w="3" data-group="증거·신뢰">
+              <legend><span class="q-num">05</span> 실제 후기·사진·숫자가 <strong>버튼 가까이</strong>에 있다.</legend>
+              <p class="q-hint">이름·얼굴·구체적 상황이 담긴 후기 3개면 충분합니다.</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q5" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q5" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q5" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-id="q6" data-w="2" data-group="오퍼·가격">
+              <legend><span class="q-num">06</span> 가격 또는 비용 범위가 첫 화면에서 확인된다.</legend>
+              <p class="q-hint">"상담 후 안내"만 있으면 손님은 떠납니다. 시작가라도 보여 주세요.</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q6" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q6" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q6" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-id="q7" data-w="3" data-group="오퍼·가격">
+              <legend><span class="q-num">07</span> 받는 것(구성·혜택·기간)이 <strong>목록</strong>으로 정리돼 있다.</legend>
+              <p class="q-hint">무엇이 포함되고 무엇이 빠지는지 한눈에 보여야 합니다.</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q7" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q7" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q7" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-id="q8" data-w="2" data-group="오퍼·가격">
+              <legend><span class="q-num">08</span> FAQ가 실제 불안(환불, 기간, 실패하면?)을 다룬다.</legend>
+              <p class="q-hint">"자주 묻는 질문"에 정말 자주 묻는 것만. 회사 자랑은 빼고.</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q8" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q8" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q8" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-id="q9" data-w="3" data-group="행동 유도">
+              <legend><span class="q-num">09</span> 버튼은 <strong>한 가지 행동</strong>으로 통일돼 있고, 스크롤 없이 보인다.</legend>
+              <p class="q-hint">전화·카톡·예약·구매가 섞이면 아무것도 안 눌립니다.</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q9" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q9" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q9" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-id="q10" data-w="2" data-group="행동 유도">
+              <legend><span class="q-num">10</span> 버튼 문구가 "신청하기"가 아니라 <strong>얻는 것</strong>을 말한다.</legend>
+              <p class="q-hint">"무료 진단 받기", "우리 가게 견적 보기".</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q10" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q10" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q10" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-id="q11" data-w="2" data-group="모바일·일관성">
+              <legend><span class="q-num">11</span> 휴대폰에서 글씨가 읽기 좋고 버튼이 누르기 편하다.</legend>
+              <p class="q-hint">본문 16px 이상, 버튼 높이 44px 이상. 손님 대부분은 휴대폰으로 봅니다.</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q11" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q11" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q11" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-id="q12" data-w="3" data-group="모바일·일관성">
+              <legend><span class="q-num">12</span> 페이지 전체가 <strong>한 가지 주장</strong>만 일관되게 말한다.</legend>
+              <p class="q-hint">싸다·빠르다·고급스럽다를 한 페이지에 다 하면, 아무것도 기억에 남지 않습니다.</p>
+              <div class="q-opts">
+                <label><input type="radio" name="q12" value="1"><span>그렇다</span></label>
+                <label><input type="radio" name="q12" value="0.5"><span>애매하다</span></label>
+                <label><input type="radio" name="q12" value="0"><span>아니다</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="run-cro">전환율 진단하기</button>
+            <button type="button" class="btn btn-quiet btn-sm" id="clear-cro">다시 답하기</button>
+          </div>
+          <p class="form-note" id="cro-note" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="result" id="result-cro" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="wrap">
+      <div class="cta-card">
+        <div class="cta-copy">
+          <p class="eyebrow">NEXT STEP</p>
+          <h2>점수보다 중요한 건,<br>고치는 일입니다.</h2>
+          <p>어디를 어떻게 고쳐야 하는지 함께 정리해 드립니다. 주소만 보내주시면 정밀 진단해서, 손님이 찾아오는 페이지로 고쳐 드립니다.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="tel:+821024990516">전화 상담 010-2499-0516</a>
+          <a class="btn btn-ghost-light btn-lg" href="sms:01024990516">문자로 주소 보내기</a>
+          <p class="cta-note">당근 비즈프로필 <strong>온기웹 스튜디오</strong>로 채팅 주셔도 됩니다 · 상담·견적 무료</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="footer-brand" href="../">온기웹 스튜디오</a>
+      <p>가게와 회사의 매력을 담고, 사장님 일손까지 덜어주는 실전 AI 웹 스튜디오.</p>
+    </div>
+    <div class="footer-links">
+      <a href="../">홈</a>
+      <a href="../#works">포트폴리오</a>
+      <a href="../#pricing">견적 안내</a>
+      <a href="../#contact">제작 문의</a>
+    </div>
+    <div class="footer-call">
+      <a href="tel:+821024990516">010-2499-0516</a>
+      <p>경기도 남양주시 · 평일 09:00–19:00</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 온기웹 스튜디오</p>
+    <p>이 진단은 참고용 체크리스트이며, 검색 순위를 보장하지 않습니다.</p>
+  </div>
+</footer>
+
+<div class="print-head" id="print-head" aria-hidden="true">
+  <strong>온기웹 스튜디오 · 무료 자가진단 결과</strong>
+  <span id="print-meta"></span>
+</div>
+
+<noscript>
+  <div class="wrap"><p class="noscript">이 진단 도구는 브라우저에서 동작하는 자바스크립트가 필요합니다. 켜 주시거나, 전화(010-2499-0516)로 문의해 주세요.</p></div>
+</noscript>
+
+<script src="../assets/js/check.js?v=1" defer></script>
+</body>
+</html>

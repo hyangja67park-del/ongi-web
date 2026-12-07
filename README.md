@@ -10,6 +10,8 @@
 - `index.html` — 한 페이지 사이트 (히어로 · 제작 강점 · 포트폴리오 · 진행 방식 · 견적 안내 · 문의)
 - `assets/css/style.css` — 디자인 시스템 (아이보리 · 차콜 · 테라코타)
 - `assets/js/main.js` — 포트폴리오 필터, 문의 문구 생성기, 스크롤 리빌
+- `check/` — 무료 자가진단 도구 (① 홈페이지 검색·AI 검색 진단 ② 상세페이지 전환율 진단). API 키 없이 브라우저에서만 동작
+- `templates/diagnosis-report.html` — 영업용 정밀 진단 리포트 양식 (A4 3장, 인쇄/PDF용)
 - `assets/img/` — 실제 제작 화면 캡처 (WebP)
 - `assets/fonts/` — Pretendard · Noto Serif KR 서브셋 (woff2)
 
@@ -17,3 +19,16 @@
 
 글자는 `index.html`에서 그대로 고치면 됩니다. 폰트는 사용 중인 글자만 담은 서브셋이라,
 새로운 한글을 많이 추가하면 일부 글자가 기본 고딕으로 보일 수 있습니다.
+
+## 무료 자가진단 (`/check/`)
+
+- 주소: https://hyangja67park-del.github.io/ongi-web/check/
+- 홈페이지 소스(HTML)를 붙여넣으면 title·description·canonical·OG·JSON-LD·robots·sitemap·noindex·본문 구조를 자동 판별해 100점과 "가장 급한 수리 3가지"를 냅니다. robots.txt·sitemap.xml·llms.txt는 붙여넣거나 있다/없다로 답하면 반영됩니다.
+- 상세페이지는 12문항(가중치 30점)으로 전환율 점수와 처방을 냅니다.
+- 결과는 카톡 복사용 텍스트, A4 인쇄/PDF로 나옵니다. 입력값은 서버로 전송되지 않습니다.
+- 스타일: `assets/css/check.css`, 스크립트: `assets/js/check.js`, 폰트 서브셋: `assets/fonts/check-*.woff2`
+
+## 정밀 진단 리포트 양식 (`templates/`)
+
+- `templates/diagnosis-report.html` — 빈칸(점선)을 눌러 채우고 "인쇄 / PDF 저장"을 누르면 A4 3장으로 출력됩니다. 상단 "예시 채우기"로 작성 예를 볼 수 있습니다.
+- 사장님께는 PDF로 보내고, 원본 HTML은 내부에서만 씁니다(`noindex`).
