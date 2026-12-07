@@ -30,5 +30,5 @@
 
 ## 정밀 진단 리포트 양식 (`templates/`)
 
-- `templates/diagnosis-report.html` — 빈칸(점선)을 눌러 채우고 "인쇄 / PDF 저장"을 누르면 A4 3장으로 출력됩니다. 상단 "예시 채우기"로 작성 예를 볼 수 있습니다.
+- `templates/diagnosis-report.html` — 빈칸(점선)을 눌러 채우고 "인쇄 / PDF 저장"을 누르면 A4 4장으로 출력됩니다. 상단 "예시 채우기"로 작성 예를 볼 수 있습니다.
 - 사장님께는 PDF로 보내고, 원본 HTML은 내부에서만 씁니다(`noindex`).
