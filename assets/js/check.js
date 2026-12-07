@@ -719,7 +719,6 @@
     var bits = [today()];
     if (state.seo) bits.push("홈페이지 " + state.seo.score + "점 (" + state.seo.grade.label + ")");
     if (state.cro) bits.push("상세페이지 " + state.cro.score + "점 (" + state.cro.grade.label + ")");
-    if (state.seo && state.seo.target) bits.push(cut(state.seo.target, 60));
     return bits.join(" · ");
   }
 
