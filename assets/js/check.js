@@ -703,9 +703,7 @@
         if (status) status.textContent = ok ? "복사되었습니다. 카톡·문자에 붙여넣으세요." : "복사가 막혔습니다. 결과를 길게 눌러 선택해 주세요.";
         if (ok) {
           copyBtn.classList.add("is-copied");
-          var label = copyBtn.innerHTML;
-          copyBtn.textContent = "복사됨 ✓";
-          setTimeout(function () { copyBtn.classList.remove("is-copied"); copyBtn.innerHTML = label; }, 2200);
+          setTimeout(function () { copyBtn.classList.remove("is-copied"); }, 1800);
         }
       });
       return;

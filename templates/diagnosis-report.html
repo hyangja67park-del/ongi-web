@@ -218,33 +218,33 @@ td.fill{display:table-cell}
   <div class="scores">
     <div class="total">
       <span>종합 점수</span>
-      <strong id="total">62</strong>
+      <strong id="total">—</strong>
       <em>/ 100</em>
-      <b id="grade">보통</b>
+      <b id="grade">미정</b>
     </div>
     <div class="score-grid">
       <div class="score-card">
         <div class="sc-top"><span>SEO</span><small>검색 기본</small></div>
-        <div class="sc-num"><strong class="fill num" data-f="seo" contenteditable="true" data-max="100">58</strong><em>/100</em></div>
-        <div class="sc-bar"><i style="width:58%"></i></div>
+        <div class="sc-num"><strong class="fill num" data-f="seo" contenteditable="true" data-max="100" data-ph="00"></strong><em>/100</em></div>
+        <div class="sc-bar"><i style="width:0"></i></div>
         <p class="fill" data-f="seo-note" contenteditable="true" data-ph="한 줄 평가">제목·설명은 있으나 구조화 데이터와 사이트맵이 없습니다.</p>
       </div>
       <div class="score-card">
         <div class="sc-top"><span>GEO</span><small>AI 검색 인용</small></div>
-        <div class="sc-num"><strong class="fill num" data-f="geo" contenteditable="true" data-max="100">44</strong><em>/100</em></div>
-        <div class="sc-bar"><i style="width:44%"></i></div>
+        <div class="sc-num"><strong class="fill num" data-f="geo" contenteditable="true" data-max="100" data-ph="00"></strong><em>/100</em></div>
+        <div class="sc-bar"><i style="width:0"></i></div>
         <p class="fill" data-f="geo-note" contenteditable="true" data-ph="한 줄 평가">질문형 소제목과 첫 문단 요약이 없어 AI가 인용할 문장을 못 찾습니다.</p>
       </div>
       <div class="score-card">
         <div class="sc-top"><span>카피</span><small>메시지·설득</small></div>
-        <div class="sc-num"><strong class="fill num" data-f="copy" contenteditable="true" data-max="100">70</strong><em>/100</em></div>
-        <div class="sc-bar"><i style="width:70%"></i></div>
+        <div class="sc-num"><strong class="fill num" data-f="copy" contenteditable="true" data-max="100" data-ph="00"></strong><em>/100</em></div>
+        <div class="sc-bar"><i style="width:0"></i></div>
         <p class="fill" data-f="copy-note" contenteditable="true" data-ph="한 줄 평가">제품 설명은 충실하나 손님이 얻는 결과가 헤드라인에 없습니다.</p>
       </div>
       <div class="score-card">
         <div class="sc-top"><span>CRO</span><small>전환율</small></div>
-        <div class="sc-num"><strong class="fill num" data-f="cro" contenteditable="true" data-max="100">76</strong><em>/100</em></div>
-        <div class="sc-bar"><i style="width:76%"></i></div>
+        <div class="sc-num"><strong class="fill num" data-f="cro" contenteditable="true" data-max="100" data-ph="00"></strong><em>/100</em></div>
+        <div class="sc-bar"><i style="width:0"></i></div>
         <p class="fill" data-f="cro-note" contenteditable="true" data-ph="한 줄 평가">예약 버튼은 명확하나 가격과 후기가 버튼과 멀리 떨어져 있습니다.</p>
       </div>
     </div>
@@ -533,18 +533,19 @@ td.fill{display:table-cell}
   }
   function recalc(){
     var keys = ["seo","geo","copy","cro"];
-    var nums = keys.map(function(k){
-      var el = document.querySelector('[data-f="' + k + '"]');
+    var els = keys.map(function(k){ return document.querySelector('[data-f="' + k + '"]'); });
+    var nums = els.map(function(el){
       return el ? parseInt(el.textContent.replace(/[^0-9]/g,""),10) || 0 : 0;
     });
+    var blank = els.every(function(el){ return !el || el.textContent.trim() === ""; });
     nums.forEach(function(v,i){
       var card = document.querySelector('[data-f="' + keys[i] + '"]');
       var bar = card ? card.closest(".score-card").querySelector(".sc-bar i") : null;
       if (bar){ bar.style.width = Math.max(0, Math.min(100, v)) + "%"; bar.className = v >= 85 ? "g" : v >= 55 ? "m" : ""; }
     });
     var total = Math.round(nums.reduce(function(a,b){return a+b;},0) / nums.length);
-    document.getElementById("total").textContent = total;
-    document.getElementById("grade").textContent = gradeOf(total);
+    document.getElementById("total").textContent = blank ? "—" : total;
+    document.getElementById("grade").textContent = blank ? "미정" : gradeOf(total);
   }
 
   document.addEventListener("input", function(e){
@@ -599,10 +600,7 @@ td.fill{display:table-cell}
   });
 
   document.getElementById("reset").addEventListener("click", function(){
-    fields.forEach(function(el){
-      if (el.classList.contains("num")) return;
-      el.textContent = "";
-    });
+    fields.forEach(function(el){ el.textContent = ""; });
     recalc();
   });
 
