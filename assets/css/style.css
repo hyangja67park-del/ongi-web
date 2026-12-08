@@ -837,6 +837,12 @@ ol {
 .work-media:hover img {
   transform: scale(1.032);
 }
+.work-media.is-static {
+  cursor: default;
+}
+.work-media.is-static:hover img {
+  transform: none;
+}
 .work-cat {
   position: absolute;
   top: 14px;
