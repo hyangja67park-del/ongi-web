@@ -1697,6 +1697,13 @@ textarea:focus {
   .hero-facts span {
     font-size: 0.76rem;
   }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .footer-number {
+    white-space: nowrap;
+  }
   .call-actions {
     flex-direction: column;
   }
