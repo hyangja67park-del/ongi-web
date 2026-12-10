@@ -22,7 +22,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/check-pretendard.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/check-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/check.css?v=2">
+<link rel="stylesheet" href="../assets/css/check.css?v=3">
 <link rel="stylesheet" href="../assets/css/lock.css?v=1">
 
 </head>
@@ -89,7 +89,7 @@
       <h1>홈페이지가 <em>일하고 있는지</em>,<br>5분이면 알 수 있습니다.</h1>
       <p class="lead">손님이 검색에서 찾아오고, 카톡으로 공유되고, AI가 답변에 인용하는 페이지인지. 겉모습이 아니라 <strong>속을</strong> 봅니다. 설치도 회원가입도 없이, 지금 쓰는 브라우저에서 바로.</p>
       <ul class="hero-points">
-        <li><strong>2가지</strong><span>검색 진단 · 전환율 진단</span></li>
+        <li><strong>3가지</strong><span>검색 · 전환율 · 문의 구조</span></li>
         <li><strong>100점</strong><span>항목별 점수와 수리 순서</span></li>
         <li><strong>0원</strong><span>설치·회원가입 없음</span></li>
       </ul>
@@ -102,11 +102,15 @@
       <div class="tabs" role="tablist" aria-label="진단 종류">
         <button type="button" class="tab is-active" id="tab-seo" role="tab" aria-selected="true" aria-controls="panel-seo">
           <span class="tab-num">①</span>
-          <span class="tab-label">홈페이지 검색진단<small>SEO · AI 검색 · 100점</small></span>
+          <span class="tab-label"><span class="t-long">홈페이지 검색진단</span><span class="t-short">검색 진단</span><small>SEO · AI 검색 · 100점</small></span>
         </button>
         <button type="button" class="tab" id="tab-cro" role="tab" aria-selected="false" aria-controls="panel-cro" tabindex="-1">
           <span class="tab-num">②</span>
-          <span class="tab-label">상세페이지 전환율<small>카피 · CRO · 12문항</small></span>
+          <span class="tab-label"><span class="t-long">상세페이지 전환율</span><span class="t-short">전환율 진단</span><small>카피 · CRO · 12문항</small></span>
+        </button>
+        <button type="button" class="tab" id="tab-check" role="tab" aria-selected="false" aria-controls="panel-check" tabindex="-1">
+          <span class="tab-num">③</span>
+          <span class="tab-label"><span class="t-long">문의 전환 12항목</span><span class="t-short">문의 구조</span><small>완성 점검 · ○ △ ✗</small></span>
         </button>
       </div>
 
@@ -329,6 +333,185 @@
 
         <div class="result" id="result-cro" aria-live="polite"></div>
       </div>
+
+      <!-- ============ PANEL 3 : 문의 전환 12항목 ============ -->
+      <div class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+        <form class="card form-card no-print" id="check-form" novalidate>
+          <div class="cq-intro">
+            <p class="eyebrow">DELIVERY CHECK · 12 ITEMS</p>
+            <h2>문의가 오는 구조인가, <em>납품 전 12항목</em></h2>
+            <p>온기웹이 새 홈페이지를 내보내기 전에 쓰는 검수표입니다. 우리 가게 페이지에 그대로 대 보셔도 됩니다. 항목마다 <b>○ 충족 · △ 보완 · ✗ 없음</b>으로 표시하면 100점 환산 점수와 <b>고칠 순서</b>가 나옵니다.</p>
+            <div class="cq-progress" aria-hidden="true"><span id="check-bar"></span></div>
+            <p class="cq-count" id="check-count" role="status" aria-live="polite">0 / 12 판정</p>
+          </div>
+
+          <ol class="cq-list">
+            <li class="cq" data-id="k1" data-w="3" data-group="첫 3초" data-short="첫 화면 3초 메시지">
+              <span class="cq-no">01</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k1-label">첫 화면 3초 안에 <strong>무엇을·누구에게·왜 여기서</strong>인지 보이는가</p>
+                <p class="cq-hint">휴대폰으로 열어 3초만 보고 닫아 보세요. 무엇을 하는 곳인지 기억나면 통과입니다.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k1-label">
+                <label><input type="radio" name="k1" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k1" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k1" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+
+            <li class="cq" data-id="k2" data-w="3" data-group="숫자·신뢰" data-short="형용사를 숫자로">
+              <span class="cq-no">02</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k2-label">형용사(‘최고의 · 믿을 수 있는’)가 <strong>숫자</strong>(경력·건수·기간·후기 수)로 바뀌었는가</p>
+                <p class="cq-hint">'경험 많음' 대신 '2014년부터 12년, 시공 4,000건'처럼 확인되는 숫자만 씁니다.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k2-label">
+                <label><input type="radio" name="k2" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k2" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k2" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+
+            <li class="cq" data-id="k3" data-w="2" data-group="숫자·신뢰" data-short="손님 걱정 먼저 꺼내기">
+              <span class="cq-no">03</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k3-label">손님 걱정(추가금·실력·기간·연락·A/S)을 <strong>먼저 꺼내는 섹션</strong>이 있는가</p>
+                <p class="cq-hint">문의 직전에 망설이는 것을 먼저 말해 주면, 손님은 물어보지 않고 마음을 놓습니다.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k3-label">
+                <label><input type="radio" name="k3" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k3" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k3" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+
+            <li class="cq" data-id="k4" data-w="3" data-group="숫자·신뢰" data-short="비포·애프터 실제 사진">
+              <span class="cq-no">04</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k4-label">비포·애프터 또는 실제 작업 사례가 <strong>진짜 사진</strong>으로 있는가</p>
+                <p class="cq-hint">같은 각도에서 찍은 전·후 사진 2장이 긴 설명보다 강합니다. 없는 사진은 지어내지 않습니다.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k4-label">
+                <label><input type="radio" name="k4" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k4" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k4" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+
+            <li class="cq" data-id="k5" data-w="3" data-group="가격·절차" data-short="가격 또는 가격 기준">
+              <span class="cq-no">05</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k5-label">가격, 또는 <strong>가격이 정해지는 기준</strong>(시작가·평수·수량)이 있는가</p>
+                <p class="cq-hint">'상담 후 안내'만 있으면 손님은 비교할 수 없어 떠납니다. 시작가라도 보여 주세요.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k5-label">
+                <label><input type="radio" name="k5" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k5" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k5" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+
+            <li class="cq" data-id="k6" data-w="2" data-group="가격·절차" data-short="진행 절차 단계">
+              <span class="cq-no">06</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k6-label">진행 절차가 <strong>몇 단계</strong>인지 한눈에 보이는가</p>
+                <p class="cq-hint">'문의 → 견적 → 계약 → 작업 → A/S'처럼 4~5단계로, 단계마다 걸리는 시간을 붙입니다.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k6-label">
+                <label><input type="radio" name="k6" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k6" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k6" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+
+            <li class="cq" data-id="k7" data-w="2" data-group="가격·절차" data-short="FAQ 5개 이상">
+              <span class="cq-no">07</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k7-label">자주 묻는 질문(FAQ)이 <strong>5개 이상</strong>인가</p>
+                <p class="cq-hint">회사 자랑이 아니라 실제로 받은 질문 5개 — 환불·기간·우리 가게도 되나요. 답은 첫 문장에.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k7-label">
+                <label><input type="radio" name="k7" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k7" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k7" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+
+            <li class="cq" data-id="k8" data-w="3" data-group="문의 동선" data-short="문의 버튼 네 곳">
+              <span class="cq-no">08</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k8-label">문의 버튼이 <strong>네 곳</strong>(맨 위·중간·맨 아래·모바일 하단 고정)에 있는가</p>
+                <p class="cq-hint">스크롤 어디에 있어도 손이 닿는 곳에 같은 행동 버튼이 있어야 합니다.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k8-label">
+                <label><input type="radio" name="k8" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k8" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k8" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+
+            <li class="cq" data-id="k9" data-w="3" data-group="문의 동선" data-short="전화·문자·카톡 실제 연결">
+              <span class="cq-no">09</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k9-label">전화·문자·카톡·예약 버튼이 <strong>실제로 눌리는가</strong></p>
+                <p class="cq-hint">휴대폰으로 직접 눌러 확인합니다. tel:·sms:·카톡 채널·예약 링크가 살아 있어야 합니다.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k9-label">
+                <label><input type="radio" name="k9" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k9" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k9" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+
+            <li class="cq" data-id="k10" data-w="3" data-group="모바일" data-short="360px 모바일 안깨짐">
+              <span class="cq-no">10</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k10-label">360px 모바일에서 깨지지 않고, <strong>하단 버튼이 본문을 가리지 않는가</strong></p>
+                <p class="cq-hint">가로 넘침(스크롤) 0, 하단 고정 바 높이만큼 본문 아래 여백 확보, 긴 제목은 줄바꿈.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k10-label">
+                <label><input type="radio" name="k10" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k10" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k10" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+
+            <li class="cq" data-id="k11" data-w="2" data-group="기술·마감" data-short="title·OG·JSON-LD·sitemap·robots">
+              <span class="cq-no">11</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k11-label">title·description·OG·JSON-LD·sitemap·robots가 들어갔는가</p>
+                <p class="cq-hint">검색·카톡 공유·AI 답변에 잡히는 기본 세팅입니다. 1번 탭 진단에서 자동으로 확인됩니다.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k11-label">
+                <label><input type="radio" name="k11" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k11" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k11" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+
+            <li class="cq" data-id="k12" data-w="3" data-group="기술·마감" data-short="[입력 필요] 빈칸 없음">
+              <span class="cq-no">12</span>
+              <div class="cq-body">
+                <p class="cq-label" id="k12-label"><code>[입력 필요]</code>·<code>[사진 필요]</code> 같은 미완성 표시가 남아 있지 않은가</p>
+                <p class="cq-hint">남은 칸은 사장님 확인 목록으로 따로 뽑아 전달하고, 확인 전에는 납품하지 않습니다.</p>
+              </div>
+              <div class="cq-opts" role="radiogroup" aria-labelledby="k12-label">
+                <label><input type="radio" name="k12" value="1"><span><i>○</i>충족</span></label>
+                <label><input type="radio" name="k12" value="0.5"><span><i>△</i>보완</span></label>
+                <label><input type="radio" name="k12" value="0"><span><i>✗</i>없음</span></label>
+              </div>
+            </li>
+          </ol>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="run-check">12항목 점수 내기</button>
+            <button type="button" class="btn btn-quiet btn-sm" id="clear-check">다시 판정</button>
+          </div>
+          <p class="form-note" id="check-note" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="result" id="result-check" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 
@@ -380,6 +563,6 @@
 </div>
 
 <script src="../assets/js/lock.js?v=1"></script>
-<script src="../assets/js/check.js?v=2" defer></script>
+<script src="../assets/js/check.js?v=3" defer></script>
 </body>
 </html>

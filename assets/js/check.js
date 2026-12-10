@@ -16,8 +16,9 @@
   function len(s) { return Array.from(String(s || "")).length; }
   function cut(s, n) { s = String(s || ""); return len(s) > n ? Array.from(s).slice(0, n).join("") + "…" : s; }
   function pct(a, b) { return b > 0 ? Math.round((a / b) * 100) : 0; }
+  function fmtNum(n) { return String(Math.round(n * 10) / 10); }
 
-  var state = { seo: null, cro: null };
+  var state = { seo: null, cro: null, check: null };
 
   /* ---------------------------------------------------------------- tabs */
   var tabs = $$(".tab");
@@ -32,7 +33,8 @@
     });
     if (focusTab) document.getElementById(id).focus();
     if (history.replaceState) {
-      var url = location.pathname + location.search + (id === "tab-cro" ? "#cro" : "#seo");
+      var HASH = { "tab-cro": "#cro", "tab-check": "#check" };
+      var url = location.pathname + location.search + (HASH[id] || "#seo");
       history.replaceState(null, "", url);
     }
   }
@@ -48,6 +50,7 @@
     });
   });
   if (location.hash === "#cro") activateTab("tab-cro");
+  else if (location.hash === "#check") activateTab("tab-check");
 
   /* ------------------------------------------------------------- helpers */
   var AI_BOTS = ["gptbot", "ccbot", "perplexitybot", "claudebot", "claude-web", "google-extended", "bytespider", "amazonbot", "applebot-extended"];
@@ -423,14 +426,15 @@
 
   function areaBars(groups) {
     var order = ["검색 기본", "공유·정규화", "구조화 데이터", "콘텐츠·GEO", "크롤링", "신뢰·접근성",
-      "첫 3초·메시지", "증거·신뢰", "오퍼·가격", "행동 유도", "모바일·일관성"];
+      "첫 3초·메시지", "증거·신뢰", "오퍼·가격", "행동 유도", "모바일·일관성",
+      "첫 3초", "숫자·신뢰", "가격·절차", "문의 동선", "모바일", "기술·마감"];
     var html = "";
     order.forEach(function (name) {
       var g = groups[name];
       if (!g || !g.w) return;
       var p = pct(g.got, g.w);
       var cls = p >= 85 ? "g" : p >= 55 ? "m" : "";
-      html += '<div class="area"><div class="area-top"><b>' + esc(name) + '</b><span>' + Math.round(g.got) + " / " + g.w + "</span></div>" +
+      html += '<div class="area"><div class="area-top"><b>' + esc(name) + '</b><span>' + fmtNum(g.got) + " / " + g.w + "</span></div>" +
         '<div class="track"><i class="' + cls + '" style="width:' + p + '%"></i></div></div>';
     });
     return '<div class="areas">' + html + "</div>";
@@ -461,7 +465,7 @@
         html += "<tr><td class=\"val\">" + esc(it.group) + "</td><td>" + esc(it.label) + "</td><td class=\"" + mark + "\">" + word + "</td><td class=\"st\">" + Math.round(it.got) + " / " + it.w + "</td></tr>";
       } else {
         var cls = "st-" + (it.st === "info" ? "info" : it.st);
-        var icon = it.st === "pass" ? "✓" : it.st === "warn" ? "!" : it.st === "fail" ? "✕" : "–";
+        var icon = it.st === "pass" ? "✓" : it.st === "warn" ? "!" : it.st === "fail" ? "✗" : "–";
         html += "<tr><td class=\"st " + cls + "\">" + icon + "</td><td>" + esc(it.label) + "</td><td class=\"val\">" + esc(it.val) + "</td><td class=\"fix-cell\">" +
           (it.got < it.w || it.w === 0 ? it.fix : "") + "</td></tr>";
       }
@@ -584,6 +588,111 @@
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  /* ------------------------------------------- 문의 전환 12항목 점검 */
+  var CHECK_FIX = {
+    k1: "첫 화면 맨 위에 ‘누구에게 · 무엇을 · 어디서’를 한 문장으로 넣으세요. 예: ‘남양주 화도읍에서 2014년부터 짓는 단독주택, ○○건설.’ 사진보다 문장이 먼저 보이게 하고, 헤드라인 후보 3개 중 하나를 골라 확정합니다.",
+    k2: "‘경험 많음 · 최고의 기술력’을 찾아 ‘2014년부터 12년, 시공 4,000건’처럼 확인되는 숫자로 바꾸세요. 확인되지 않은 숫자는 쓰지 말고 [입력 필요]로 남겼다가 사장님께 확인합니다.",
+    k3: "문의 직전에 망설이는 것을 5개 적고(추가금·실력·기간·연락 귀찮음·A/S) 답하는 섹션을 숫자 다음, 서비스 앞에 넣으세요. ‘추가금은 견적서에 다 적습니다’처럼 한 줄로 끊어 줍니다.",
+    k4: "같은 각도·같은 거리에서 찍은 전·후 사진을 사례 3건 이상. 사진이 없으면 지어내지 말고 사진 요청 목록([사진 필요])을 사장님께 먼저 보냅니다.",
+    k5: "‘상담 후 안내’만 있으면 손님은 비교를 못 해 떠납니다. ‘기본 30만 원부터(평수별)’, ‘1박 12만 원부터’처럼 시작가나 가격이 정해지는 기준을 쓰세요.",
+    k6: "‘문의 → 방문 견적 → 계약 → 작업 → A/S’처럼 4~5단계로 나누고, 단계마다 걸리는 시간(당일·3일·1주)을 붙이세요.",
+    k7: "FAQ는 실제 문의에서 5개 이상 뽑으세요. 답은 첫 문장에 결론부터. <details>로 접어 두면 스크롤이 길어지지 않습니다.",
+    k8: "헤더 · 중간 섹션 끝 · 맨 아래 · 모바일 하단 고정 — 네 곳에 같은 행동 버튼을 두고, 문구도 ‘무료 견적 받기’ 하나로 통일하세요.",
+    k9: "휴대폰으로 직접 눌러 보세요. tel: · sms: · 카톡 채널 · 예약 링크가 살아 있는지, PC에서 전화번호를 눌러 바로 걸리는지 확인합니다. 죽은 링크 하나가 문의를 끊습니다.",
+    k10: "브라우저 폭 360px에서 확인하세요. 표는 가로 스크롤(.table-wrap)로 감싸고, 하단 고정 바 높이만큼 body에 padding-bottom을 주고, 긴 제목·주소는 줄바꿈되게 합니다.",
+    k11: "페이지별 title(60자 이내) · description(80~120자) · og:image(1200×630) · 업종에 맞는 JSON-LD(LocalBusiness) · sitemap.xml · robots.txt를 넣고, 서치콘솔·서치어드바이저에 등록합니다. 1번 탭에서 자동 진단됩니다.",
+    k12: "페이지 소스에서 ‘입력 필요’, ‘사진 필요’, ‘TODO’, ‘lorem’을 검색해 0건인지 확인하세요. 남은 칸은 사장님 확인 목록 표로 뽑아 전달하고, 확인 전에는 납품하지 않습니다."
+  };
+
+  var CHECK_GRADES = [
+    { min: 90, label: "납품 가능", cls: "good" },
+    { min: 75, label: "거의 완성", cls: "good" },
+    { min: 55, label: "보완 필요", cls: "mid" },
+    { min: 35, label: "구조 보강", cls: "low" },
+    { min: 0, label: "미완성", cls: "low" }
+  ];
+  function checkGradeOf(score) {
+    for (var i = 0; i < CHECK_GRADES.length; i++) if (score >= CHECK_GRADES[i].min) return CHECK_GRADES[i];
+    return CHECK_GRADES[CHECK_GRADES.length - 1];
+  }
+  var CHECK_MSG = {
+    high: "납품해도 되는 구조입니다. 남은 것은 숫자·후기·사진을 최신으로 유지하는 일입니다.",
+    good: "문의 동선은 거의 다 갖춰졌습니다. 비어 있는 한두 항목만 채우면 납품 기준을 넘습니다.",
+    mid: "모양은 있지만 손님이 망설이는 지점이 남아 있습니다. 아래 3가지를 먼저 채우세요.",
+    low: "문의로 이어지는 구조가 아직 약합니다. 첫 화면·가격·문의 버튼부터 순서대로 손보세요.",
+    bad: "지금은 손님이 와도 문의하지 않을 가능성이 큽니다. 12항목 중 아래 3가지만 먼저 고치세요."
+  };
+
+  function readCheck() {
+    var items = [], missing = 0;
+    $$(".cq").forEach(function (row) {
+      var name = row.getAttribute("data-id");
+      var w = parseFloat(row.getAttribute("data-w")) || 1;
+      var group = row.getAttribute("data-group") || "";
+      var short = row.getAttribute("data-short") || name;
+      var labelEl = row.querySelector(".cq-label");
+      var label = labelEl ? labelEl.textContent.replace(/\s+/g, " ").trim() : name;
+      var checked = row.querySelector('input[name="' + name + '"]:checked');
+      if (!checked) missing++;
+      var ratio = checked ? parseFloat(checked.value) : 0;
+      items.push({ group: group, label: label, short: short, w: w, got: w * ratio, ratio: ratio, fix: CHECK_FIX[name] || "" });
+    });
+    return { items: items, missing: missing };
+  }
+
+  function checkTable(items) {
+    var html = '<details class="checklist"><summary><span>전체 ' + items.length + '항목 보기</span></summary><div class="table-wrap"><table class="check ck">' +
+      '<thead><tr><th>판정</th><th>항목</th><th>점수</th><th>고치는 법</th></tr></thead><tbody>';
+    var lastGroup = "";
+    items.forEach(function (it) {
+      if (it.group !== lastGroup) {
+        html += '<tr class="check-group"><td colspan="4">' + esc(it.group) + "</td></tr>";
+        lastGroup = it.group;
+      }
+      var mark = it.ratio >= 1 ? "st-pass" : it.ratio > 0 ? "st-warn" : "st-fail";
+      var word = it.ratio >= 1 ? "○ 충족" : it.ratio > 0 ? "△ 보완" : "✗ 없음";
+      html += '<tr><td class="st ' + mark + '">' + word + "</td><td>" + esc(it.label) + '</td><td class="val">' + fmtNum(it.got) + " / " + it.w + "</td><td class=\"fix-cell\">" +
+        (it.ratio < 1 ? esc(it.fix) : "") + "</td></tr>";
+    });
+    return html + "</tbody></table></div></details>";
+  }
+
+  function renderCheck(res) {
+    var el = $("#result-check");
+    var groups = {};
+    res.items.forEach(function (it) {
+      groups[it.group] = groups[it.group] || { w: 0, got: 0 };
+      groups[it.group].w += it.w; groups[it.group].got += it.got;
+    });
+    var fixes = res.items.filter(function (it) { return it.ratio < 1; })
+      .sort(function (a, b) { return (b.w * (1 - b.ratio)) - (a.w * (1 - a.ratio)) || b.w - a.w; })
+      .slice(0, 3);
+    var wins = res.items.filter(function (it) { return it.ratio === 1; });
+
+    var fixHtml = fixes.length
+      ? '<ol class="fixes">' + fixes.map(function (f) {
+        return "<li><div><strong>" + esc(cut(f.label, 62)) + '<span class="w">' + f.w + "점</span></strong><p>" + esc(f.fix) + "</p></div></li>";
+      }).join("") + "</ol>"
+      : '<p class="win-chip">12항목 모두 충족입니다. 납품 기준을 넘었습니다.</p>';
+
+    el.innerHTML =
+      '<article class="report ' + res.grade.cls + '" id="report-check-card">' +
+      '<div class="report-hero">' + scoreRing(res.score, res.grade) +
+      '<div class="report-title"><p class="eyebrow">DELIVERY · INQUIRY STRUCTURE</p><h2>문의 전환 12항목 점검</h2>' +
+      '<p class="lede">' + esc(res.msg) + "</p>" +
+      '<div class="report-meta"><span>판정일 <b>' + esc(today()) + "</b></span><span>판정 <b>" + res.items.length + " / " + res.items.length + "</b></span><span>만점 <b>" + res.total + "점</b></span></div></div></div>" +
+      '<div class="report-body">' +
+      '<div class="block"><div class="block-head"><h3>먼저 고칠 3가지</h3><p>점수를 가장 많이 잃은 항목입니다</p></div>' + fixHtml + "</div>" +
+      '<div class="block"><div class="block-head"><h3>영역별 점수</h3></div>' + areaBars(groups) + "</div>" +
+      (wins.length ? '<div class="block"><div class="block-head"><h3>이미 갖춰진 것</h3></div><div class="wins">' +
+        wins.map(function (w) { return '<span class="win-chip">○ ' + esc(w.short) + "</span>"; }).join("") + "</div></div>" : "") +
+      '<div class="block">' + checkTable(res.items) + "</div>" +
+      "</div>" + actionsHtml("check") + "</article>";
+
+    animateRing(el);
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   /* -------------------------------------------------------------- events */
   function today() {
     var d = new Date();
@@ -662,6 +771,31 @@
     renderCro(res);
   });
 
+  $("#check-form").addEventListener("change", function () {
+    var answered = $$(".cq input:checked").length;
+    $("#check-count").textContent = answered + " / 12 판정";
+    $("#check-bar").style.width = (answered / 12 * 100) + "%";
+  });
+
+  $("#check-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var note = $("#check-note");
+    var r = readCheck();
+    if (r.missing > 0) {
+      note.textContent = r.missing + "항목이 남았습니다. 12항목을 모두 표시해 주세요. 아직이면 ‘✗ 없음’, 반쯤 되어 있으면 ‘△ 보완’을 고르시면 됩니다.";
+      var firstEmpty = $$(".cq").filter(function (row) { return !row.querySelector("input:checked"); })[0];
+      if (firstEmpty) firstEmpty.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    note.textContent = "";
+    var total = r.items.reduce(function (s, it) { return s + it.w; }, 0);
+    var got = r.items.reduce(function (s, it) { return s + it.got; }, 0);
+    var score = Math.round(got / total * 100);
+    var res = { items: r.items, score: score, total: total, grade: checkGradeOf(score), msg: msgFor(score, CHECK_MSG) };
+    state.check = res;
+    renderCheck(res);
+  });
+
   $("#sample-seo").addEventListener("click", function () {
     $("#site-url").value = "https://example-bakery.kr/";
     $("#html-input").value = SAMPLE;
@@ -693,11 +827,20 @@
     state.cro = null;
   });
 
+  $("#clear-check").addEventListener("click", function () {
+    $("#check-form").reset();
+    $("#check-count").textContent = "0 / 12 판정";
+    $("#check-bar").style.width = "0%";
+    $("#check-note").textContent = "";
+    $("#result-check").innerHTML = "";
+    state.check = null;
+  });
+
   document.addEventListener("click", function (e) {
     var copyBtn = e.target.closest("[data-copy]");
     if (copyBtn) {
       var kind = copyBtn.getAttribute("data-copy");
-      var text = kind === "seo" ? seoText(state.seo) : croText(state.cro);
+      var text = kind === "seo" ? seoText(state.seo) : kind === "check" ? checkText(state.check) : croText(state.cro);
       var status = copyBtn.parentElement.querySelector(".status");
       copyText(text).then(function (ok) {
         if (status) status.textContent = ok ? "복사되었습니다. 카톡·문자에 붙여넣으세요." : "복사가 막혔습니다. 결과를 길게 눌러 선택해 주세요.";
@@ -719,6 +862,7 @@
     var bits = [today()];
     if (state.seo) bits.push("홈페이지 " + state.seo.score + "점 (" + state.seo.grade.label + ")");
     if (state.cro) bits.push("상세페이지 " + state.cro.score + "점 (" + state.cro.grade.label + ")");
+    if (state.check) bits.push("문의 구조 " + state.check.score + "점 (" + state.check.grade.label + ")");
     return bits.join(" · ");
   }
 
@@ -773,6 +917,30 @@
     return L.join("\n");
   }
   function stripTags(s) { var d = document.createElement("div"); d.innerHTML = s; return (d.textContent || "").trim(); }
+
+  function checkText(res) {
+    if (!res) return "";
+    var L = [];
+    L.push("[온기웹 무료 자가진단 · 문의 전환 12항목] " + today());
+    L.push("점수: " + res.score + "/100 (" + res.grade.label + ")");
+    L.push("");
+    L.push("■ 12항목 판정");
+    res.items.forEach(function (it, i) {
+      var mark = it.ratio >= 1 ? "○" : it.ratio > 0 ? "△" : "✗";
+      L.push(mark + " " + (i + 1) + ". " + it.label + " (" + it.got + "/" + it.w + ")");
+    });
+    L.push("");
+    L.push("■ 먼저 고칠 3가지");
+    res.items.filter(function (it) { return it.ratio < 1; })
+      .sort(function (a, b) { return (b.w * (1 - b.ratio)) - (a.w * (1 - a.ratio)) || b.w - a.w; })
+      .slice(0, 3).forEach(function (f, i) {
+        L.push((i + 1) + ") " + f.label);
+        L.push("   → " + f.fix);
+      });
+    L.push("");
+    L.push("정밀 진단·수리 문의 — 온기웹 스튜디오 010-2499-0516");
+    return L.join("\n");
+  }
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
