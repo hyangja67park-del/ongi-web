@@ -27,7 +27,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#e9e2d8;color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#e9e2d8;color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.62;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a{color:var(--terra2)}
 
@@ -50,8 +50,9 @@ a{color:var(--terra2)}
 .brand svg{width:27px;height:27px;flex:none}
 .brand strong{display:block;font-size:14.5px;letter-spacing:-.03em}
 .brand em{display:block;font-style:normal;font-size:7.5px;letter-spacing:.2em;color:var(--muted2);margin-top:2px}
-.doc-no{text-align:right;font-size:11px;color:var(--muted2);line-height:1.65;letter-spacing:.01em}
+.doc-no{text-align:right;font-size:11px;color:var(--muted2);line-height:1.65;letter-spacing:.01em;white-space:nowrap}
 .doc-no b{display:block;font-family:var(--serif);font-weight:600;font-size:13px;color:var(--ink2);letter-spacing:-.01em}
+.doc-no span{display:block}
 
 .kicker{margin:24px 0 9px;font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--terra)}
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(25px,6.4vw,36px);line-height:1.35;letter-spacing:-.035em}
@@ -61,7 +62,7 @@ h1 em{font-style:normal;color:var(--terra)}
 
 /* ── 집계 칩 ───────────────────────────────────────── */
 .tally{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
-.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;background:var(--ivory);padding:4px 11px;font-size:12.5px;color:var(--ink2)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;background:var(--ivory);padding:4px 11px;font-size:12.5px;color:var(--ink2);white-space:nowrap}
 .chip b{font-weight:700;font-variant-numeric:tabular-nums}
 .chip.pass{border-color:#cfe0d4;background:var(--sage-soft);color:#2f5a3d}
 .chip.warn{border-color:#ecdcb9;background:var(--gold-soft);color:#7a4d10}
@@ -179,8 +180,13 @@ figcaption li{margin-top:2px}
   .sheet{max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0}
   .kicker{margin-top:14px}
   h1{font-size:21pt}
-  section{margin-top:18px}
-  .item,.step,.panel,.shot,.facts,.promise{break-inside:avoid}
+  section{margin-top:14px}
+  .sec-head{break-after:avoid;page-break-after:avoid}
+  .item{padding:8px 10px}
+  .lede{font-size:10.2pt}
+  .shot-frame{min-height:150px}
+  .shot-frame.phone{min-height:290px}
+  .item,.step,.panel,.shot,.facts,.promise,.legend{break-inside:avoid}
   .topbar button{display:none}
   a{color:inherit;text-decoration:none}
 }
@@ -233,7 +239,8 @@ figcaption li{margin-top:2px}
     </div>
     <div class="doc-no">
       <b>납품 검수 리포트</b>
-      OW-2026-1211-01 · 2026. 12. 11.
+      <span>OW-2026-1211-01</span>
+      <span>2026. 12. 11.</span>
     </div>
   </header>
 
