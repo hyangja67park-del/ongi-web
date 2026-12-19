@@ -4,42 +4,42 @@
 
 @font-face {
   font-family: "Pretendard";
-  src: url("../fonts/pretendard-400.woff2?v=2") format("woff2");
+  src: url("../fonts/pretendard-400.woff2?v=3") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Pretendard";
-  src: url("../fonts/pretendard-500.woff2?v=2") format("woff2");
+  src: url("../fonts/pretendard-500.woff2?v=3") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Pretendard";
-  src: url("../fonts/pretendard-600.woff2?v=2") format("woff2");
+  src: url("../fonts/pretendard-600.woff2?v=3") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Pretendard";
-  src: url("../fonts/pretendard-700.woff2?v=2") format("woff2");
+  src: url("../fonts/pretendard-700.woff2?v=3") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Noto Serif KR";
-  src: url("../fonts/notoserifkr-500.woff2?v=2") format("woff2");
+  src: url("../fonts/notoserifkr-500.woff2?v=3") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Noto Serif KR";
-  src: url("../fonts/notoserifkr-600.woff2?v=2") format("woff2");
+  src: url("../fonts/notoserifkr-600.woff2?v=3") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -702,6 +702,56 @@ ol {
   letter-spacing: 0;
 }
 
+/* ---------- trust ---------- */
+
+.trust {
+  padding: 54px 0 52px;
+  background: var(--paper);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.trust-head {
+  margin-bottom: 24px;
+}
+.trust-head h2 {
+  margin-top: 12px;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+}
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.trust-grid li {
+  padding: 24px 28px 4px 0;
+  border-right: 1px solid var(--line);
+}
+.trust-grid li + li {
+  padding-left: 28px;
+}
+.trust-grid li:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+.trust-num {
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--terra);
+}
+.trust-grid h3 {
+  margin-top: 10px;
+  font-size: 1.14rem;
+  letter-spacing: -0.03em;
+}
+.trust-grid p {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.78;
+  color: var(--muted);
+}
+
 /* ---------- strengths ---------- */
 
 .strengths {
@@ -1120,8 +1170,17 @@ ol {
   padding: 26px 0 28px;
   border-top: 1px solid var(--line);
 }
-.price-item:last-child {
+.price-item:last-of-type {
   border-bottom: 1px solid var(--line);
+}
+.price-item.price-featured {
+  border-top: 2px solid var(--terra);
+  border-left: 1px solid rgba(200, 90, 50, 0.2);
+  border-right: 1px solid rgba(200, 90, 50, 0.2);
+  border-radius: 4px;
+  padding: 26px 24px 30px;
+  margin-bottom: 14px;
+  background: linear-gradient(180deg, #fbf4ec 0%, #fffdfa 100%);
 }
 .price-head {
   display: flex;
@@ -1148,6 +1207,88 @@ ol {
   font-size: 0.92rem;
   line-height: 1.8;
   color: var(--muted);
+}
+.price-item .price-amount {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.price-featured .price-amount {
+  font-size: 1.68rem;
+}
+.price-item .price-amount em {
+  font-style: normal;
+  color: var(--terra-deep);
+}
+.price-item .price-amount strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.price-item .price-sub {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.price-includes {
+  margin-top: 14px;
+  display: grid;
+  gap: 7px;
+}
+.price-includes li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.price-includes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--terra);
+  opacity: 0.85;
+}
+.price-item .price-note {
+  margin-top: 14px;
+  padding: 11px 14px;
+  font-size: 0.82rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px dashed rgba(200, 90, 50, 0.35);
+  border-radius: 3px;
+}
+.price-note b {
+  color: var(--terra-deep);
+  font-weight: 600;
+}
+.price-common {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.price-common p + p {
+  margin-top: 8px;
+}
+.price-common strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.price-common b {
+  color: var(--ink-2);
+  font-weight: 600;
 }
 
 /* ---------- contact ---------- */
@@ -1182,13 +1323,12 @@ ol {
 .call-card::after {
   content: "";
   position: absolute;
-  right: -70px;
-  top: -70px;
+  right: 0;
+  top: 0;
   width: 220px;
   height: 220px;
-  border-radius: 50%;
   background: radial-gradient(
-    circle,
+    circle 156px at 180px 40px,
     rgba(200, 90, 50, 0.5) 0%,
     rgba(200, 90, 50, 0) 68%
   );
@@ -1642,6 +1782,28 @@ textarea:focus {
   .pricing {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+  .trust {
+    padding: 42px 0 40px;
+  }
+  .trust-grid {
+    grid-template-columns: 1fr;
+  }
+  .trust-grid li,
+  .trust-grid li + li {
+    padding: 20px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .trust-grid li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .price-item.price-featured {
+    padding: 22px 18px 26px;
+  }
+  .price-featured .price-amount {
+    font-size: 1.48rem;
   }
   .contact-grid {
     gap: 18px;

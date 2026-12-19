@@ -185,7 +185,7 @@
   if (!reduce && "IntersectionObserver" in window) {
     var targets = Array.prototype.slice.call(
       document.querySelectorAll(
-        ".hero-copy, .hero-visual, .section-head, .strength, .steps li, .price-item, .pricing-copy, .call-card, .builder, .section-head-row > div"
+        ".hero-copy, .hero-visual, .section-head, .trust-grid li, .strength, .steps li, .price-item, .pricing-copy, .call-card, .builder, .section-head-row > div"
       )
     );
     var groups = {};
@@ -217,7 +217,7 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ---------- active nav on scroll ---------- */
-  var sections = ["works", "why", "process", "contact"]
+  var sections = ["works", "why", "process", "pricing", "contact"]
     .map(function (id) {
       return document.getElementById(id);
     })
