@@ -25,9 +25,9 @@
 <meta name="twitter:description" content="제작비 0원, 연 12만 원 1년 주치의 플랜으로 만드는 사장님 홈페이지. 손님은 메뉴와 오시는 길을 보고, 사장님은 품절과 공지를 바꿉니다. 네이버·구글 검색 등록과 업무 도구까지 함께하는 남양주 온기웹 스튜디오.">
 <meta name="twitter:image" content="https://hyangja67park-del.github.io/ongi-web/assets/img/og.jpg?v=2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/pretendard-400.woff2?v=3" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/notoserifkr-600.woff2?v=3" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=14">
+<link rel="preload" href="assets/fonts/pretendard-400.woff2?v=4" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/notoserifkr-600.woff2?v=4" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=15">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,6 +36,7 @@
   "alternateName": "ONGI WEB STUDIO",
   "description": "가게와 회사의 매력을 담고, 사장님 일손까지 덜어주는 실전 AI 웹 스튜디오. 홍보 홈페이지와 업무 자동화 도구를 함께 만듭니다.",
   "telephone": "+82-10-2499-0516",
+  "founder": { "@type": "Person", "name": "박향자", "alternateName": "지니", "jobTitle": "온기웹 스튜디오 대표" },
   "areaServed": "대한민국",
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
@@ -44,6 +45,44 @@
     "closes": "18:00"
   },
   "address": { "@type": "PostalAddress", "addressRegion": "경기도 남양주시", "addressCountry": "KR" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "제작비가 0원인데 숨은 추가 비용이 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연 12만 원(부가세 별도) 주치의 플랜 외에 온기웹에 내는 추가 제작비는 없습니다. 도메인(연 1~2만 원)과 외부 AI 사용료 같은 실비만 실제 쓰신 만큼 별도입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "초기 세팅비 10만 원은 언제 면제되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연 12만 원 일시불 결제와 완료 후 솔직한 후기·포트폴리오 사례 공개에 동의해 주시면 선착순 7곳까지 전액 면제됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "1년 뒤에 연장하지 않으면 홈페이지는 사라지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 홈페이지·도메인·자료는 100% 사장님 소유입니다. 해지하셔도 위약금 없이 기존 파일과 자료를 그대로 이관·백업해 드립니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "제가 직접 사진이나 글자를 고칠 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 구글 시트나 AI 비서(피클)를 통해 말이나 표 수정만으로 바로 반영할 수 있게 연결해 드리고, 인수할 때 사용법도 안내해 드립니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계약서는 어렵고 길지 않나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "핵심 조건만 담은 1장짜리 간편 계약서로 진행합니다. 포함 범위, 금액, 수정 횟수만 한 장에 담아 서명 전에 분명하게 안내드립니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "가게 이름에 맞는 도메인(.kr, .com)도 연결되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 기존에 갖고 계신 도메인이나 새로 구입하신 도메인 모두 연결해 드립니다." }
+    }
+  ]
 }
 </script>
 </head>
@@ -66,9 +105,10 @@
     <nav class="nav" aria-label="주요 섹션">
       <a href="#works">포트폴리오</a>
       <a href="#why">제작 강점</a>
+      <a href="#about">대표 소개</a>
       <a href="free-check/">1분 자가진단</a>
-      <a href="#process">진행 방식</a>
       <a href="#pricing">요금제</a>
+      <a href="#faq">자주 묻는 질문</a>
       <a href="#contact">제작 문의</a>
     </nav>
     <a class="btn btn-call btn-call-header" href="tel:+821024990516">
@@ -82,9 +122,11 @@
   <div class="mobile-nav" id="mobile-nav" hidden>
     <a href="#works">포트폴리오</a>
     <a href="#why">제작 강점</a>
+    <a href="#about">대표 소개</a>
     <a href="free-check/">1분 무료 자가진단</a>
     <a href="#process">진행 방식</a>
     <a href="#pricing">요금제</a>
+    <a href="#faq">자주 묻는 질문</a>
     <a href="#contact">제작 문의</a>
     <a class="mobile-call" href="tel:+821024990516">전화 상담 · 010-2499-0516</a>
   </div>
@@ -104,6 +146,10 @@
             전화로 무료 상담 <span class="btn-num">010-2499-0516</span>
           </a>
           <a class="btn btn-ghost btn-lg" href="https://hyangja67park-del.github.io/demo-bakery/" target="_blank" rel="noopener">사장님 모드 눌러보기</a>
+        </div>
+        <div class="hero-promo">
+          <p class="hero-promo-main">초기 세팅비 10만 원 · <b>선착순 7곳 면제</b></p>
+          <p class="hero-promo-sub">(연 12만 원 일시불 + 후기·사례 공개 동의 시)</p>
         </div>
         <p class="hero-note">남양주 1인 스튜디오 · 상담한 사람이 끝까지 만듭니다</p>
       </div>
@@ -422,6 +468,10 @@
             <h3>기본 · 1년 주치의 플랜</h3>
             <span>대표 플랜</span>
           </div>
+          <div class="price-promo">
+            <p class="price-promo-main">초기 세팅비 10만 원 · <b>선착순 7곳 면제</b></p>
+            <p class="price-promo-sub">(연 12만 원 일시불 + 후기·사례 공개 동의 시)</p>
+          </div>
           <p class="price-amount">제작비 <em>0원</em> + 연 <strong>12만 원</strong></p>
           <p class="price-sub">부가세 별도(합계 132,000원) · 월 1만 원꼴 · 1년 선결제</p>
           <p>반응형 홈페이지를 만들어 드리고, 1년 동안 매달 점검하며 챙겨 드립니다. 호스팅과 네이버·구글 검색 등록은 기본으로 들어갑니다.</p>
@@ -430,7 +480,7 @@
             <li>매월 진단 리포트 · 월 1회 소폭 점검·수정</li>
             <li>초기 1개월 내 4회 무상 수정 · 사용법 안내(AI 비서 피클 설치 포함)</li>
           </ul>
-          <p class="price-note">초기 세팅비 10만 원은 연 12만 원 일시불 결제와 후기·사례 공개에 동의해 주시면 <b>선착순 7곳</b>에 한해 면제해 드립니다.</p>
+          <p class="price-note">선착순 7곳이 마감되면 초기 세팅비 10만 원이 적용됩니다.</p>
         </article>
         <article class="price-item">
           <div class="price-head">
@@ -466,6 +516,111 @@
           <p><strong>모든 플랜 공통</strong> — 홈페이지·도메인·자료는 <b>100% 사장님 소유</b>입니다. 해지하시면 그대로 이관·백업해 드리고 위약금은 없습니다. 계약은 <b>1장짜리 간편 계약서</b>로 합니다. 도메인(연 1~2만 원 내외)과 외부 AI 사용료 같은 실비는 실제 쓰신 만큼만 별도입니다.</p>
           <p>요금은 모두 부가세 별도입니다. 검색 순위나 문의 수 같은 결과를 보장하지는 않습니다.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-faq" id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-copy">
+        <p class="eyebrow">FAQ</p>
+        <h2>계약 전에 많이<br>물으시는 것들</h2>
+        <p>처음 홈페이지를 맡기실 때 걱정되는 부분부터 솔직하게 적었습니다. 더 궁금한 점은 전화로 편하게 물어보세요.</p>
+        <div class="faq-contact">
+          <span>전화 상담 · 평일 09:00–18:00</span>
+          <a href="tel:+821024990516">010-2499-0516</a>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q</span>
+            <span class="faq-question">제작비가 0원인데 숨은 추가 비용이 없나요?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>연 12만 원(부가세 별도) 주치의 플랜 외에 온기웹에 내는 추가 제작비는 없습니다. 도메인(연 1~2만 원)과 외부 AI 사용료 같은 실비만 실제 쓰신 만큼 별도입니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q</span>
+            <span class="faq-question">초기 세팅비 10만 원은 언제 면제되나요?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>연 12만 원 일시불 결제와 완료 후 솔직한 후기·포트폴리오 사례 공개에 동의해 주시면 <strong>선착순 7곳까지 전액 면제</strong>됩니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q</span>
+            <span class="faq-question">1년 뒤에 연장하지 않으면 홈페이지는 사라지나요?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>아닙니다. 홈페이지·도메인·자료는 <strong>100% 사장님 소유</strong>입니다. 해지하셔도 위약금 없이 기존 파일과 자료를 그대로 이관·백업해 드립니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q</span>
+            <span class="faq-question">제가 직접 사진이나 글자를 고칠 수 있나요?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>네. 구글 시트나 AI 비서(피클)를 통해 말이나 표 수정만으로 바로 반영할 수 있게 연결해 드리고, 인수할 때 사용법도 안내해 드립니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q</span>
+            <span class="faq-question">계약서는 어렵고 길지 않나요?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>핵심 조건만 담은 <strong>1장짜리 간편 계약서</strong>로 진행합니다. 포함 범위, 금액, 수정 횟수만 한 장에 담아 서명 전에 분명하게 안내드립니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q" aria-hidden="true">Q</span>
+            <span class="faq-question">가게 이름에 맞는 도메인(.kr, .com)도 연결되나요?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>네. 기존에 갖고 계신 도메인이나 새로 구입하신 도메인 모두 연결해 드립니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section section-about" id="about">
+    <div class="wrap about-grid">
+      <figure class="about-photo">
+        <picture>
+          <source srcset="assets/img/jini-portrait.webp?v=1" type="image/webp">
+          <img src="assets/img/jini-portrait.jpg?v=1" width="720" height="910" alt="책장 앞에서 책을 들고 미소 짓는 박향자(지니) 대표" loading="lazy">
+        </picture>
+        <figcaption>
+          <strong>박향자 <span>(지니)</span></strong>
+          <em>온기웹 스튜디오 대표</em>
+        </figcaption>
+      </figure>
+      <div class="about-body">
+        <p class="eyebrow">ABOUT · 대표 소개</p>
+        <h2>만드는 사람,<br>박향자 대표입니다</h2>
+        <blockquote class="about-quote">
+          <p>직접 장사와 운영을 해 봤기에, 사장님 가게에 실제로 문의가 오는 홈페이지와 쉬운 관리 도구를 만듭니다.</p>
+        </blockquote>
+        <ul class="about-career">
+          <li><span>01</span><strong>고려대학교 사학과 졸업 · 디지털튜터 1급</strong></li>
+          <li><span>02</span><strong>학원 운영 10여 년 · 온라인 쇼핑몰 6년 운영</strong></li>
+          <li><span>03</span><strong>정약용도서관 AI 무료 강의 · 기업·기관 AI 강사</strong></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -564,9 +719,10 @@
       <p class="footer-title">바로가기</p>
       <a href="#works">포트폴리오</a>
       <a href="#why">제작 강점</a>
+      <a href="#about">대표 소개</a>
       <a href="free-check/">1분 무료 자가진단</a>
-      <a href="#process">진행 방식</a>
       <a href="#pricing">요금제</a>
+      <a href="#faq">자주 묻는 질문</a>
       <a href="#contact">제작 문의</a>
     </div>
     <div class="footer-col footer-call">
@@ -587,6 +743,6 @@
   전화 상담 010-2499-0516
 </a>
 
-<script src="assets/js/main.js?v=9" defer></script>
+<script src="assets/js/main.js?v=10" defer></script>
 </body>
 </html>
