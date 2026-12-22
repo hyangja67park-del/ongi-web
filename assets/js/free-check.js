@@ -32,6 +32,56 @@
     { min: 0, cls: "low", label: "출발 전", msg: "검색에도, 문의 동선에도 거의 잡히지 않는 상태입니다. 새로 만드는 것보다 아래 3가지를 먼저 채우는 편이 빠릅니다." }
   ];
 
+  /* ---------- 가게 주치의 처방 차트 (2×2 사분면) ----------
+     가로축: 가게 준비도 (검색 · AI 노출 = A그룹)
+     세로축: 문의 전환력 (문의 전환 = B그룹) */
+  var QUADS = {
+    q1: {
+      no: "1사분면",
+      name: "든든한 가게",
+      title: "찾아오고, 문의까지 이어지는 가게입니다.",
+      desc: "손님이 검색과 AI에서 가게를 찾아오고, 문의 버튼까지 자연스럽게 이어지는 구조를 갖췄습니다. 지금 틀은 그대로 두고 새 소식과 후기로 살만 조금씩 붙이면 됩니다.",
+      rx: [
+        { k: "낭비 채널 걷어내기", t: "잘 되는 채널 하나만 남기고, 새 채널은 두세 번 올려 반응을 본 뒤에 정하세요." },
+        { k: "3종 홍보물·시트 연결", t: "새 메뉴·소식·후기를 블로그·네이버 플레이스·당근 글로 한 번에 만들어 꾸준히 올리고, 문의·예약은 구글 시트 한 장에 모아 관리하세요." },
+        { k: "AI 검색 AEO·GEO 보완", t: "매달 영업시간·가격·자주 묻는 질문(FAQ)을 최신으로 바꿔 두면 AI가 답할 때 계속 인용됩니다." }
+      ]
+    },
+    q2: {
+      no: "2사분면",
+      name: "숨은 맛집형 가게",
+      title: "오면 문의하는데, 찾아오는 길이 좁은 가게입니다.",
+      desc: "한번 오신 손님은 문의·예약까지 잘 이어지는데, 검색과 AI에서는 아직 가게가 잘 보이지 않습니다. 이미 가진 신뢰가 검색에 잡히게만 하면 바로 달라집니다.",
+      rx: [
+        { k: "낭비 채널 걷어내기", t: "반응 없는 홍보를 늘리기보다, 지금 잘 통하는 소개와 후기가 검색·지도에 보이게 하는 데 먼저 집중하세요." },
+        { k: "3종 홍보물·시트 연결", t: "이미 좋은 경력·후기·사진을 블로그·네이버 플레이스·당근 글 3종으로 풀어 쓰고, 문의·예약은 구글 시트 한 장에 차곡차곡 쌓아 두세요." },
+        { k: "AI 검색 AEO·GEO 보완", t: "가게 이름·지역·하는 일을 첫 화면과 페이지 제목에 넣고, FAQ와 글자 정보로 정리하면 AI가 답할 때 인용합니다." }
+      ]
+    },
+    q3: {
+      no: "3사분면",
+      name: "출발 전 가게",
+      title: "아직 보이지도, 이어지지도 않는 가게입니다.",
+      desc: "검색에도, 문의 동선에도 아직 잘 잡히지 않는 상태입니다. 거창하게 새로 만들기보다, 아래 세 가지를 순서대로 채우는 편이 가장 빠릅니다.",
+      rx: [
+        { k: "낭비 채널 걷어내기", t: "효과가 불분명한 유료 광고와 안 하는 SNS는 잠시 접고, 한 곳에만 힘을 모으세요." },
+        { k: "3종 홍보물·시트 연결", t: "블로그·네이버 플레이스·당근 글을 한 번에 만들어 올리고, 문의·예약은 구글 시트 한 장으로 정리하세요." },
+        { k: "AI 검색 AEO·GEO 보완", t: "첫 화면 한 문장 소개, 글자로 된 영업시간·주소·전화, FAQ, 네이버·구글 검색 등록까지 3종 세트로 채우세요." }
+      ]
+    },
+    q4: {
+      no: "4사분면",
+      name: "문턱 높은 가게",
+      title: "찾아오긴 하는데, 문의 전에 나가는 가게입니다.",
+      desc: "검색과 AI에서 가게는 찾아오지만, 막상 들어온 손님이 가격·후기·버튼 앞에서 망설이다 나가는 상태입니다. 문턱을 낮추는 것만으로 문의가 달라집니다.",
+      rx: [
+        { k: "낭비 채널 걷어내기", t: "방문만 늘리는 채널은 줄이고, 문의 버튼 하나로 이어지는 동선에 집중하세요." },
+        { k: "3종 홍보물·시트 연결", t: "실제 사진·후기·가격·사례를 블로그·네이버 플레이스·당근 글 3종으로 올려 ‘왜 여기여야 하는지’를 보여 주세요." },
+        { k: "AI 검색 AEO·GEO 보완", t: "자주 듣는 걱정(가격·주차·예약·환불)을 FAQ로 먼저 답해 두면 AI 답변에서도 신뢰를 줍니다." }
+      ]
+    }
+  };
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -107,6 +157,81 @@
   }
 
   /* ---------- 결과 그리기 ---------- */
+  function pctOf(k) {
+    var g = GROUPS[k];
+    return g && g.w ? Math.round((g.got / g.w) * 100) : 0;
+  }
+
+  function quadOf(x, y) {
+    if (x >= 50 && y >= 50) return "q1";
+    if (x < 50 && y >= 50) return "q2";
+    if (x < 50 && y < 50) return "q3";
+    return "q4";
+  }
+
+  function chartSvg(x, y, q) {
+    var P0 = 18, P1 = 382, SPAN = P1 - P0;
+    var cx = P0 + SPAN * (x / 100);
+    var cy = P1 - SPAN * (y / 100);
+    var lx = Math.max(54, Math.min(346, cx));
+    var ly = cy > 336 ? cy - 16 : cy + 30;
+    function quadRect(id, rx, ry, fill, active) {
+      return '<rect x="' + rx + '" y="' + ry + '" width="182" height="182" fill="' + fill + '"' +
+        (active ? ' stroke="var(--terra)" stroke-width="2"' : '') + '/>';
+    }
+    function quadText(tx, ty, name, sub, active) {
+      return '<g' + (active ? ' class="q-is-active"' : '') + '>' +
+        '<text class="q-label" x="' + tx + '" y="' + ty + '" text-anchor="middle">' + name + '</text>' +
+        '<text class="q-sub" x="' + tx + '" y="' + (ty + 15) + '" text-anchor="middle">' + sub + '</text></g>';
+    }
+    var a11y = "가게 준비도 " + x + "점, 문의 전환력 " + y + "점. " + QUADS[q].no + ", " + QUADS[q].name + ".";
+    return '<svg class="fc-chart-svg" viewBox="0 0 400 400" role="img" aria-label="' + esc(a11y) + '">' +
+      '<defs><clipPath id="fcChartClip"><rect x="18" y="18" width="364" height="364" rx="16"/></clipPath></defs>' +
+      '<g clip-path="url(#fcChartClip)">' +
+      quadRect("q2", 18, 18, "var(--gold-soft)", q === "q2") +
+      quadRect("q1", 200, 18, "var(--sage-soft)", q === "q1") +
+      quadRect("q3", 18, 200, "var(--ivory-2)", q === "q3") +
+      quadRect("q4", 200, 200, "var(--terra-soft)", q === "q4") +
+      '<line x1="200" y1="18" x2="200" y2="382" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 4"/>' +
+      '<line x1="18" y1="200" x2="382" y2="200" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 4"/>' +
+      quadText(109, 42, "숨은 맛집형", "오면 통하는 가게", q === "q2") +
+      quadText(291, 42, "든든한 가게", "찾아오고 문의까지", q === "q1") +
+      quadText(109, 350, "출발 전", "안 보이고 안 이어짐", q === "q3") +
+      quadText(291, 350, "문턱 높은 가게", "찾아와도 망설이는", q === "q4") +
+      '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="382" stroke="var(--terra)" stroke-width="1" stroke-dasharray="3 4" opacity=".45"/>' +
+      '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="18" y2="' + cy.toFixed(1) + '" stroke="var(--terra)" stroke-width="1" stroke-dasharray="3 4" opacity=".45"/>' +
+      '</g>' +
+      '<rect x="18" y="18" width="364" height="364" rx="16" fill="none" stroke="var(--line)" stroke-width="1.2"/>' +
+      '<circle class="fc-dot-halo" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="16" fill="var(--terra)" opacity=".35"/>' +
+      '<g class="fc-dot-pop">' +
+      '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="9" fill="var(--terra)" stroke="#fff" stroke-width="3"/>' +
+      '<text class="fc-dot-label" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle">우리 가게</text>' +
+      '</g></svg>';
+  }
+
+  function chartBlock(x, y) {
+    var q = quadOf(x, y);
+    var Q = QUADS[q];
+    return '<div class="fc-block fc-chart-block">' +
+      '<div class="fc-block-head"><h4>가게 주치의 처방 차트</h4>' +
+      '<p>점수가 찍힌 칸을 보시면, 지금 바로 할 일 3가지가 보입니다</p></div>' +
+      '<div class="fc-chart-grid">' +
+      '<div class="fc-chart-col">' +
+      '<div class="fc-chart-axis is-y"><b>↑ 문의 전환력</b><span>전화 · 예약 · 신뢰 · 반박제거</span></div>' +
+      chartSvg(x, y, q) +
+      '<div class="fc-chart-axis is-x"><b>가게 준비도 →</b><span>홈페이지 · 후기 · 검색</span></div>' +
+      '<div class="fc-chart-pair"><span>가게 준비도 <b>' + x + '</b></span><span>문의 전환력 <b>' + y + '</b></span></div>' +
+      '</div>' +
+      '<div class="fc-quad-card is-' + q + '">' +
+      '<span class="fc-quad-badge">' + esc(Q.no) + ' · ' + esc(Q.name) + '</span>' +
+      '<h5 class="fc-quad-name">' + esc(Q.title) + '</h5>' +
+      '<p class="fc-quad-desc">' + esc(Q.desc) + '</p>' +
+      '<ol class="fc-rx">' + Q.rx.map(function (r) {
+        return '<li><strong>' + esc(r.k) + '</strong><p>' + esc(r.t) + '</p></li>';
+      }).join("") + '</ol>' +
+      '</div></div></div>';
+  }
+
   function ring(score, grade) {
     var C = 326.7;
     return '<div class="fc-score">' +
@@ -175,6 +300,7 @@
       .sort(function (a, b) { return b.w - a.w || a.id.localeCompare(b.id); })
       .slice(0, 3);
     var wins = res.items.filter(function (it) { return it.yes; });
+    var xPct = pctOf("A"), yPct = pctOf("B");
     var wasEmpty = !resultEl.innerHTML;
 
     resultEl.innerHTML =
@@ -190,6 +316,7 @@
       "<span>만점 <b>" + res.max + "점</b></span>" +
       "</div></div></div>" +
       '<div class="fc-report-body">' +
+      chartBlock(xPct, yPct) +
       '<div class="fc-block"><div class="fc-block-head"><h4>가장 급한 보완 3가지</h4><p>점수를 가장 많이 잃은 항목부터</p></div>' +
       fixList(fixes) + "</div>" +
       winChips(wins) +
