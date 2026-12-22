@@ -173,16 +173,18 @@
     var P0 = 18, P1 = 382, SPAN = P1 - P0;
     var cx = P0 + SPAN * (x / 100);
     var cy = P1 - SPAN * (y / 100);
-    var lx = Math.max(54, Math.min(346, cx));
-    var ly = cy > 336 ? cy - 16 : cy + 30;
+    /* "우리 가게" 이름표는 점에서 가운데 쪽으로 붙여 사분면 이름과 겹치지 않게 */
+    var rightSide = cx >= 200;
+    var lx = rightSide ? cx - 26 : cx + 26;
+    var ly = cy + 5;
+    var anchor = rightSide ? "end" : "start";
     function quadRect(id, rx, ry, fill, active) {
       return '<rect x="' + rx + '" y="' + ry + '" width="182" height="182" fill="' + fill + '"' +
         (active ? ' stroke="var(--terra)" stroke-width="2"' : '') + '/>';
     }
-    function quadText(tx, ty, name, sub, active) {
+    function quadText(tx, ty, anchor, name, active) {
       return '<g' + (active ? ' class="q-is-active"' : '') + '>' +
-        '<text class="q-label" x="' + tx + '" y="' + ty + '" text-anchor="middle">' + name + '</text>' +
-        '<text class="q-sub" x="' + tx + '" y="' + (ty + 15) + '" text-anchor="middle">' + sub + '</text></g>';
+        '<text class="q-label" x="' + tx + '" y="' + ty + '" text-anchor="' + anchor + '">' + name + '</text></g>';
     }
     var a11y = "가게 준비도 " + x + "점, 문의 전환력 " + y + "점. " + QUADS[q].no + ", " + QUADS[q].name + ".";
     return '<svg class="fc-chart-svg" viewBox="0 0 400 400" role="img" aria-label="' + esc(a11y) + '">' +
@@ -194,10 +196,10 @@
       quadRect("q4", 200, 200, "var(--terra-soft)", q === "q4") +
       '<line x1="200" y1="18" x2="200" y2="382" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 4"/>' +
       '<line x1="18" y1="200" x2="382" y2="200" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 4"/>' +
-      quadText(109, 42, "숨은 맛집형", "오면 통하는 가게", q === "q2") +
-      quadText(291, 42, "든든한 가게", "찾아오고 문의까지", q === "q1") +
-      quadText(109, 350, "출발 전", "안 보이고 안 이어짐", q === "q3") +
-      quadText(291, 350, "문턱 높은 가게", "찾아와도 망설이는", q === "q4") +
+      quadText(30, 48, "start", "숨은 맛집형", q === "q2") +
+      quadText(370, 48, "end", "든든한 가게", q === "q1") +
+      quadText(30, 352, "start", "출발 전", q === "q3") +
+      quadText(370, 352, "end", "문턱 높은 가게", q === "q4") +
       '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="382" stroke="var(--terra)" stroke-width="1" stroke-dasharray="3 4" opacity=".45"/>' +
       '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="18" y2="' + cy.toFixed(1) + '" stroke="var(--terra)" stroke-width="1" stroke-dasharray="3 4" opacity=".45"/>' +
       '</g>' +
@@ -205,7 +207,7 @@
       '<circle class="fc-dot-halo" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="16" fill="var(--terra)" opacity=".35"/>' +
       '<g class="fc-dot-pop">' +
       '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="9" fill="var(--terra)" stroke="#fff" stroke-width="3"/>' +
-      '<text class="fc-dot-label" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle">우리 가게</text>' +
+      '<text class="fc-dot-label" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '">우리 가게</text>' +
       '</g></svg>';
   }
 

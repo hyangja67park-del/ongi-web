@@ -692,19 +692,12 @@ a { color: inherit; text-decoration: none; }
 }
 .fc-chart-svg .q-label {
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  fill: var(--muted);
+  fill: var(--muted-2);
   letter-spacing: -0.03em;
 }
-.fc-chart-svg .q-sub {
-  font-family: var(--sans);
-  font-size: 10px;
-  font-weight: 500;
-  fill: var(--muted-2);
-}
 .fc-chart-svg .q-is-active .q-label { fill: var(--terra-deep); }
-.fc-chart-svg .q-is-active .q-sub { fill: var(--ink-2); }
 .fc-chart-svg .fc-dot-label {
   font-family: var(--sans);
   font-size: 12px;
