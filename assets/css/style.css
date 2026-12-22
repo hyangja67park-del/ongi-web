@@ -734,6 +734,24 @@ ol {
   letter-spacing: 0;
 }
 
+/* ---------- 3D 대문 아래 실적 띠 ---------- */
+.hero-facts-band {
+  position: relative;
+  background: var(--ivory);
+  padding: 10px 0 6px;
+}
+.hero-facts-band .hero-facts {
+  margin-top: 0;
+  border-top-color: var(--line-soft);
+}
+
+/* 고정 헤더(66~78px) 아래로 대문 내용이 가리지 않도록: 낮은 가로 화면(휴대폰 눕힘 등)에서도 상단 여백 확보 */
+@media (min-aspect-ratio: 1/1) and (max-height: 620px) {
+  body #ongi-hero3d {
+    --top: 84px;
+  }
+}
+
 /* ---------- trust ---------- */
 
 .trust {
