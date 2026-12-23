@@ -301,7 +301,7 @@ ol {
 .header-inner {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
   height: 78px;
 }
 
@@ -347,7 +347,7 @@ ol {
 
 .nav {
   display: flex;
-  gap: 30px;
+  gap: 24px;
   margin-left: auto;
   font-size: 0.94rem;
   font-weight: 500;
@@ -2345,6 +2345,20 @@ textarea:focus {
   margin: 0;
   font-size: 0.78rem;
   color: var(--muted);
+}
+
+/* 성장기 링크 추가(2026-12-23): 1081~1160 구간에서 헤더가 넘치지 않게 */
+@media (max-width: 1160px) {
+  .nav {
+    gap: 16px;
+    font-size: 0.88rem;
+  }
+  .btn-call-header {
+    padding: 9px 14px 9px 12px;
+  }
+  .btn-call-header em {
+    display: none;
+  }
 }
 
 @media (max-width: 1080px) {
