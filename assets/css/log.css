@@ -554,7 +554,9 @@ h1, h2, h3 { margin: 0; }
 .lg-prose strong { color: var(--ink); font-weight: 700; }
 
 /* findings / steps */
-.lg-findings, .lg-steps { display: grid; gap: 12px; margin: 22px 0 6px; }
+.lg-findings, .lg-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 22px 0 6px; }
+.lg-findings li, .lg-steps li { min-width: 0; }
+.lg-findings h3, .lg-findings p, .lg-steps h3, .lg-steps p { overflow-wrap: anywhere; }
 .lg-findings li, .lg-steps li {
   position: relative;
   padding: 18px 20px 18px 62px;
@@ -931,6 +933,97 @@ h1, h2, h3 { margin: 0; }
   color: var(--terra-deep);
   font-weight: 800;
 }
+
+/* ---------- 02호: 주소·301 리다이렉트 그림 ---------- */
+
+.lg-addr {
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.lg-addr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--ivory-2);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.lg-addr-head b { color: var(--ink-2); font-weight: 800; }
+.lg-addr-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+.lg-addr-host {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.lg-code {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.lg-code--200 { background: #f1ece5; color: #7d726a; }
+.lg-code--301 { background: var(--sage-soft); color: var(--sage); }
+.lg-addr-to,
+.lg-addr-tag {
+  flex: none;
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.lg-addr-to { color: var(--sage); }
+.lg-addr-tag { color: var(--terra-deep); }
+
+.lg-net-lock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px 10px;
+  border-radius: 2px;
+  background: var(--sage-soft);
+  color: var(--sage);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.lg-net-lock .lg-lock { padding: 2px 6px; }
+.lg-net-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.lg-net-badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid #c9d9cd;
+  background: var(--paper);
+  color: var(--sage);
+  font-size: 0.62rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.lg-net-badges svg { width: 9px; height: 9px; flex: none; }
+.lg-net-note { font-size: 0.66rem; line-height: 1.5; color: var(--muted); }
 
 /* ---------- comparison table ---------- */
 
