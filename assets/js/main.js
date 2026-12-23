@@ -185,7 +185,7 @@
   if (!reduce && "IntersectionObserver" in window) {
     var targets = Array.prototype.slice.call(
       document.querySelectorAll(
-        ".hero-copy, .hero-visual, .section-head, .trust-grid li, .strength, .steps li, .price-item, .pricing-copy, .faq-copy, .faq-item, .about-photo, .about-body, .call-card, .builder, .section-head-row > div"
+        ".hero-copy, .hero-visual, .section-head, .trust-grid li, .strength, .steps li, .price-card, .pricing-head, .faq-copy, .faq-item, .about-photo, .about-body, .call-card, .builder, .section-head-row > div"
       )
     );
     var groups = {};
