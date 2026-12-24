@@ -1,5 +1,5 @@
 /* ==========================================================================
-   온기웍스 성장기 (/log/) — 가명 기반 Before → After 기록
+   온기웍스 성장기 (/log/) — 사장님 동의 기반 Before → After 기록
    디자인 시스템: 아이보리 · 차콜 · 테라코타 (메인 사이트·/free-check/와 동일)
    ========================================================================== */
 
@@ -1025,6 +1025,113 @@ h1, h2, h3 { margin: 0; }
 .lg-net-badges svg { width: 9px; height: 9px; flex: none; }
 .lg-net-note { font-size: 0.66rem; line-height: 1.5; color: var(--muted); }
 
+/* ---------- 01호: 2026-12-24 현장 사진·사장님 한마디 ---------- */
+
+.lg-ext {
+  color: var(--terra-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+.lg-ext:hover { color: var(--terra); }
+
+.lg-photo { margin: 24px 0 0; }
+.lg-photo picture { display: block; }
+.lg-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--ivory-2);
+  box-shadow: 0 24px 44px -34px rgba(28, 25, 23, 0.55);
+}
+.lg-photo figcaption {
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--terra);
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+.lg-quote {
+  margin: 18px 0 0;
+  padding: 26px 28px 24px;
+  background: var(--sage-soft);
+  border: 1px solid #cddccf;
+  border-top: 2px solid var(--sage);
+  border-radius: 4px;
+}
+.lg-quote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  font-weight: 600;
+  line-height: 1.72;
+  letter-spacing: -0.03em;
+  color: #274430;
+  word-break: keep-all;
+}
+.lg-quote cite {
+  display: block;
+  margin-top: 12px;
+  font-style: normal;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--sage);
+  letter-spacing: -0.01em;
+}
+
+.lg-subhead {
+  margin: 28px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.12rem, 2.2vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.lg-updates { display: grid; gap: 10px; margin: 14px 0 0; }
+.lg-updates li {
+  position: relative;
+  min-width: 0;
+  padding: 14px 18px 14px 46px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  line-height: 1.78;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.lg-updates li::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  border: 1px solid #c9d9cd;
+}
+.lg-updates li::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 22px;
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid var(--sage);
+  border-bottom: 2px solid var(--sage);
+  transform: rotate(-45deg);
+}
+.lg-updates b { color: var(--ink-2); font-weight: 700; }
+
 /* ---------- comparison table ---------- */
 
 .lg-compare {
@@ -1237,6 +1344,10 @@ h1, h2, h3 { margin: 0; }
   .lg-compare-head { font-size: 0.7rem; letter-spacing: 0.02em; }
   .lg-compare-head span { padding: 10px 8px; }
   .lg-tip { padding: 22px 20px 22px 22px; }
+  .lg-quote { padding: 22px 18px 20px; }
+  .lg-updates li { padding: 13px 14px 13px 42px; }
+  .lg-updates li::before { left: 13px; top: 16px; }
+  .lg-updates li::after { left: 17px; top: 21px; }
 
   .lg-footer-inner { flex-direction: column; gap: 22px; }
   .lg-footer-bottom { flex-direction: column; }
