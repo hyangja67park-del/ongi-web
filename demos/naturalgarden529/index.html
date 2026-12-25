@@ -23,9 +23,10 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/img/hero-winter.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/img/hero-winter.webp" as="image" type="image/webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" href="assets/img/hero-winter-m.webp" as="image" type="image/webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" href="assets/fonts/ng-batang.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=1">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -53,7 +54,9 @@
 <div class="preview">사장님께 선물로 드리는 홈페이지 시안입니다 · 비공개 미리보기</div>
 
 <header class="hdr" id="hdr">
-  <a class="hdr__logo" href="#top" aria-label="내추럴가든529 처음으로">내추럴가든<b>529</b></a>
+  <a class="hdr__logo" href="#top" aria-label="내추럴가든529 처음으로">
+    <img src="assets/img/logo-naturalgarden529.svg" width="600" height="100" alt="Natural Garden 529">
+  </a>
   <nav class="hdr__nav" aria-label="주요 메뉴">
     <a href="#map">정원 지도</a>
     <a href="#seasons">사계절</a>
@@ -69,21 +72,48 @@
 
 <main id="main">
 
-<!-- ── 대문 ─────────────────────────────────────────── -->
-<section class="hero" id="top" aria-label="내추럴가든529">
-  <img class="hero__img" src="assets/img/hero-winter.webp" width="1600" height="900" alt="소나무와 맷돌길, 크리스마스 장식을 단 돌집 본관의 겨울 정원" fetchpriority="high" decoding="async">
-  <div class="hero__scrim" aria-hidden="true"></div>
-  <p class="hero__date">2026. 12. 24 · 겨울</p>
-  <div class="hero__in">
-    <p class="hero__kick">양평군 서종면 · 벽계천 산자락</p>
-    <h1 class="hero__title">계절이 머무는<br>3,000평 정원</h1>
-    <p class="hero__sub">사계절을 걷는 산자락 정원, 내추럴가든529</p>
-    <div class="hero__cta">
-      <a class="btn btn--gold" href="#map">정원 지도로 둘러보기</a>
-      <a class="btn btn--line" href="#visit">오시는 길·전화</a>
+<!-- ── 대문: 네 계절이 한자리에서 흐른다 ───────────────── -->
+<section class="hero" id="top" data-season="winter" aria-label="내추럴가든529 대문">
+  <div class="hero__flow" id="flow">
+    <picture data-key="spring">
+      <source media="(max-aspect-ratio: 1/1)" data-srcset="assets/img/hero-spring-m.webp">
+      <img data-src="assets/img/hero-spring.webp" alt="분홍 철쭉과 연둣빛 새잎에 둘러싸인 봄날의 돌집" width="1600" height="924" decoding="async">
+    </picture>
+    <picture data-key="summer">
+      <source media="(max-aspect-ratio: 1/1)" data-srcset="assets/img/hero-summer-m.webp">
+      <img data-src="assets/img/hero-summer.webp" alt="초록이 짙은 소나무와 맷돌길이 있는 여름날의 돌집" width="1600" height="924" decoding="async">
+    </picture>
+    <picture data-key="autumn">
+      <source media="(max-aspect-ratio: 1/1)" data-srcset="assets/img/hero-autumn-m.webp">
+      <img data-src="assets/img/hero-autumn.webp" alt="붉은 단풍과 물든 뒷산에 둘러싸인 가을날의 돌집" width="1600" height="924" decoding="async">
+    </picture>
+    <picture data-key="winter" class="is-on">
+      <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/hero-winter-m.webp">
+      <img src="assets/img/hero-winter.webp" alt="지붕과 소나무에 눈이 덮이고 현관에 따뜻한 불이 켜진 겨울날의 돌집" width="1600" height="924" fetchpriority="high" decoding="async">
+    </picture>
+    <noscript><img class="hero__plain" src="assets/img/hero-winter.webp" alt="지붕과 소나무에 눈이 덮인 겨울날의 돌집"></noscript>
+  </div>
+  <div class="hero__foot">
+    <div class="hero__lead">
+      <p class="hero__kick">양평군 서종면 · 벽계천 산자락</p>
+      <h1 class="hero__title"><span>계절이 머무는</span> <span>3,000평 정원</span></h1>
+    </div>
+    <div class="year">
+      <div class="year__line" role="group" aria-label="대문 계절 고르기">
+        <span class="year__stone" id="yearStone" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="stone__body" cx="20" cy="20" r="18.4"/><path class="stone__cut" d="M25.3 21.0L36.3 23.2M24.8 24.7L35.2 26.7M27.6 29.0L33.2 30.1M23.0 24.5L29.3 33.8M20.1 26.7L26.0 35.5M19.0 31.8L22.2 36.5M19.0 25.3L16.8 36.3M15.3 24.8L13.3 35.2M11.0 27.6L9.9 33.2M15.5 23.0L6.2 29.3M13.3 20.1L4.5 26.0M8.2 19.0L3.5 22.2M14.7 19.0L3.7 16.8M15.2 15.3L4.8 13.3M12.4 11.0L6.8 9.9M17.0 15.5L10.7 6.2M19.9 13.3L14.0 4.5M21.0 8.2L17.8 3.5M21.0 14.7L23.2 3.7M24.7 15.2L26.7 4.8M29.0 12.4L30.1 6.8M24.5 17.0L33.8 10.7M26.7 19.9L35.5 14.0M31.8 21.0L36.5 17.8"/><circle class="stone__eye" cx="20" cy="20" r="3"/></svg></span>
+        <button type="button" data-set="spring" aria-pressed="false">봄</button>
+        <button type="button" data-set="summer" aria-pressed="false">여름</button>
+        <button type="button" data-set="autumn" aria-pressed="false">가을</button>
+        <button type="button" data-set="winter" aria-pressed="true">겨울</button>
+      </div>
+      <div class="year__note">
+        <p>실제 정원 사진을 바탕으로 만든 연출 이미지입니다</p>
+        <button type="button" id="heroAuto" aria-pressed="true">계절 멈추기</button>
+      </div>
     </div>
   </div>
 </section>
+<p class="sr" id="heroSay" aria-live="polite"></p>
 
 <!-- ── 01 정원 안내도 ──────────────────────────────── -->
 <section class="mapsec" id="map" aria-labelledby="mapTitle">
@@ -97,269 +127,40 @@
     <div class="mapbox">
       <div class="mapbox__left">
         <div class="gmapwrap" data-rv>
-        <svg class="gmap" viewBox="0 0 1000 700" role="group" aria-labelledby="gmapT gmapD">
-          <title id="gmapT">내추럴가든529 정원 안내도(예시)</title>
-          <desc id="gmapD">정문, 본관 돌집 카페, 별관 흰 건물, 맷돌길, 잔디마당, 족욕 공간, 벽계천 계곡과 폭포의 위치를 그린 예시 안내도</desc>
-          <defs>
-            <linearGradient id="gmPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9F6ED"/><stop offset="1" stop-color="#EEE9D6"/></linearGradient>
-            <linearGradient id="gmWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BCD7D3"/><stop offset="1" stop-color="#79A6A4"/></linearGradient>
-            <radialGradient id="gmLawn" cx="48%" cy="42%" r="62%"><stop offset="0" stop-color="#E4EBCF"/><stop offset="1" stop-color="#C7D5AC"/></radialGradient>
-            <g id="tr-pine">
-              <path d="M0 -50 L-9 -32 H9 Z" fill="#3E5D49"/>
-              <path d="M0 -38 L-14 -17 H14 Z" fill="#3E5D49"/>
-              <path d="M0 -24 L-18 4 H18 Z" fill="#35523F"/>
-              <rect x="-2" y="4" width="4" height="9" fill="#6B5640"/>
-            </g>
-            <g id="tr-round">
-              <circle cx="0" cy="-19" r="15" fill="#7F9C69"/>
-              <circle cx="-7" cy="-12" r="9" fill="#6E8D5B" opacity=".75"/>
-              <rect x="-1.6" y="-7" width="3.2" height="10" fill="#6B5640"/>
-            </g>
-            <g id="tr-aut">
-              <circle cx="0" cy="-17" r="14" fill="#C08A55"/>
-              <circle cx="7" cy="-11" r="8" fill="#A9764A" opacity=".8"/>
-              <rect x="-1.5" y="-6" width="3" height="9" fill="#6B5640"/>
-            </g>
-            <g id="tr-maple">
-              <circle cx="0" cy="-26" r="22" fill="#B65B3C"/>
-              <circle cx="-12" cy="-16" r="13" fill="#A34D33" opacity=".85"/>
-              <circle cx="12" cy="-17" r="12" fill="#C7753D" opacity=".85"/>
-              <rect x="-2" y="-8" width="4" height="14" fill="#6B5640"/>
-            </g>
-          </defs>
-
-          <rect width="1000" height="700" fill="url(#gmPaper)"/>
-
-          <!-- 뒷산 -->
-          <path d="M0 0H1000V108C940 84 890 122 820 104C750 86 705 54 640 70C575 86 540 38 468 54C400 70 356 36 296 56C236 76 190 112 128 98C80 86 36 112 0 102Z" fill="#D6DEC9"/>
-          <path d="M0 0H1000V152C950 134 902 166 842 152C782 138 742 110 682 122C622 134 590 102 520 114C450 126 410 98 350 112C290 126 240 162 180 150C120 138 68 160 0 148Z" fill="#C4D2B7"/>
-          <path d="M0 0H1000V200C958 190 900 214 848 202C790 188 748 166 690 176C632 186 600 162 540 172C480 182 440 160 380 174C320 188 280 216 220 208C160 200 100 218 0 202Z" fill="#DBE3CE"/>
-          <g fill="none" stroke="#9DB08E" stroke-width="1.6" opacity=".55">
-            <path d="M28 68C118 48 178 86 248 72C318 58 358 42 430 54"/>
-            <path d="M468 42C540 32 592 62 650 54C720 44 760 72 820 82"/>
-            <path d="M120 116C182 102 242 122 300 110C360 98 402 108 452 100"/>
-            <path d="M560 100C622 92 682 110 742 104C802 98 850 118 920 104"/>
-            <path d="M56 166C128 150 190 176 250 166C310 156 352 148 420 156"/>
-            <path d="M470 158C540 148 600 172 660 164C720 156 780 176 840 166"/>
-          </g>
-          <g opacity=".92">
-            <use href="#tr-pine" transform="translate(92 152) scale(.95)"/>
-            <use href="#tr-pine" transform="translate(210 128) scale(.82)"/>
-            <use href="#tr-pine" transform="translate(322 160) scale(1)"/>
-            <use href="#tr-pine" transform="translate(452 122) scale(.86)"/>
-            <use href="#tr-pine" transform="translate(596 116) scale(.78)"/>
-            <use href="#tr-pine" transform="translate(668 146) scale(.95)"/>
-            <use href="#tr-pine" transform="translate(812 166) scale(1)"/>
-            <use href="#tr-pine" transform="translate(884 124) scale(.86)"/>
-          </g>
-
-          <!-- 벽계천 계곡 -->
-          <path d="M905 62C884 130 920 190 900 252C884 310 922 360 906 424C890 488 928 540 912 604C902 646 912 672 914 700L1000 700L1000 62Z" fill="url(#gmWater)"/>
-          <path d="M905 62C884 130 920 190 900 252C884 310 922 360 906 424C890 488 928 540 912 604C902 646 912 672 914 700" fill="none" stroke="#5E8D8B" stroke-width="3" opacity=".5"/>
-          <g fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity=".38">
-            <path d="M938 170C922 220 950 268 934 328"/>
-            <path d="M956 356C942 410 968 458 950 516"/>
-            <path d="M964 540C950 588 972 632 958 676"/>
-          </g>
-          <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".35">
-            <path d="M946 430C944 444 948 456 946 468"/>
-            <path d="M966 396C964 410 968 420 966 432"/>
-          </g>
-          <!-- 폭포 -->
-          <path d="M902 58C930 46 970 46 1000 54L1000 94C968 86 934 86 904 96Z" fill="#7E8A79"/>
-          <path d="M902 96C934 86 968 86 1000 94" fill="none" stroke="#5D6A59" stroke-width="2.5" opacity=".7"/>
-          <g stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" opacity=".9">
-            <path d="M924 92C922 106 928 116 924 130"/>
-            <path d="M946 90C946 108 952 118 948 136"/>
-            <path d="M968 89C969 106 975 118 972 134"/>
-            <path d="M988 90C988 104 992 116 990 130"/>
-          </g>
-          <ellipse cx="954" cy="140" rx="38" ry="6.5" fill="#FFFFFF" opacity=".6"/>
-          <ellipse cx="936" cy="148" rx="12" ry="3.4" fill="#FFFFFF" opacity=".4"/>
-          <ellipse cx="972" cy="150" rx="14" ry="3.6" fill="#FFFFFF" opacity=".4"/>
-          <text class="gm-waterlbl" x="930" y="238" transform="rotate(90 930 238)">벽계천 계곡</text>
-
-          <!-- 잔디마당 -->
-          <ellipse cx="234" cy="452" rx="124" ry="70" fill="url(#gmLawn)"/>
-          <ellipse cx="234" cy="452" rx="124" ry="70" fill="none" stroke="#AEBF92" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
-          <g fill="#F4F0E2" stroke="#7FA8A6" stroke-width="2">
-            <path d="M170 436a16 16 0 0 1 32 0z"/>
-            <path d="M236 472a16 16 0 0 1 32 0z"/>
-            <path d="M296 440a15 15 0 0 1 30 0z"/>
-          </g>
-          <g stroke="#6E8C6A" stroke-width="2">
-            <path d="M186 436v12"/><path d="M252 472v11"/><path d="M311 440v11"/>
-          </g>
-          <g fill="#D98A93">
-            <circle cx="128" cy="470" r="3"/><circle cx="140" cy="486" r="2.6"/><circle cx="152" cy="502" r="2.8"/>
-          </g>
-          <g fill="#E7D28A">
-            <circle cx="330" cy="500" r="3"/><circle cx="318" cy="512" r="2.6"/>
-          </g>
-
-          <!-- 길 -->
-          <path d="M-8 634C58 618 104 614 150 600" fill="none" stroke="#E8DBB8" stroke-width="22" stroke-linecap="round"/>
-          <path d="M150 598C210 578 268 556 316 528C362 500 392 458 414 420C436 382 462 352 496 332C512 322 528 312 545 302" fill="none" stroke="#EBDDBB" stroke-width="15" stroke-linecap="round"/>
-          <path d="M150 598C210 578 268 556 316 528C362 500 392 458 414 420C436 382 462 352 496 332C512 322 528 312 545 302" fill="none" stroke="#B5B0A0" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 21"/>
-          <path d="M600 318C640 318 678 322 704 330" fill="none" stroke="#EBDDBB" stroke-width="12" stroke-linecap="round"/>
-          <path d="M704 330C740 358 770 416 790 478C806 528 830 566 852 600C868 626 880 650 884 676" fill="none" stroke="#EBDDBB" stroke-width="12" stroke-linecap="round"/>
-          <path d="M372 502C470 520 562 540 652 546C730 551 790 562 852 600" fill="none" stroke="#EBDDBB" stroke-width="11" stroke-linecap="round"/>
-          <path d="M600 318C640 318 678 322 704 330" fill="none" stroke="#B5B0A0" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 18"/>
-          <path d="M704 330C740 358 770 416 790 478C806 528 830 566 852 600C868 626 880 650 884 676" fill="none" stroke="#B5B0A0" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 18"/>
-          <path d="M372 502C470 520 562 540 652 546C730 551 790 562 852 600" fill="none" stroke="#B5B0A0" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 17"/>
-
-          <!-- 본관 돌집 -->
-          <ellipse cx="540" cy="336" rx="98" ry="12" fill="#1E3328" opacity=".11"/>
-          <rect x="462" y="270" width="64" height="62" fill="#7C8480"/>
-          <path d="M456 272L494 246L532 272Z" fill="#2E3A33"/>
-          <rect x="520" y="258" width="92" height="74" fill="#8A928E"/>
-          <path d="M512 260L566 220L620 260Z" fill="#2E3A33"/>
-          <path d="M566 220L620 260" stroke="#4A5A4F" stroke-width="2" opacity=".55" fill="none"/>
-          <rect x="596" y="220" width="12" height="28" fill="#56605B"/>
-          <rect x="593" y="218" width="18" height="5" fill="#3D4842"/>
-          <path d="M602 210C594 202 610 196 602 184" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".75"/>
-          <path d="M614 214C608 208 620 202 614 192" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".55"/>
-          <circle cx="566" cy="238" r="7.5" fill="#F6F2E5"/>
-          <path d="M562 240c2-4 6-4 8 0-2 3-6 3-8 0z" fill="#1E3328" opacity=".55"/>
-          <rect x="545" y="294" width="26" height="38" rx="1.5" fill="#33423A"/>
-          <rect x="551" y="302" width="14" height="18" fill="#EBC57A" opacity=".92"/>
-          <path d="M533 294L558 279L583 294Z" fill="#2E3A33"/>
-          <rect x="470" y="282" width="18" height="20" fill="#EBC57A" opacity=".85"/>
-          <rect x="530" y="276" width="15" height="17" fill="#EBC57A" opacity=".8"/>
-          <rect x="586" y="276" width="18" height="18" fill="#EBC57A" opacity=".85"/>
-          <g stroke="#5F6863" stroke-width="1.6" opacity=".7">
-            <path d="M462 290h64"/><path d="M462 306h64"/>
-            <path d="M520 286h92"/><path d="M520 306h92"/>
-          </g>
-
-          <!-- 족욕 공간 -->
-          <ellipse cx="397" cy="328" rx="33" ry="5.5" fill="#1E3328" opacity=".1"/>
-          <rect x="371" y="292" width="52" height="34" fill="#C79B66"/>
-          <path d="M365 294L397 270L429 294Z" fill="#7B5B3B"/>
-          <rect x="388" y="304" width="17" height="22" fill="#5A3F27"/>
-          <path d="M380 286h34" stroke="#E3C28F" stroke-width="3" opacity=".8"/>
-          <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8">
-            <path d="M386 262C382 255 390 251 386 244"/>
-            <path d="M406 264C402 257 410 253 406 246"/>
-          </g>
-
-          <!-- 별관 흰 건물 -->
-          <ellipse cx="758" cy="352" rx="66" ry="9.5" fill="#1E3328" opacity=".11"/>
-          <rect x="706" y="304" width="108" height="48" fill="#F6F3EA" stroke="#CBC4B1" stroke-width="1.5"/>
-          <path d="M698 306L760 272L822 306Z" fill="#7D857C"/>
-          <path d="M744 304Q760 290 776 304" fill="none" stroke="#7FB3AE" stroke-width="4.5"/>
-          <rect x="716" y="316" width="20" height="18" fill="#E9C178" opacity=".85"/>
-          <rect x="748" y="316" width="16" height="36" fill="#3B4640"/>
-          <rect x="786" y="316" width="20" height="18" fill="#E9C178" opacity=".85"/>
-          <circle cx="760" cy="286" r="3.6" fill="#F6F2E5"/>
-
-          <!-- 정자 -->
-          <ellipse cx="690" cy="496" rx="28" ry="5" fill="#1E3328" opacity=".1"/>
-          <path d="M674 468V494M706 468V494M690 466V494" stroke="#5B4B3A" stroke-width="3"/>
-          <path d="M660 470L676 452L690 444L704 452L720 470Z" fill="#4F8784"/>
-          <path d="M690 444V470" stroke="#2F5B59" stroke-width="1.6" opacity=".6"/>
-          <rect x="668" y="492" width="44" height="4" fill="#9A8C74"/>
-
-          <!-- 정문 -->
-          <rect x="139" y="568" width="9" height="38" fill="#3B403B"/>
-          <rect x="152" y="568" width="9" height="38" fill="#3B403B"/>
-          <path d="M143 576Q150 570 157 576" fill="none" stroke="#3B403B" stroke-width="3"/>
-          <rect x="143" y="580" width="14" height="11" rx="2" fill="#F3EFE1"/>
-          <g fill="#E8B85C">
-            <circle cx="115" cy="566" r="2.8"/><circle cx="128" cy="558" r="2.8"/><circle cx="143" cy="553" r="2.8"/>
-            <circle cx="157" cy="553" r="2.8"/><circle cx="172" cy="558" r="2.8"/><circle cx="185" cy="566" r="2.8"/>
-          </g>
-          <path d="M115 566C128 556 143 551 150 551C157 551 172 556 185 566" fill="none" stroke="#C7984C" stroke-width="1.4" opacity=".7"/>
-
-          <!-- 정원 나무 -->
-          <g>
-            <use href="#tr-maple" transform="translate(120 352) scale(.9)"/>
-            <use href="#tr-pine" transform="translate(64 574) scale(.95)"/>
-            <use href="#tr-round" transform="translate(96 500) scale(.9)"/>
-            <use href="#tr-aut" transform="translate(388 356) scale(.85)"/>
-            <use href="#tr-round" transform="translate(456 372) scale(.85)"/>
-            <use href="#tr-maple" transform="translate(636 268) scale(.8)"/>
-            <use href="#tr-pine" transform="translate(658 360) scale(.82)"/>
-            <use href="#tr-aut" transform="translate(506 442) scale(.85)"/>
-            <use href="#tr-round" transform="translate(614 470) scale(.9)"/>
-            <use href="#tr-aut" transform="translate(806 396) scale(.85)"/>
-            <use href="#tr-pine" transform="translate(848 306) scale(.82)"/>
-            <use href="#tr-maple" transform="translate(760 452) scale(.75)"/>
-            <use href="#tr-round" transform="translate(668 560) scale(.95)"/>
-            <use href="#tr-aut" transform="translate(540 580) scale(.9)"/>
-            <use href="#tr-pine" transform="translate(452 618) scale(.9)"/>
-            <use href="#tr-round" transform="translate(238 596) scale(.8)"/>
-            <use href="#tr-aut" transform="translate(120 640) scale(.8)"/>
-            <use href="#tr-pine" transform="translate(732 606) scale(.85)"/>
-            <use href="#tr-round" transform="translate(806 592) scale(.85)"/>
-            <use href="#tr-maple" transform="translate(430 472) scale(.6)"/>
-          </g>
-
-          <!-- 나침반 -->
-          <g transform="translate(62 64)" opacity=".9">
-            <circle r="22" fill="#F8F5EC" opacity=".8"/>
-            <circle r="22" fill="none" stroke="#1E3328" stroke-width="1.5" opacity=".5"/>
-            <path d="M0 -15L5 4L0 0L-5 4Z" fill="#1E3328"/>
-            <path d="M0 15L5 -4L0 0L-5 -4Z" fill="#B6843E"/>
-            <text class="gm-n" x="0" y="-26">N</text>
-          </g>
-
-          <!-- 강조 표시 -->
-          <circle id="spotGlow" class="gm-glow" cx="150" cy="566" r="40"/>
-
-          <!-- 번호 핀 -->
-          <g class="pin is-on" data-spot="gate" transform="translate(150 566)" role="button" tabindex="0" aria-label="01 정문 · 철문과 줄전구" aria-pressed="true">
-            <g class="pin__b"><circle class="pin__hit" cy="-36" r="46"/><polygon class="pin__pt" points="0 0 -7 -13 7 -13"/><circle class="pin__dot" cy="-36" r="28"/><text class="pin__num" y="-27">01</text></g>
-            <text class="pin-lbl" y="-76">정문</text>
-          </g>
-          <g class="pin" data-spot="main" transform="translate(540 214)" role="button" tabindex="0" aria-label="02 본관 · 돌집 카페" aria-pressed="false">
-            <g class="pin__b"><circle class="pin__hit" cy="-36" r="46"/><polygon class="pin__pt" points="0 0 -7 -13 7 -13"/><circle class="pin__dot" cy="-36" r="28"/><text class="pin__num" y="-27">02</text></g>
-            <text class="pin-lbl" y="-76">본관</text>
-          </g>
-          <g class="pin" data-spot="annex" transform="translate(760 270)" role="button" tabindex="0" aria-label="03 별관 · 흰 건물" aria-pressed="false">
-            <g class="pin__b"><circle class="pin__hit" cy="-36" r="46"/><polygon class="pin__pt" points="0 0 -7 -13 7 -13"/><circle class="pin__dot" cy="-36" r="28"/><text class="pin__num" y="-27">03</text></g>
-            <text class="pin-lbl" y="-76">별관</text>
-          </g>
-          <g class="pin" data-spot="path" transform="translate(348 490)" role="button" tabindex="0" aria-label="04 맷돌길 · 정자 산책로" aria-pressed="false">
-            <g class="pin__b"><circle class="pin__hit" cy="-36" r="46"/><polygon class="pin__pt" points="0 0 -7 -13 7 -13"/><circle class="pin__dot" cy="-36" r="28"/><text class="pin__num" y="-27">04</text></g>
-            <text class="pin-lbl" y="-76">맷돌길</text>
-          </g>
-          <g class="pin" data-spot="lawn" transform="translate(232 420)" role="button" tabindex="0" aria-label="05 넓은 잔디마당 · 파라솔" aria-pressed="false">
-            <g class="pin__b"><circle class="pin__hit" cy="-36" r="46"/><polygon class="pin__pt" points="0 0 -7 -13 7 -13"/><circle class="pin__dot" cy="-36" r="28"/><text class="pin__num" y="-27">05</text></g>
-            <text class="pin-lbl" y="-76">잔디마당</text>
-          </g>
-          <g class="pin" data-spot="footbath" transform="translate(397 268)" role="button" tabindex="0" aria-label="06 힐링 족욕 공간" aria-pressed="false">
-            <g class="pin__b"><circle class="pin__hit" cy="-36" r="46"/><polygon class="pin__pt" points="0 0 -7 -13 7 -13"/><circle class="pin__dot" cy="-36" r="28"/><text class="pin__num" y="-27">06</text></g>
-            <text class="pin-lbl" y="-76">족욕</text>
-          </g>
-          <g class="pin" data-spot="valley" transform="translate(938 500)" role="button" tabindex="0" aria-label="07 벽계천 계곡 · 폭포" aria-pressed="false">
-            <g class="pin__b"><circle class="pin__hit" cy="-36" r="46"/><polygon class="pin__pt" points="0 0 -7 -13 7 -13"/><circle class="pin__dot" cy="-36" r="28"/><text class="pin__num" y="-27">07</text></g>
-            <text class="pin-lbl" y="-76">계곡·폭포</text>
-          </g>
-        </svg>
+          <div class="wmap" id="wmap" role="group" aria-label="내추럴가든529 정원 수채화 안내도">
+            <img class="wmap__img" src="assets/img/map-watercolor.webp" width="993" height="725" alt="실제 항공 사진을 바탕으로 그린 정원 수채화 안내도 — 인공폭포, 벽계천, 본관 카페, 베이커리, 레스토랑, 건물 2, 입구·주차장 방면" loading="lazy" decoding="async">
+            <button type="button" class="wpin wpin--blue is-on" data-spot="waterfall" style="left:33%;top:14%" aria-pressed="true"><span class="wpin__n">1</span><span class="wpin__t">인공폭포</span></button>
+            <button type="button" class="wpin wpin--warm" data-spot="valley" style="left:41%;top:29%" aria-pressed="false"><span class="wpin__n">2</span><span class="wpin__t">벽계천 · 겨울 썰매장</span></button>
+            <button type="button" class="wpin wpin--gold" data-spot="main" style="left:75%;top:60.5%" aria-pressed="false"><span class="wpin__n">3</span><span class="wpin__t">본관 카페</span></button>
+            <button type="button" class="wpin" data-spot="bakery" style="left:90.5%;top:52%" aria-pressed="false"><span class="wpin__n">4</span><span class="wpin__t">베이커리</span></button>
+            <button type="button" class="wpin" data-spot="restaurant" style="left:41.5%;top:82.5%" aria-pressed="false"><span class="wpin__n">5</span><span class="wpin__t">레스토랑</span></button>
+            <button type="button" class="wpin" data-spot="building2" style="left:20%;top:67.5%" aria-pressed="false"><span class="wpin__n">6</span><span class="wpin__t">건물 2</span></button>
+            <button type="button" class="wpin wpin--gold" data-spot="gate" style="left:90%;top:82%" aria-pressed="false"><span class="wpin__n">7</span><span class="wpin__t">입구 · 주차장 방면</span></button>
+          </div>
         </div>
-        <p class="mapnote">실제 동선과 위치는 사장님 확인 후 정확하게 맞출 수 있는 예시 안내도입니다.</p>
+        <p class="mapnote">실제 항공 사진 기반 수채화 안내도 · 일부 공간명과 세부 정보는 사장님 확인 후 확정됩니다.</p>
 
         <div class="chips" role="group" aria-label="정원 안내도에서 자리 고르기">
-          <button type="button" class="chip is-on" data-spot="gate" aria-pressed="true"><b>01</b>정문 · 철문</button>
-          <button type="button" class="chip" data-spot="main" aria-pressed="false"><b>02</b>본관 · 돌집 카페</button>
-          <button type="button" class="chip" data-spot="annex" aria-pressed="false"><b>03</b>별관 · 흰 건물</button>
-          <button type="button" class="chip" data-spot="path" aria-pressed="false"><b>04</b>맷돌길 · 정자</button>
-          <button type="button" class="chip" data-spot="lawn" aria-pressed="false"><b>05</b>잔디마당 · 파라솔</button>
-          <button type="button" class="chip" data-spot="footbath" aria-pressed="false"><b>06</b>힐링 족욕</button>
-          <button type="button" class="chip" data-spot="valley" aria-pressed="false"><b>07</b>벽계천 계곡 · 폭포</button>
+          <button type="button" class="chip is-on" data-spot="waterfall" aria-pressed="true"><b>1</b>인공폭포</button>
+          <button type="button" class="chip" data-spot="valley" aria-pressed="false"><b>2</b>벽계천 · 겨울 썰매장</button>
+          <button type="button" class="chip" data-spot="main" aria-pressed="false"><b>3</b>본관 카페</button>
+          <button type="button" class="chip" data-spot="bakery" aria-pressed="false"><b>4</b>베이커리</button>
+          <button type="button" class="chip" data-spot="restaurant" aria-pressed="false"><b>5</b>레스토랑</button>
+          <button type="button" class="chip" data-spot="building2" aria-pressed="false"><b>6</b>건물 2</button>
+          <button type="button" class="chip" data-spot="gate" aria-pressed="false"><b>7</b>입구 · 주차장 방면</button>
         </div>
       </div>
 
       <aside class="pcard" aria-live="polite" aria-atomic="true">
-        <figure class="pcard__fig">
-          <img id="pcardImg" src="assets/img/spot-gate-1.webp" width="640" height="800" alt="줄전구와 산타 현수막이 걸린 정문" loading="lazy" decoding="async">
+        <figure class="pcard__fig" id="pcardFig">
+          <img id="pcardImg" src="assets/img/spot-valley-2.webp" width="640" height="1138" alt="계곡 건너편 바위에서 폭포가 떨어지는 모습" loading="lazy" decoding="async">
         </figure>
         <div class="pcard__body">
-          <p class="pcard__k"><span class="pcard__num" id="pcardNum">01</span><span id="pcardKicker">정원 안내도</span></p>
-          <h3 class="pcard__title" id="pcardTitle">정문 · 철문 &amp; 줄전구</h3>
-          <p class="pcard__desc" id="pcardDesc">줄전구와 산타 현수막, 코끼리 표지석이 손님을 맞는 정문입니다. 해가 짧아진 저녁에는 장식 철문과 소나무에 불이 들어옵니다.</p>
-          <a class="btn btn--gold btn--sm" id="pcardGo" href="#spot-gate">이 공간 사진·영상 보기 <span aria-hidden="true">→</span></a>
+          <p class="pcard__k"><span class="pcard__num" id="pcardNum">1</span><span id="pcardKicker">정원 안내도</span></p>
+          <h3 class="pcard__title" id="pcardTitle">인공폭포</h3>
+          <p class="pcard__desc" id="pcardDesc">정원 한가운데 하천 위로 인공폭포가 떨어집니다. 물소리를 따라 산책로가 이어지고, 폭포 아래로는 넓은 조약돌 하천이 펼쳐집니다.</p>
+          <p class="pcard__todo" id="pcardTodo" hidden></p>
+          <a class="btn btn--gold btn--sm" id="pcardGo" href="#spot-valley">이 공간 사진·영상 보기 <span aria-hidden="true">→</span></a>
         </div>
       </aside>
     </div>
@@ -427,41 +228,40 @@
     <header class="sec-head" data-rv>
       <p class="sec-kicker">03 · 공간 안내</p>
       <h2 id="placesTitle">정원 안에서<br>머무는 곳</h2>
-      <p class="sec-lead">지도의 번호와 차례가 같습니다. 사진을 누르면 크게 보실 수 있습니다.</p>
+      <p class="sec-lead">지도의 번호 순서대로 소개합니다. 1·2번은 한 코스로 묶었고, 뒤에 정원 산책 코스를 더했습니다. 사진을 누르면 크게 보실 수 있습니다.</p>
     </header>
 
-    <!-- 01 정문 -->
-    <article class="spot spot--gate" id="spot-gate" data-spot="gate" tabindex="-1" data-rv>
-      <div class="spot__media m-gate">
-        <figure class="shot shot--a" data-zoom data-cap="줄전구가 켜진 정문 — 산타 현수막과 코끼리 표지석">
-          <img src="assets/img/spot-gate-1.webp" width="640" height="800" alt="줄전구와 산타 현수막, 코끼리 표지석이 있는 정문" loading="lazy" decoding="async">
-          <figcaption>줄전구가 켜진 정문</figcaption>
+    <!-- 1·2 벽계천 계곡 · 인공폭포 -->
+    <article class="spot spot--valley" id="spot-valley" data-spot="valley" tabindex="-1" data-rv>
+      <div class="spot__media m-valley">
+        <figure class="shot shot--a" data-zoom data-cap="수국 너머로 흐르는 벽계천 계곡">
+          <img src="assets/img/spot-valley-1.webp" width="1000" height="486" alt="가을 단풍과 수국 너머로 흐르는 계곡" loading="lazy" decoding="async">
+          <figcaption>수국 너머로 흐르는 계곡</figcaption>
         </figure>
-        <figure class="shot shot--b" data-zoom data-cap="불 켜진 소나무와 장식 철문">
-          <img src="assets/img/spot-gate-2.webp" width="640" height="800" alt="조명이 켜진 소나무와 장식 철문, 그 너머 정원 산책로" loading="lazy" decoding="async">
-          <figcaption>불 켜진 나무와 철문</figcaption>
+        <figure class="shot shot--b" data-zoom data-cap="계곡 건너편 바위에서 떨어지는 폭포 — 2026. 12. 24">
+          <img src="assets/img/spot-valley-2.webp" width="640" height="1138" alt="계곡 건너편 바위에서 폭포가 떨어지는 모습" loading="lazy" decoding="async">
+          <figcaption>계곡 건너편 폭포</figcaption>
         </figure>
       </div>
       <div class="spot__txt">
-        <p class="spot__k">01</p>
-        <h3 class="spot__name">정문 · 철문 &amp; 줄전구</h3>
-        <p class="spot__lead">줄전구가 손님을 맞는 첫 자리</p>
-        <p>줄전구와 산타 현수막, 코끼리 표지석이 손님을 맞는 정문입니다. 해가 짧아진 저녁에는 장식 철문과 소나무에 불이 들어와 정원의 첫인상을 만듭니다.</p>
+        <p class="spot__k">1 · 2</p>
+        <h3 class="spot__name">벽계천 계곡 · 인공폭포</h3>
+        <p class="spot__lead">물소리를 따라 걷는 산책로, 겨울엔 썰매장</p>
+        <p>계곡 물가를 따라 산책로가 이어집니다. 정원 한가운데 하천 위로 인공폭포가 떨어지고, 물가에 앉아 쉬어 갈 자리가 있습니다. 겨울에는 폭포 아래 하천이 얼어 아이들 썰매장으로 쓰입니다.</p>
         <dl class="spot__info">
-          <div><dt>주차 · 정문 안내</dt><dd>사장님 확인 후 상세 정보 입력</dd></div>
+          <div><dt>겨울 썰매장</dt><dd>겨울에는 폭포 아래 하천이 얼어 아이들 썰매장으로 쓰입니다 · 실제 운영 시기·이용 안내는 사장님 확인 후 확정</dd></div>
         </dl>
         <p class="spot__links">
-          <a href="#film-gate-lights" data-film-jump>영상 · 줄전구가 켜진 정문</a>
-          <a href="#film-iron-gate" data-film-jump>영상 · 불 켜진 나무와 철문</a>
-          <a href="#map" data-map-link="gate" class="spot__map">지도에서 보기 ↑</a>
+          <a href="#film-waterfall" data-film-jump>영상 · 계곡 건너편 폭포 (소리 켜기)</a>
+          <a href="#map" data-map-link="waterfall" class="spot__map">지도에서 보기 ↑</a>
         </p>
       </div>
     </article>
 
-    <!-- 02 본관 -->
+    <!-- 3 본관 카페 -->
     <article class="spot spot--main" id="spot-main" data-spot="main" tabindex="-1" data-rv>
       <div class="spot__txt">
-        <p class="spot__k">02</p>
+        <p class="spot__k">3</p>
         <h3 class="spot__name">본관 · 돌집 카페</h3>
         <p class="spot__lead">돌로 지은 본관, 차 한 잔의 자리</p>
         <p>돌로 지은 본관에서 차를 마십니다. 넝쿨 아치를 지나 유리문을 열면 따뜻한 조명 아래 잔과 그릇이 놓인 카페가 이어집니다. 12월의 현관에는 크리스마스 벨과 초록 리스가 걸렸습니다.</p>
@@ -489,10 +289,26 @@
       </div>
     </article>
 
-    <!-- 03 별관 -->
-    <article class="spot spot--annex" id="spot-annex" data-spot="annex" tabindex="-1" data-rv>
+    <!-- 4 베이커리 -->
+    <article class="spot spot--soon" id="spot-bakery" data-spot="bakery" tabindex="-1" data-rv>
+      <div class="spot__txt">
+        <p class="spot__k">4</p>
+        <h3 class="spot__name">베이커리</h3>
+        <p class="spot__lead">본관 바로 뒤, 빵 굽는 자리</p>
+        <p>본관 카페 바로 뒤편에 자리한 베이커리입니다. 아직 사진과 메뉴가 확인되지 않아, 확인되는 대로 채워 올립니다.</p>
+        <dl class="spot__info">
+          <div><dt>빵 종류 · 운영시간</dt><dd>사장님 확인 후 상세 정보 입력</dd></div>
+        </dl>
+        <p class="spot__links">
+          <a href="#map" data-map-link="bakery" class="spot__map">지도에서 보기 ↑</a>
+        </p>
+      </div>
+    </article>
+
+    <!-- 5 레스토랑 -->
+    <article class="spot spot--annex" id="spot-restaurant" data-spot="restaurant" tabindex="-1" data-rv>
       <div class="spot__media m-annex">
-        <figure class="shot shot--a" data-zoom data-cap="정원 안쪽의 흰 건물(별관) — 2026. 12. 24 저녁">
+        <figure class="shot shot--a" data-zoom data-cap="정원 안쪽의 흰 건물 — 2026. 12. 24 저녁">
           <img src="assets/img/spot-annex-1.webp" width="1300" height="867" alt="정원 안쪽에 자리한 흰 건물, 창가에 불이 켜져 있다" loading="lazy" decoding="async">
           <figcaption>정원 안쪽의 흰 건물</figcaption>
         </figure>
@@ -502,24 +318,68 @@
         </figure>
       </div>
       <div class="spot__txt">
-        <p class="spot__k">03</p>
-        <h3 class="spot__name">별관 · 흰 건물</h3>
+        <p class="spot__k">5</p>
+        <h3 class="spot__name">레스토랑 · 흰 건물</h3>
         <p class="spot__lead">식사 공간 안내 예정</p>
-        <p>정원 안쪽에 자리한 흰 건물입니다. 식사하는 곳과 카페를 나누어 두어, 식사는 별관에서·차는 본관에서 즐깁니다. 상호와 메뉴, 운영 방식은 사장님 확인 후 정리해 올립니다.</p>
+        <p>정원 안쪽에 자리한 흰 건물입니다. 식사하는 곳과 카페를 나누어 두어, 식사는 이곳 레스토랑에서·차는 본관에서 즐깁니다. 상호와 메뉴, 운영 방식은 사장님 확인 후 정리해 올립니다.</p>
         <dl class="spot__info">
           <div><dt>식사 메뉴 · 운영</dt><dd>사장님 확인 후 상세 정보 입력</dd></div>
         </dl>
         <p class="spot__links">
           <a href="#film-cafe" data-film-jump>영상 · 코끼리 간판과 민트 그네</a>
-          <a href="#map" data-map-link="annex" class="spot__map">지도에서 보기 ↑</a>
+          <a href="#map" data-map-link="restaurant" class="spot__map">지도에서 보기 ↑</a>
         </p>
       </div>
     </article>
 
-    <!-- 04 맷돌길 -->
+    <!-- 6 건물 2 -->
+    <article class="spot spot--soon" id="spot-building2" data-spot="building2" tabindex="-1" data-rv>
+      <div class="spot__txt">
+        <p class="spot__k">6</p>
+        <h3 class="spot__name">건물 2</h3>
+        <p class="spot__lead">지도 왼쪽 정원 옆 건물</p>
+        <p>지도 왼쪽에 ‘건물 2’로 표시된 건물입니다. 용도가 확인되면 사진과 안내를 채워 올립니다.</p>
+        <dl class="spot__info">
+          <div><dt>용도 · 이용 안내</dt><dd>용도 확인 후 업데이트</dd></div>
+        </dl>
+        <p class="spot__links">
+          <a href="#map" data-map-link="building2" class="spot__map">지도에서 보기 ↑</a>
+        </p>
+      </div>
+    </article>
+
+    <!-- 7 입구 · 정문 -->
+    <article class="spot spot--gate" id="spot-gate" data-spot="gate" tabindex="-1" data-rv>
+      <div class="spot__media m-gate">
+        <figure class="shot shot--a" data-zoom data-cap="줄전구가 켜진 정문 — 산타 현수막과 코끼리 표지석">
+          <img src="assets/img/spot-gate-1.webp" width="640" height="800" alt="줄전구와 산타 현수막, 코끼리 표지석이 있는 정문" loading="lazy" decoding="async">
+          <figcaption>줄전구가 켜진 정문</figcaption>
+        </figure>
+        <figure class="shot shot--b" data-zoom data-cap="불 켜진 소나무와 장식 철문">
+          <img src="assets/img/spot-gate-2.webp" width="640" height="800" alt="조명이 켜진 소나무와 장식 철문, 그 너머 정원 산책로" loading="lazy" decoding="async">
+          <figcaption>불 켜진 나무와 철문</figcaption>
+        </figure>
+      </div>
+      <div class="spot__txt">
+        <p class="spot__k">7</p>
+        <h3 class="spot__name">입구 · 정문 &amp; 줄전구</h3>
+        <p class="spot__lead">줄전구가 손님을 맞는 첫 자리</p>
+        <p>줄전구와 산타 현수막, 코끼리 표지석이 손님을 맞는 정문입니다. 해가 짧아진 저녁에는 장식 철문과 소나무에 불이 들어와 정원의 첫인상을 만듭니다. 입구 양옆에는 넓은 주차장이 있습니다.</p>
+        <dl class="spot__info">
+          <div><dt>주차 · 정문 안내</dt><dd>사장님 확인 후 상세 정보 입력</dd></div>
+        </dl>
+        <p class="spot__links">
+          <a href="#film-gate-lights" data-film-jump>영상 · 줄전구가 켜진 정문</a>
+          <a href="#film-iron-gate" data-film-jump>영상 · 불 켜진 나무와 철문</a>
+          <a href="#map" data-map-link="gate" class="spot__map">지도에서 보기 ↑</a>
+        </p>
+      </div>
+    </article>
+
+    <!-- 정원 산책 · 맷돌길 -->
     <article class="spot spot--path" id="spot-path" data-spot="path" tabindex="-1" data-rv>
       <div class="spot__txt">
-        <p class="spot__k">04</p>
+        <p class="spot__k spot__k--walk">정원 산책</p>
         <h3 class="spot__name">맷돌길 · 정자 산책로</h3>
         <p class="spot__lead">맷돌을 놓아 만든 징검다리 길</p>
         <p>맷돌을 놓아 만든 징검다리 산책로입니다. 데크 계단과 소나무, 정자를 지나며 본관 앞으로도, 계곡 쪽으로도 이어집니다.</p>
@@ -529,7 +389,6 @@
         <p class="spot__links">
           <a href="#film-garden-path" data-film-jump>영상 · 정자와 소나무를 지나 본관으로</a>
           <a href="#film-millstone-path" data-film-jump>영상 · 계곡 옆 맷돌길</a>
-          <a href="#map" data-map-link="path" class="spot__map">지도에서 보기 ↑</a>
         </p>
       </div>
       <div class="spot__media m-path">
@@ -544,7 +403,7 @@
       </div>
     </article>
 
-    <!-- 05 잔디마당 -->
+    <!-- 정원 산책 · 잔디마당 -->
     <article class="spot spot--lawn" id="spot-lawn" data-spot="lawn" tabindex="-1" data-rv>
       <div class="spot__media m-lawn">
         <figure class="shot shot--a" data-zoom data-cap="꽃수레가 놓인 잔디마당">
@@ -557,7 +416,7 @@
         </figure>
       </div>
       <div class="spot__txt">
-        <p class="spot__k">05</p>
+        <p class="spot__k spot__k--walk">정원 산책</p>
         <h3 class="spot__name">넓은 잔디마당 · 파라솔</h3>
         <p class="spot__lead">아이와 함께 걷기 좋은 넓은 마당</p>
         <p>마당 둘레로 파라솔 자리가 놓인 넓은 잔디밭입니다. 꽃수레와 정원 소품이 곳곳에 놓여 있고, 아이들이 뛰어놀 수 있는 야외 공간이 이어집니다.</p>
@@ -566,24 +425,20 @@
         </dl>
         <p class="spot__links">
           <a href="#film-lawn" data-film-jump>영상 · 잔디마당을 돌아 산책로로</a>
-          <a href="#map" data-map-link="lawn" class="spot__map">지도에서 보기 ↑</a>
         </p>
       </div>
     </article>
 
-    <!-- 06 족욕 -->
+    <!-- 정원 산책 · 족욕 -->
     <article class="spot spot--footbath" id="spot-footbath" data-spot="footbath" tabindex="-1" data-rv>
       <div class="spot__txt">
-        <p class="spot__k">06</p>
+        <p class="spot__k spot__k--walk">정원 산책</p>
         <h3 class="spot__name">힐링 족욕 공간</h3>
         <p class="spot__lead">겨울에도 따뜻한 쉼표</p>
         <p>편백 벽 앞에 두 자리를 둔 족욕 공간입니다. 따뜻한 물에 발을 담그고 잠시 쉬어 갑니다. 찬 바람 부는 날에 더 생각나는 자리입니다.</p>
         <dl class="spot__info">
           <div><dt>이용 요금 · 운영 방식</dt><dd>사장님 확인 후 상세 정보 입력</dd></div>
         </dl>
-        <p class="spot__links">
-          <a href="#map" data-map-link="footbath" class="spot__map">지도에서 보기 ↑</a>
-        </p>
       </div>
       <div class="spot__media m-foot">
         <figure class="shot shot--a" data-zoom data-cap="편백 벽 앞 족욕조 두 자리와 방석, 차 한 잔">
@@ -593,32 +448,6 @@
       </div>
     </article>
 
-    <!-- 07 계곡 -->
-    <article class="spot spot--valley" id="spot-valley" data-spot="valley" tabindex="-1" data-rv>
-      <div class="spot__media m-valley">
-        <figure class="shot shot--a" data-zoom data-cap="수국 너머로 흐르는 벽계천 계곡">
-          <img src="assets/img/spot-valley-1.webp" width="1000" height="486" alt="가을 단풍과 수국 너머로 흐르는 계곡" loading="lazy" decoding="async">
-          <figcaption>수국 너머로 흐르는 계곡</figcaption>
-        </figure>
-        <figure class="shot shot--b" data-zoom data-cap="계곡 건너편 바위에서 떨어지는 폭포 — 2026. 12. 24">
-          <img src="assets/img/spot-valley-2.webp" width="640" height="1138" alt="계곡 건너편 바위에서 폭포가 떨어지는 모습" loading="lazy" decoding="async">
-          <figcaption>계곡 건너편 폭포</figcaption>
-        </figure>
-      </div>
-      <div class="spot__txt">
-        <p class="spot__k">07</p>
-        <h3 class="spot__name">벽계천 계곡 · 폭포</h3>
-        <p class="spot__lead">물소리를 따라 걷는 산책로</p>
-        <p>계곡 물가를 따라 산책로가 이어집니다. 물가에 앉아 쉬어 갈 자리가 있고, 건너편 바위에서는 폭포가 떨어집니다.</p>
-        <dl class="spot__info">
-          <div><dt>계곡 산책 안내</dt><dd>사장님 확인 후 상세 정보 입력</dd></div>
-        </dl>
-        <p class="spot__links">
-          <a href="#film-waterfall" data-film-jump>영상 · 계곡 건너편 폭포 (소리 켜기)</a>
-          <a href="#map" data-map-link="valley" class="spot__map">지도에서 보기 ↑</a>
-        </p>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -797,6 +626,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/main.js?v=1" defer></script>
+<script src="assets/js/main.js?v=2" defer></script>
 </body>
 </html>

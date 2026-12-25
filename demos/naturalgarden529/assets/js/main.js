@@ -30,62 +30,184 @@
     rvs.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* ── 01 정원 안내도 ─────────────────────────── */
+  /* ── 00 대문: 네 계절이 한자리에서 흐른다 ─────── */
+  var hero = document.getElementById("top");
+  var heroSay = document.getElementById("heroSay");
+  var heroPics = $$(".hero__flow picture");
+  var heroBtns = $$("[data-set]");
+  var heroAuto = document.getElementById("heroAuto");
+  var stone = document.getElementById("yearStone");
+  var KEYS = ["spring", "summer", "autumn", "winter"];
+  var KO = { spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
+  var AUTO_MS = 6500;
+  var heroCur = "winter";
+  var heroAutoOn = !reduce;
+  var heroTurn = 3;                 // 겨울(3)에서 시작
+  var heroTimer = null;
+  var heroInView = true;
+
+  function heroResize() {
+    if (!hero) return;
+    var top = Math.max(0, Math.round(hero.getBoundingClientRect().top + (window.pageYOffset || 0)));
+    hero.style.setProperty("--hero-top", top + "px");
+  }
+  function loadHeroPic(key) {
+    var pic = null, i;
+    for (i = 0; i < heroPics.length; i++) {
+      if (heroPics[i].getAttribute("data-key") === key) pic = heroPics[i];
+    }
+    if (!pic) return Promise.resolve();
+    if (pic._load) return pic._load;
+    var img = pic.querySelector("img");
+    var src = pic.querySelector("source");
+    if (src && src.getAttribute("data-srcset")) {
+      src.setAttribute("srcset", src.getAttribute("data-srcset"));
+      src.removeAttribute("data-srcset");
+    }
+    if (img && img.getAttribute("data-src")) {
+      img.setAttribute("src", img.getAttribute("data-src"));
+      img.removeAttribute("data-src");
+    }
+    pic._load = new Promise(function (res) {
+      if (!img || (img.complete && img.naturalWidth > 0)) { res(); return; }
+      img.addEventListener("load", function () { res(); }, { once: true });
+      img.addEventListener("error", function () { pic.classList.add("is-missing"); res(); }, { once: true });
+    });
+    return pic._load;
+  }
+  function paintHero() {
+    heroPics.forEach(function (p) {
+      p.classList.toggle("is-on", p.getAttribute("data-key") === heroCur);
+    });
+    heroBtns.forEach(function (bt) {
+      bt.setAttribute("aria-pressed", String(bt.getAttribute("data-set") === heroCur));
+    });
+    if (hero) hero.setAttribute("data-season", heroCur);
+    if (stone) {
+      stone.style.left = ((KEYS.indexOf(heroCur) + 0.5) * 25) + "%";
+      stone.style.transform = "translate(-50%,-50%) rotate(" + (heroTurn * 270) + "deg)";
+    }
+  }
+  function heroTimerRestart() {
+    if (heroTimer) clearTimeout(heroTimer);
+    heroTimer = null;
+    if (!heroAutoOn) return;
+    heroTimer = setTimeout(function () {
+      if (document.hidden || !heroInView) { heroTimerRestart(); return; }
+      heroGo(KEYS[(KEYS.indexOf(heroCur) + 1) % 4], true);
+    }, AUTO_MS);
+  }
+  function heroSetAuto(on) {
+    heroAutoOn = on;
+    if (heroAuto) {
+      heroAuto.setAttribute("aria-pressed", String(on));
+      heroAuto.textContent = on ? "계절 멈추기" : "계절 흐르게 하기";
+    }
+    if (on) heroTimerRestart();
+    else if (heroTimer) { clearTimeout(heroTimer); heroTimer = null; }
+  }
+  function heroGo(key, fromAuto) {
+    if (KEYS.indexOf(key) < 0) return;
+    if (key !== heroCur) {
+      var prev = KEYS.indexOf(heroCur), next = KEYS.indexOf(key);
+      heroCur = key;
+      heroTurn += (next - prev + 4) % 4;
+    }
+    var apply = function () {
+      paintHero();
+      if (heroSay && !fromAuto) heroSay.textContent = KO[key] + " 풍경";
+    };
+    var p = loadHeroPic(key);
+    if (p && p.then) p.then(apply); else apply();
+    if (heroAutoOn) heroTimerRestart();
+  }
+  heroBtns.forEach(function (bt) {
+    bt.addEventListener("click", function () {
+      heroSetAuto(false);       // 계절을 직접 고르면 자동 흐름은 멈춘다
+      heroGo(bt.getAttribute("data-set"), false);
+    });
+  });
+  if (heroAuto) {
+    heroAuto.addEventListener("click", function () { heroSetAuto(!heroAutoOn); });
+  }
+  if ("IntersectionObserver" in window && hero) {
+    new IntersectionObserver(function (es) {
+      heroInView = es[0].isIntersecting;
+      if (heroInView && heroAutoOn) heroTimerRestart();
+    }, { threshold: 0.12 }).observe(hero);
+  }
+  function preloadHeroRest() {
+    KEYS.forEach(function (k) { if (k !== heroCur) loadHeroPic(k); });
+  }
+  heroResize();
+  window.addEventListener("resize", heroResize);
+  window.addEventListener("load", heroResize);
+  paintHero();
+  if (heroAutoOn) heroTimerRestart();
+  else if (heroAuto) { heroAuto.setAttribute("aria-pressed", "false"); heroAuto.textContent = "계절 흐르게 하기"; }
+  if ("requestIdleCallback" in window) requestIdleCallback(preloadHeroRest, { timeout: 2500 });
+  else setTimeout(preloadHeroRest, 1200);
+
+  /* ── 01 정원 안내도(수채화 지도) ─────────────── */
   var SPOTS = {
-    gate: {
-      num: "01", title: "정문 · 철문 & 줄전구",
-      img: "assets/img/spot-gate-1.webp", alt: "줄전구와 산타 현수막이 걸린 정문",
-      desc: "줄전구와 산타 현수막, 코끼리 표지석이 손님을 맞는 정문입니다. 해가 짧아진 저녁에는 장식 철문과 소나무에 불이 들어옵니다.",
-      target: "#spot-gate"
-    },
-    main: {
-      num: "02", title: "본관 · 돌집 카페",
-      img: "assets/img/spot-main-1.webp", alt: "소나무가 드리운 돌집 본관",
-      desc: "돌로 지은 본관에서 차를 마십니다. 소나무가 드리운 현관과 12월의 크리스마스 장식이 겨울의 표정을 만듭니다.",
-      target: "#spot-main"
-    },
-    annex: {
-      num: "03", title: "별관 · 흰 건물",
-      img: "assets/img/spot-annex-1.webp", alt: "정원 안쪽의 흰 건물",
-      desc: "정원 안쪽에 자리한 흰 건물입니다. 식사 공간으로 소개할 예정이며, 상호와 메뉴는 사장님 확인 후 정리합니다.",
-      target: "#spot-annex"
-    },
-    path: {
-      num: "04", title: "맷돌길 · 정자 산책로",
-      img: "assets/img/spot-path-1.webp", alt: "파라솔 아래 이어지는 맷돌길",
-      desc: "맷돌을 놓아 만든 징검다리 길입니다. 소나무와 정자를 지나며 본관 앞과 계곡 쪽으로 이어집니다.",
-      target: "#spot-path"
-    },
-    lawn: {
-      num: "05", title: "넓은 잔디마당 · 파라솔",
-      img: "assets/img/spot-lawn-1.webp", alt: "꽃수레가 놓인 잔디마당",
-      desc: "마당 둘레로 파라솔 자리가 놓인 넓은 잔디밭입니다. 아이와 함께 뛰어놀기 좋은 야외 공간입니다.",
-      target: "#spot-lawn"
-    },
-    footbath: {
-      num: "06", title: "힐링 족욕 공간",
-      img: "assets/img/spot-footbath-1.webp", alt: "편백 벽 앞에 족욕조 두 개와 방석이 놓인 공간",
-      desc: "편백 벽 앞에 두 자리를 둔 족욕 공간입니다. 따뜻한 물에 발을 담그고 잠시 쉬어 갑니다.",
-      target: "#spot-footbath"
+    waterfall: {
+      num: "1", title: "인공폭포",
+      img: "assets/img/spot-valley-2.webp", alt: "계곡 건너편 바위에서 폭포가 떨어지는 모습",
+      desc: "정원 한가운데 하천 위로 인공폭포가 떨어집니다. 물소리를 따라 산책로가 이어지고, 폭포 아래로는 넓은 조약돌 하천이 펼쳐집니다.",
+      target: "#spot-valley"
     },
     valley: {
-      num: "07", title: "벽계천 계곡 · 폭포",
-      img: "assets/img/spot-valley-1.webp", alt: "가을 단풍 너머로 흐르는 계곡",
-      desc: "계곡 물가를 따라 산책로가 이어지고, 건너편 바위에서는 폭포가 떨어집니다.",
+      num: "2", title: "벽계천 · 겨울 썰매장",
+      img: "assets/img/spot-valley-1.webp", alt: "가을 단풍과 수국 너머로 흐르는 벽계천 계곡",
+      desc: "계곡 물가를 따라 산책로가 이어집니다. 겨울에는 폭포 아래 하천이 얼어 아이들 썰매장으로 쓰입니다. 실제 운영 시기·이용 안내는 사장님 확인 후 확정됩니다.",
       target: "#spot-valley"
+    },
+    main: {
+      num: "3", title: "본관 카페",
+      img: "assets/img/spot-main-1.webp", alt: "소나무가 드리운 돌집 본관",
+      desc: "돌로 지은 본관에서 차를 마십니다. 소나무가 드리운 현관과 넝쿨 아치 너머 카페 입구, 12월의 크리스마스 장식이 겨울의 표정을 만듭니다.",
+      target: "#spot-main"
+    },
+    bakery: {
+      num: "4", title: "베이커리",
+      img: "", alt: "",
+      desc: "본관 바로 뒤편에 자리한 베이커리입니다. 빵 종류와 운영시간은 아직 확인되지 않아, 확인되는 대로 채워 올립니다.",
+      todo: "사장님 확인 후 상세 정보 입력",
+      target: "#spot-bakery"
+    },
+    restaurant: {
+      num: "5", title: "레스토랑",
+      img: "assets/img/spot-annex-1.webp", alt: "정원 안쪽에 자리한 흰 건물, 창가에 불이 켜져 있다",
+      desc: "정원 안쪽 흰 건물에서 식사를 합니다. 상호와 메뉴, 운영 방식은 사장님 확인 후 정리해 올립니다.",
+      todo: "사장님 확인 후 상세 정보 입력",
+      target: "#spot-restaurant"
+    },
+    building2: {
+      num: "6", title: "건물 2",
+      img: "", alt: "",
+      desc: "지도 왼쪽에 ‘건물 2’로 표시된 건물입니다. 용도가 확인되면 사진과 안내를 채워 올립니다.",
+      todo: "용도 확인 후 업데이트",
+      target: "#spot-building2"
+    },
+    gate: {
+      num: "7", title: "입구 · 주차장 방면",
+      img: "assets/img/spot-gate-1.webp", alt: "줄전구와 산타 현수막이 걸린 정문",
+      desc: "줄전구와 산타 현수막, 코끼리 표지석이 손님을 맞는 입구입니다. 해가 짧아진 저녁에는 장식 철문과 소나무에 불이 들어오고, 입구 양옆에는 넓은 주차장이 있습니다.",
+      target: "#spot-gate"
     }
   };
 
-  var pins = $$(".pin");
+  var pins = $$(".wpin");
   var chips = $$(".chip");
+  var cardFig = document.getElementById("pcardFig");
   var cardImg = document.getElementById("pcardImg");
   var cardNum = document.getElementById("pcardNum");
   var cardKick = document.getElementById("pcardKicker");
   var cardTitle = document.getElementById("pcardTitle");
   var cardDesc = document.getElementById("pcardDesc");
+  var cardTodo = document.getElementById("pcardTodo");
   var cardGo = document.getElementById("pcardGo");
-  var glow = document.getElementById("spotGlow");
-  var current = "gate";
+  var current = "waterfall";
   var flashTimer = null;
 
   function flash(el) {
@@ -93,22 +215,6 @@
     el.classList.add("is-flash");
     if (flashTimer) clearTimeout(flashTimer);
     flashTimer = setTimeout(function () { el.classList.remove("is-flash"); }, 2300);
-  }
-
-  function moveGlow(id) {
-    if (!glow) return;
-    var i, p, m;
-    for (i = 0; i < pins.length; i++) {
-      p = pins[i];
-      if (p.getAttribute("data-spot") === id) {
-        m = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\s*\)/.exec(p.getAttribute("transform") || "");
-        if (m) {
-          glow.setAttribute("cx", m[1]);
-          glow.setAttribute("cy", m[2]);
-        }
-        break;
-      }
-    }
   }
 
   function selectSpot(id, silent) {
@@ -125,32 +231,29 @@
       c.classList.toggle("is-on", on);
       c.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    moveGlow(id);
-    if (cardImg && !silent) {
-      var next = d.img;
-      if (cardImg.getAttribute("src") !== next) {
+    if (cardFig) cardFig.hidden = !d.img;
+    if (cardImg && d.img && !silent) {
+      if (cardImg.getAttribute("src") !== d.img) {
         cardImg.classList.remove("is-pop");
-        cardImg.setAttribute("src", next);
-        cardImg.setAttribute("alt", d.alt);
+        cardImg.setAttribute("src", d.img);
         void cardImg.offsetWidth;
         cardImg.classList.add("is-pop");
       }
+      cardImg.setAttribute("alt", d.alt || "");
     }
     if (cardNum) cardNum.textContent = d.num;
     if (cardKick) cardKick.textContent = "정원 안내도";
     if (cardTitle) cardTitle.textContent = d.title;
     if (cardDesc) cardDesc.textContent = d.desc;
+    if (cardTodo) {
+      cardTodo.textContent = d.todo || "";
+      cardTodo.hidden = !d.todo;
+    }
     if (cardGo) cardGo.setAttribute("href", d.target);
   }
 
   pins.forEach(function (p) {
     p.addEventListener("click", function () { selectSpot(p.getAttribute("data-spot")); });
-    p.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-        e.preventDefault();
-        selectSpot(p.getAttribute("data-spot"));
-      }
-    });
   });
   chips.forEach(function (c) {
     c.addEventListener("click", function () { selectSpot(c.getAttribute("data-spot")); });
