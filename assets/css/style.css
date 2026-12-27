@@ -1878,6 +1878,16 @@ textarea:focus {
 .site-footer .brand-text em {
   color: rgba(250, 248, 245, 0.5);
 }
+.footer-parent {
+  margin-top: 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: rgba(250, 248, 245, 0.62);
+}
+.footer-parent + .footer-tag {
+  margin-top: 12px;
+}
 .footer-tag {
   margin-top: 24px;
   font-family: var(--serif);
