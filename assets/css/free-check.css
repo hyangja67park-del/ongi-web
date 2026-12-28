@@ -6,35 +6,35 @@
 
 @font-face {
   font-family: "FCPretendard";
-  src: url("../fonts/freecheck-pretendard.woff2") format("woff2");
+  src: url("../fonts/freecheck-pretendard.woff2?v=2") format("woff2");
   font-weight: 300 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "FCSerif";
-  src: url("../fonts/freecheck-serif.woff2") format("woff2");
+  src: url("../fonts/freecheck-serif.woff2?v=2") format("woff2");
   font-weight: 500 700;
   font-style: normal;
   font-display: swap;
 }
 
-/* 서브셋에 없는 기호(· ○ ✓ ©)만 시스템 글꼴로 떨어지지 않도록 따로 붙입니다. */
+/* 서브셋에 없는 기호(· ○ ✓ © × ↑ → △)만 시스템 글꼴로 떨어지지 않도록 따로 붙입니다. */
 @font-face {
   font-family: "FCPretendard";
-  src: url("../fonts/freecheck-symbols-sans.woff2") format("woff2");
+  src: url("../fonts/freecheck-symbols-sans.woff2?v=2") format("woff2");
   font-weight: 300 800;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+00B7, U+25CB, U+2713, U+00A9;
+  unicode-range: U+00A9, U+00B7, U+00D7, U+2191, U+2192, U+25B3, U+25CB, U+2713;
 }
 @font-face {
   font-family: "FCSerif";
-  src: url("../fonts/freecheck-symbols-serif.woff2") format("woff2");
+  src: url("../fonts/freecheck-symbols-serif.woff2?v=2") format("woff2");
   font-weight: 500 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+00B7, U+25CB, U+2713, U+00A9;
+  unicode-range: U+00A9, U+00B7, U+00D7, U+2191, U+2192, U+25B3, U+25CB, U+2713;
 }
 
 :root {
@@ -958,6 +958,105 @@ a { color: inherit; text-decoration: none; }
 .fc-report-cta strong { display: block; font-size: 0.98rem; color: var(--terra-deep); }
 .fc-report-cta .fc-btn { flex: none; }
 
+/* ---------- 직접 해 보는 AI 질문 테스트 ---------- */
+
+.fc-ai-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 10px 12px;
+}
+.fc-ai-field { display: block; min-width: 0; }
+.fc-ai-field span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.fc-ai-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fdfbf8;
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  color: var(--ink);
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+.fc-ai-field input::placeholder { color: var(--muted-2); }
+.fc-ai-field input:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 1px;
+  border-color: var(--terra);
+}
+.fc-ai-qbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 12px;
+  padding: 16px 18px;
+  border: 1px solid #efd9ca;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff8f3, var(--terra-soft));
+}
+.fc-ai-question {
+  flex: 1 1 280px;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.fc-ai-copy { flex: none; min-width: 104px; }
+.fc-ai-status {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--sage);
+}
+.fc-ai-status:empty { display: none; }
+.fc-ai-steps {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fc-ai-steps li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.fc-ai-steps li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--terra);
+}
+.fc-ai-steps strong { font-weight: 700; color: var(--ink); }
+.fc-ai-note {
+  margin: 12px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 /* ---------- report CTA section ---------- */
 
 .fc-next { padding: 64px 0 70px; }
@@ -1201,6 +1300,11 @@ a { color: inherit; text-decoration: none; }
   .fc-fixes-list li::before { width: 25px; height: 25px; top: 14px; font-size: 0.78rem; }
   .fc-report-cta { flex-direction: column; align-items: stretch; }
   .fc-report-cta .fc-btn { width: 100%; }
+
+  .fc-ai-fields { grid-template-columns: 1fr; }
+  .fc-ai-qbox { flex-direction: column; align-items: stretch; gap: 12px; }
+  .fc-ai-question { flex: none; }
+  .fc-ai-copy { width: 100%; }
 
   .fc-next { padding: 46px 0 54px; }
   .fc-next-list { grid-template-columns: 1fr; }

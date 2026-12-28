@@ -277,6 +277,64 @@
       }).join("") + "</div></div>";
   }
 
+  /* ---------- 직접 해 보는 AI 질문 테스트 ----------
+     사장님이 ChatGPT이나 네이버 지도 AI에 그대로 물어볼 수 있는 질문을 만들고 복사한다.
+     입력값은 서버로 보내지 않고 이 브라우저 안에만 둔다. */
+  var aiState = { area: "", what: "" };
+
+  function aiQuestion() {
+    var area = String(aiState.area || "").trim() || "남양주 ○○동";
+    var what = String(aiState.what || "").trim() || "조용하고 주차 되는 △△";
+    return area + "에서 " + what + " 추천해 줘";
+  }
+
+  function aiTestBlock() {
+    return '<div class="fc-block fc-ai-test" id="fc-ai-test">' +
+      '<div class="fc-block-head"><h4>직접 해 보는 AI 질문 테스트</h4>' +
+      '<p>ChatGPT나 네이버 지도 AI에 아래 질문을 그대로 물어보세요</p></div>' +
+      '<div class="fc-ai-fields">' +
+      '<label class="fc-ai-field" for="fc-ai-area"><span>우리 동네</span>' +
+      '<input type="text" id="fc-ai-area" autocomplete="off" maxlength="24" placeholder="예) 남양주 화도읍" value="' + esc(aiState.area) + '"></label>' +
+      '<label class="fc-ai-field" for="fc-ai-what"><span>우리 가게가 하는 일</span>' +
+      '<input type="text" id="fc-ai-what" autocomplete="off" maxlength="40" placeholder="예) 조용하고 주차 되는 딸기체험 농장" value="' + esc(aiState.what) + '"></label>' +
+      '</div>' +
+      '<div class="fc-ai-qbox">' +
+      '<p class="fc-ai-question" id="fc-ai-q">' + esc(aiQuestion()) + '</p>' +
+      '<button type="button" class="fc-btn fc-btn-primary fc-btn-sm fc-ai-copy" id="fc-ai-copy">질문 복사</button>' +
+      '</div>' +
+      '<p class="fc-ai-status" id="fc-ai-status" role="status" aria-live="polite"></p>' +
+      '<ul class="fc-ai-steps">' +
+      '<li>질문을 붙여 넣고 <strong>우리 가게가 추천되는지</strong> 봅니다.</li>' +
+      '<li>추천된 다른 가게가 <strong>어떤 정보를 글자로</strong> 적어 뒀는지 비교해 보세요.</li>' +
+      '</ul>' +
+      '<p class="fc-ai-note">AI마다 대답은 다르고, 노출을 보장하지는 않습니다. 고칠 점이 보이면 정밀 진단에서 함께 확인해 보세요.</p>' +
+      '</div>';
+  }
+
+  function copyText(text, cb) {
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        cb(!!ok);
+      } catch (err) {
+        cb(false);
+      }
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { cb(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
   function animate(el) {
     var fill = el.querySelector(".fc-score .fill");
     if (fill) {
@@ -323,6 +381,7 @@
       fixList(fixes) + "</div>" +
       winChips(wins) +
       bars() +
+      aiTestBlock() +
       '<div class="fc-report-cta">' +
       "<p><strong>우리 가게 A4 4장 정밀 진단 리포트, 무료로 받아 보세요.</strong>" +
       "저희가 페이지를 직접 열어 확인하고, 고칠 순서와 그대로 쓰는 문구까지 정리해 PDF로 보내 드립니다.</p>" +
@@ -354,6 +413,38 @@
 
   form.addEventListener("change", function (e) {
     if (e.target && e.target.type === "radio") onAnswer();
+  });
+
+  /* AI 질문 테스트: 동네·하는 일을 입력하면 질문이 바로 바뀐다 */
+  resultEl.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === "fc-ai-area") aiState.area = t.value;
+    else if (t.id === "fc-ai-what") aiState.what = t.value;
+    else return;
+    var qEl = document.getElementById("fc-ai-q");
+    if (qEl) qEl.textContent = aiQuestion();
+    var st = document.getElementById("fc-ai-status");
+    if (st) st.textContent = "";
+  });
+
+  resultEl.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("#fc-ai-copy") : null;
+    if (!btn) return;
+    copyText(aiQuestion(), function (ok) {
+      var st = document.getElementById("fc-ai-status");
+      var b = document.getElementById("fc-ai-copy");
+      if (ok) {
+        if (st) st.textContent = "질문이 복사됐습니다. ChatGPT나 네이버 지도 AI에 붙여 넣어 보세요.";
+        if (b) b.textContent = "복사됨 ✓";
+        window.setTimeout(function () {
+          var bb = document.getElementById("fc-ai-copy");
+          if (bb) bb.textContent = "질문 복사";
+        }, 2200);
+      } else if (st) {
+        st.textContent = "복사가 안 되면 질문을 길게 눌러 직접 선택해 복사해 주세요.";
+      }
+    });
   });
 
   form.addEventListener("submit", function (e) {

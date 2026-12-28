@@ -4,42 +4,42 @@
 
 @font-face {
   font-family: "Pretendard";
-  src: url("../fonts/pretendard-400.woff2?v=4") format("woff2");
+  src: url("../fonts/pretendard-400.woff2?v=5") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Pretendard";
-  src: url("../fonts/pretendard-500.woff2?v=4") format("woff2");
+  src: url("../fonts/pretendard-500.woff2?v=5") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Pretendard";
-  src: url("../fonts/pretendard-600.woff2?v=4") format("woff2");
+  src: url("../fonts/pretendard-600.woff2?v=5") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Pretendard";
-  src: url("../fonts/pretendard-700.woff2?v=4") format("woff2");
+  src: url("../fonts/pretendard-700.woff2?v=5") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Noto Serif KR";
-  src: url("../fonts/notoserifkr-500.woff2?v=4") format("woff2");
+  src: url("../fonts/notoserifkr-500.woff2?v=5") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Noto Serif KR";
-  src: url("../fonts/notoserifkr-600.woff2?v=4") format("woff2");
+  src: url("../fonts/notoserifkr-600.woff2?v=5") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -1135,6 +1135,83 @@ ol {
   background: rgba(250, 248, 245, 0.1);
 }
 
+/* ---------- owner voice (실제 사장님 후기 · 원문 텍스트) ---------- */
+
+.voice {
+  margin-top: 84px;
+  padding-top: 68px;
+  border-top: 1px solid var(--line);
+}
+.voice .section-head {
+  max-width: 720px;
+  margin-bottom: 34px;
+}
+.voice .section-sub {
+  word-break: keep-all;
+}
+.voice-card {
+  margin: 0;
+  padding: 36px 44px 30px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--terra);
+  border-radius: 5px;
+  box-shadow: 0 30px 56px -48px rgba(28, 25, 23, 0.5);
+}
+.voice-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.voice-place {
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--terra-deep);
+}
+.voice-when {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.voice-quote {
+  margin: 20px 0 0;
+}
+.voice-quote p {
+  font-family: var(--serif);
+  font-size: clamp(1.24rem, 2.1vw, 1.66rem);
+  font-weight: 500;
+  line-height: 1.66;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.voice-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+.voice-who {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.voice-who em {
+  font-style: normal;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  vertical-align: 1px;
+}
+
 /* ---------- process ---------- */
 
 .section-dark {
@@ -1417,6 +1494,23 @@ ol {
 }
 .faq-list {
   border-top: 1px solid var(--ink);
+}
+.faq-group-label {
+  margin: 0;
+  padding: 26px 4px 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--terra-deep);
+}
+.faq-a a {
+  color: var(--terra-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.faq-a a:hover {
+  color: var(--terra);
 }
 .faq-item {
   border-bottom: 1px solid var(--line);
@@ -2109,6 +2203,19 @@ textarea:focus {
     transform: none;
     padding: 7px 11px;
     font-size: 0.72rem;
+  }
+  .voice {
+    margin-top: 58px;
+    padding-top: 46px;
+  }
+  .voice .section-head {
+    margin-bottom: 26px;
+  }
+  .voice-card {
+    padding: 26px 22px 22px;
+  }
+  .voice-quote p {
+    font-size: 1.16rem;
   }
   .steps {
     grid-template-columns: 1fr;
