@@ -55,7 +55,7 @@
 
 - [온기웹 스튜디오 홈](https://hyangja67park-del.github.io/ongi-web/): 서비스 소개, 포트폴리오, 진행 순서, 요금제, 자주 묻는 질문, 대표 소개, 상담 안내
 - [1분 무료 자가진단](https://hyangja67park-del.github.io/ongi-web/free-check/)
-- [온기웍스 성장기](https://hyangja67park-del.github.io/ongi-web/log/): 동네 가게 홈페이지를 하나씩 고치고 검색·AI에 잘 보이게 만든 Before → After 실제 기록(사장님 동의를 받은 곳은 실명, 나머지는 가명). 1호 — 스팸 4만 5천여 건에 덮였던 쌍송 무농약 딸기체험농장(남양주시 조안면, 실명 공개·2026-12-24 현장 사진) 홈페이지를 다시 짓기까지 ([1호 글](https://hyangja67park-del.github.io/ongi-web/log/01-strawberry-farm.html)): 우리 가게 홈페이지가 검색·AI 답변에 나오는지, 손님이 문의 버튼까지 이어지는지 10문항(예/아니오)으로 확인. 100점 점수와 가장 급한 보완 3가지, 설치·회원가입 없이 무료. 결과 화면에서 A4 4장 정밀 진단 리포트 무료 신청으로 이어짐
+- [온기웍스 성장기](https://hyangja67park-del.github.io/ongi-web/log/): 동네 가게 홈페이지를 하나씩 고치고 검색·AI에 잘 보이게 만든 Before → After 실제 기록(사장님 동의를 받은 곳은 실명, 나머지는 가명). 1호 — 스팸 4만 5천여 건에 덮였던 쌍송 무농약 딸기체험농장(남양주시 조안면, 실명 공개·2026-12-24 현장 사진) 홈페이지를 다시 짓기까지 ([1호 글](https://hyangja67park-del.github.io/ongi-web/log/01-strawberry-farm.html)): 우리 가게 홈페이지가 검색·AI 답변에 나오는지, 손님이 문의 버튼까지 이어지는지 10문항(예/아니오)으로 확인. 100점 점수와 가장 급한 보완 3가지, 설치·회원가입 없이 무료. 결과 화면에서 A4 4장 정밀 진단 리포트 무료 신청으로 이어짐. 2호 — 동네 조명가게 임시 주소에서 전용 .kr 도메인·HTTPS·검색등록·301 연결까지 하루 만에 ([2호 글](https://hyangja67park-del.github.io/ongi-web/log/02-lighting-domain-redirect.html)). 3호 — 외부 그림 0개로 만든 겨울밤 3D 대문 제작기: 코드로 그린 질감 6종·눈송이 560개·노을·밤·아침 토글, 메인 통합과 모바일 다듬기 ([3호 글](https://hyangja67park-del.github.io/ongi-web/log/03-winter-3d-hero.html))
 
 ## 자주 받는 질문
 
