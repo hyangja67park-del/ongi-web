@@ -171,16 +171,16 @@
     },
     bakery: {
       num: "4", title: "베이커리 · 건강빵집",
-      img: "assets/img/spot-bakery-1.webp", alt: "Natural Garden 529 BAKERY 간판과 신라호텔 20년 배너가 걸린 베이커리 외관",
-      desc: "신라호텔 20년, 이제는 정원에서 굽습니다. 제빵 장인이 손으로 빚는 건강빵집으로, 시그니처 무화과 깜빠뉴와 소금빵·단팥빵·한 봉지 순삭 러스크가 있습니다. 빵 판매는 본관 카페에서 합니다.",
+      img: "assets/img/spot-bakery-1.webp", alt: "Natural Garden 529 BAKERY·건강빵집 간판과 신라호텔 20년 배너가 걸린 베이커리 건물",
+      desc: "‘Natural Garden 529 BAKERY’·‘건강빵집’ 간판이 붙은 별도 건물로, 왼쪽에 비밀 족욕실 유리온실이 맞닿아 있습니다. 신라호텔 20년, 이제는 정원에서 굽습니다. 제빵 장인이 손으로 빚는 건강빵집으로, 시그니처 무화과 깜빠뉴와 소금빵·단팥빵·한 봉지 순삭 러스크가 있습니다. 빵 판매는 본관 카페에서 합니다.",
       todo: "가격·운영시간은 사장님 확인 후 확정",
       target: "#spot-bakery"
     },
     restaurant: {
       num: "5", title: "레스토랑 · BEST SET MENU",
-      img: "assets/img/spot-restaurant-menu-1.webp", alt: "내추럴가든529 BEST SET MENU 배너",
-      desc: "현장 BEST SET MENU 배너에서 확인한 피자 & 파스타 2인 세트(식전빵+샐러드+파스타/리조또 택 2+미니피자+디저트 2)와 패밀리 4인 세트(식전빵+샐러드+파스타/리조또 택 2+피자+한우 안심 스테이크+디저트 4).",
-      todo: "가격·위치·운영시간은 사장님 확인 후 확정",
+      img: "assets/img/spot-restaurant-building-1.webp", alt: "소나무 아래에 선 Natural Garden 529 레스토랑 건물 — 지붕 간판과 레스토랑 표시, 입구의 BEST SET MENU 배너",
+      desc: "지붕 ‘Natural Garden 529’ 간판과 ‘레스토랑’ 표시가 있고 BEST SET MENU 배너가 서 있는 흰 건물입니다. 현장 배너에서 확인한 피자 & 파스타 2인 세트(식전빵+샐러드+파스타/리조또 택 2+미니피자+디저트 2)와 패밀리 4인 세트(식전빵+샐러드+파스타/리조또 택 2+피자+한우 안심 스테이크+디저트 4).",
+      todo: "가격·운영시간은 사장님 확인 후 확정",
       target: "#spot-restaurant"
     },
     building2: {

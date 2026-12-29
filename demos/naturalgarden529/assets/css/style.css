@@ -215,15 +215,15 @@ p{margin:0}
 .m-main .shot--a{grid-column:1/-1}
 .m-main .shot--a img{aspect-ratio:16/10}
 .m-main .shot--b img,.m-main .shot--c img{aspect-ratio:3/4}
-.m-bakery{grid-template-columns:1.08fr .92fr;align-items:start}
-.m-bakery .shot--a{grid-column:1/-1}
-.m-bakery .shot--a img{aspect-ratio:16/10}
-.m-bakery .shot--b img,.m-bakery .shot--c img{aspect-ratio:4/3}
+.m-bakery{grid-template-columns:1fr;align-items:start}
+.m-bakery .shot--a img{aspect-ratio:16/9}
 .m-path{grid-template-columns:1.12fr 1fr;align-items:start}
 .m-path .shot--a{grid-column:1/-1}
 .m-path .shot--a img{aspect-ratio:16/10}
 .m-path .shot--b img,.m-path .shot--c img{aspect-ratio:4/3}
-.m-restaurant{grid-template-columns:1fr 1fr;align-items:start}
+.m-restaurant{grid-template-columns:1fr 1fr;align-items:center}
+.m-restaurant .shot--a,.m-restaurant .shot--b{grid-column:1/-1}
+.m-restaurant .shot--a img,.m-restaurant .shot--b img{aspect-ratio:16/9}
 .m-restaurant .shot--menu img{width:100%;height:auto}
 .m-lawn{grid-template-columns:1fr 1fr;align-items:start}
 .m-lawn .shot img{aspect-ratio:4/3}
@@ -253,8 +253,7 @@ p{margin:0}
   .spot{grid-template-columns:1fr;gap:22px}
 }
 @media (max-width:520px){
-  .m-bakery,.m-lawn,.m-valley{grid-template-columns:1fr}
-  .m-bakery .shot--b img,.m-bakery .shot--c img{aspect-ratio:4/3}
+  .m-lawn,.m-valley{grid-template-columns:1fr}
   .m-valley .shot--b img{aspect-ratio:4/5}
   .m-path{grid-template-columns:1fr 1fr}
   .m-path .shot--a{grid-column:1/-1}
