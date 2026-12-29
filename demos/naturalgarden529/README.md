@@ -18,11 +18,11 @@
 | `index.html` | 문서, 문구, 4계절 대문(`#top`), 수채화 지도 위 핀 1~7(`#map`), 사계절 탭(`#seasons`), **12월 29일 겨울 현장 사진(`#winter`)**, 공간 안내(`#places`), 현장 영상(`#films`), 오시는 길(`#visit`), **자주 묻는 질문(`#faq`)**, 하단 고정 바, 라이트박스 `<dialog>` |
 | `assets/css/style.css` | 디자인 (깊은 숲 그린 `#1E3328` · 돌집 아이보리 `#F8F5EE` · 세이지 `#5A6E5C` · 웜골드 `#B6843E` · 차콜 `#1C1B18`) |
 | `assets/js/main.js` | 대문 4계절 전환·자동 흐름(계절 멈추기), 지도 핀/칩 → 미리보기 카드 전환(`SPOTS`), 사계절 탭(좌우 키 지원), 영상 클릭 재생·소리 켜기·크게 보기, 사진 확대, 스크롤 등장 |
-| `assets/img/` | WebP 51장(사진·영상 포스터·`map-watercolor.webp` 993×725 포함) + `og-cover.jpg`(1200×630, 12월 29일 본관 실사) + `logo-naturalgarden529.svg`·`favicon.svg` |
+| `assets/img/` | WebP 52장(사진·영상 포스터·`map-watercolor.webp` 993×725 포함) + `og-cover.jpg`(1200×630, 12월 29일 본관 실사) + `logo-naturalgarden529.svg`·`favicon.svg` |
 | `assets/video/` | 현장 영상 9편(MP4, 0.3~2.2MB, 합계 약 9.0MB) — 전부 `preload="none"` + 포스터 + 클릭 재생. 12월 29일 추가: `film-stove.mp4`(장작 난로, 세로 540×960, 5.5초, 0.27MB, 소리 있음) |
-| `assets/fonts/` | `ng-sans.woff2`(Pretendard 가변 서브셋, 112.9KB) · `ng-batang.woff2`(Noto Serif KR Medium 서브셋, 108KB) — 12월 29일 추가 문구까지 글자 재서브셋. 한자(無心亭·綜藝玩很大)는 Pretendard에 없어 시스템 글꼴로 대체됩니다(Noto Serif KR에는 포함) |
+| `assets/fonts/` | `ng-sans.woff2`(Pretendard 가변 서브셋, 113.1KB) · `ng-batang.woff2`(Noto Serif KR Medium 서브셋, 108.2KB) — 12월 29일 2차 문구(곁·닿·붕 등)까지 글자 재서브셋. 한자(無心亭·綜藝玩很大)는 Pretendard에 없어 시스템 글꼴로 대체됩니다(Noto Serif KR에는 포함) |
 
-첫 화면(대문) 로딩은 **HTML 50.7KB + CSS 28.5KB + JS 18.2KB + 로고 12.4KB + 폰트 2개 220.9KB + 대문 겨울 사진 307.7KB ≈ 0.62MB**입니다(로컬 비압축 기준). GitHub Pages의 gzip 전송 실측(transferSize)으로는 **데스크톱 561.5KB · 모바일 471.6KB**(모바일 필수 리소스 399.2KB + 갤러리 첫 사진 72.4KB 미리 로드)입니다.
+첫 화면(대문) 로딩은 **HTML 66.6KB + CSS 28.2KB + JS 18.3KB + 로고 12.1KB + 폰트 2개 221.3KB + 대문 겨울 사진 226.1KB ≈ 0.57MB**입니다(로컬 비압축 기준). GitHub Pages의 gzip 전송 실측(transferSize)으로는 **데스크톱 481.5KB · 모바일 368.7KB**입니다.
 대문의 나머지 세 계절 사진(봄·여름·가을)은 `requestIdleCallback`으로 첫 화면 뒤에 미리 받아 두고, 나머지 사진은 `loading="lazy"`, 영상은 클릭할 때만 내려받습니다.
 
 ### 2026. 12. 29 현장 실사 26장 → 사이트 반영
@@ -126,7 +126,15 @@
 
 ## 검증 메모
 
-- 2026. 12. 29 업데이트 후 Playwright 실측 — GitHub Pages 배포(run 52469332219, success) 후 라이브에서 재확인:
+- 2026. 12. 29 2차(건물 사진 바로잡기 + 겨울 대문 원복) 후 Playwright 실측 — GitHub Pages 배포(run 52471574213, success, commit `6e12792`) 후 라이브에서 확인:
+  - 데스크톱 1440×900 · 모바일 390×844: HTTP 200, 콘솔 오류 0, 요청 실패 0, 4xx/5xx 0, 가로 넘침 0(`scrollWidth == innerWidth`), 이미지 55장 전부 로드(깨진 이미지 0).
+  - `meta[name=robots]` = `noindex, nofollow` 유지, `og:image` HTTP 200. 모바일 지도 핀 7개 모두 34×34px(선택된 1번 36.4×36.4), 번호 배지 32×32px 원형 유지.
+  - 대문 겨울: `hero-winter.webp`(1600×924, 231,540B)·`hero-winter-m.webp`(900×881, 116,020B)이 071f292 원본 블롭과 동일함을 확인(라이브 content-length 일치). 하단 문구 ‘실제 정원 사진을 바탕으로 만든 연출 이미지입니다’.
+  - 겨울 갤러리 첫 사진 `w-main-snow-800.webp`(srcset `w-main-snow.webp 1600w`) 정상 로드 — 12/29 본관 실사 사진이 갤러리에 그대로 남아 있음. 갤러리 15장 중 ‘베이커리’ 캡션 0건, ‘정원 너머 레스토랑’ 캡션 1건.
+  - 베이커리 섹션(`#spot-bakery`): 사진 1장(`spot-bakery-1.webp`, 526×296 / 모바일 338×190), ‘소나무 아래 베이커리’·‘정원에서 본 베이커리’ 사진 제거.
+  - 레스토랑 섹션(`#spot-restaurant`): 사진 4장 — `spot-restaurant-building-1.webp`(소나무 아래 레스토랑)·`spot-restaurant-building-2.webp`(정원에서 본 레스토랑) 16:9 전체 폭(526×296 / 모바일 338×190), `spot-restaurant-menu-1/2.webp` 나란히(257×445·257×350 / 모바일 163×282·163×222). 가로 넘침 0.
+  - 지도 핀 5(레스토랑) 카드 사진 `spot-restaurant-building-1.webp` 로드, 핀 4(베이커리) 카드 사진 `spot-bakery-1.webp` 로드. 두 카드 todo 모두 ‘가격·운영시간은 사장님 확인 후 확정’.
+- 2026. 12. 29 1차 업데이트 후 Playwright 실측 — GitHub Pages 배포(run 52469332219, success) 후 라이브에서 재확인:
   - 데스크톱 1440×900 · 모바일 390×844: HTTP 200, 콘솔 오류 0, 요청 실패 0, 4xx/5xx 0, 가로 넘침 0(`scrollWidth == innerWidth`), 이미지 55장 전부 로드(깨진 이미지 0).
   - `meta[name=robots]` = `noindex, nofollow` 유지, `og:image` HTTP 200.
   - 모바일 지도 핀 7개 실측: 모두 34×34px(선택 시 36.4×36.4), 가로/세로 비 1.00, 번호 배지 32×32px(비 1.00), `border-radius:50%`.
