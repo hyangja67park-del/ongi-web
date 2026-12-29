@@ -21,7 +21,7 @@
 | `assets/video/` | 현장 영상 9편(MP4, 0.3~2.2MB, 합계 약 9.0MB) — 전부 `preload="none"` + 포스터 + 클릭 재생. 12월 29일 추가: `film-stove.mp4`(장작 난로, 세로 540×960, 5.5초, 0.27MB, 소리 있음) |
 | `assets/fonts/` | `ng-sans.woff2`(Pretendard 가변 서브셋, 112.9KB) · `ng-batang.woff2`(Noto Serif KR Medium 서브셋, 108KB) — 12월 29일 추가 문구까지 글자 재서브셋. 한자(無心亭·綜藝玩很大)는 Pretendard에 없어 시스템 글꼴로 대체됩니다(Noto Serif KR에는 포함) |
 
-첫 화면(대문) 로딩은 **HTML 50.7KB + CSS 28.5KB + JS 18.2KB + 로고 12.4KB + 폰트 2개 220.9KB + 대문 겨울 사진 307.7KB ≈ 0.62MB**(모바일은 겨울 모바일 사진 145.4KB로 ≈ 0.47MB)입니다. (로컬 비압축 전송 기준, GitHub Pages는 HTML·CSS·JS를 gzip으로 전송합니다.)
+첫 화면(대문) 로딩은 **HTML 50.7KB + CSS 28.5KB + JS 18.2KB + 로고 12.4KB + 폰트 2개 220.9KB + 대문 겨울 사진 307.7KB ≈ 0.62MB**입니다(로컬 비압축 기준). GitHub Pages의 gzip 전송 실측(transferSize)으로는 **데스크톱 561.5KB · 모바일 471.6KB**(모바일 필수 리소스 399.2KB + 갤러리 첫 사진 72.4KB 미리 로드)입니다.
 대문의 나머지 세 계절 사진(봄·여름·가을)은 `requestIdleCallback`으로 첫 화면 뒤에 미리 받아 두고, 나머지 사진은 `loading="lazy"`, 영상은 클릭할 때만 내려받습니다.
 
 ### 2026. 12. 29 현장 실사 26장 → 사이트 반영
@@ -123,7 +123,7 @@
 
 ## 검증 메모
 
-- 2026. 12. 29 업데이트 후 Playwright 실측(로컬 → GitHub Pages 배포 후 라이브 재확인):
+- 2026. 12. 29 업데이트 후 Playwright 실측 — GitHub Pages 배포(run 52469332219, success) 후 라이브에서 재확인:
   - 데스크톱 1440×900 · 모바일 390×844: HTTP 200, 콘솔 오류 0, 요청 실패 0, 4xx/5xx 0, 가로 넘침 0(`scrollWidth == innerWidth`), 이미지 55장 전부 로드(깨진 이미지 0).
   - `meta[name=robots]` = `noindex, nofollow` 유지, `og:image` HTTP 200.
   - 모바일 지도 핀 7개 실측: 모두 34×34px(선택 시 36.4×36.4), 가로/세로 비 1.00, 번호 배지 32×32px(비 1.00), `border-radius:50%`.
