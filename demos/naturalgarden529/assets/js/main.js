@@ -158,28 +158,29 @@
     },
     valley: {
       num: "2", title: "벽계천 · 겨울 썰매장",
-      img: "assets/img/spot-valley-1.webp", alt: "가을 단풍과 수국 너머로 흐르는 벽계천 계곡",
-      desc: "계곡 물가를 따라 산책로가 이어집니다. 겨울에는 폭포 아래 하천이 얼어 아이들 썰매장으로 쓰입니다. 실제 운영 시기·이용 안내는 사장님 확인 후 확정됩니다.",
+      img: "assets/img/w-sledge.webp", alt: "눈이 덮이고 얼어붙은 계곡과 썰매장 안내판",
+      desc: "계곡 물가를 따라 산책로가 이어집니다. 겨울에는 계곡이 얼어 아이들 썰매장으로 쓰입니다. 현장 안내판에 ‘이곳은 썰매장입니다. 얼음판에 돌을 던지지 마세요’라고 적혀 있습니다.",
+      todo: "썰매장 운영 시기·이용 안내는 사장님 확인 후 확정",
       target: "#spot-valley"
     },
     main: {
       num: "3", title: "본관 카페",
-      img: "assets/img/spot-main-1.webp", alt: "소나무가 드리운 돌집 본관",
-      desc: "돌로 지은 본관에서 차를 마십니다. 소나무가 드리운 현관과 넝쿨 아치 너머 카페 입구, 12월의 크리스마스 장식이 겨울의 표정을 만듭니다.",
+      img: "assets/img/spot-main-1.webp", alt: "파란 겨울 하늘 아래 소나무가 드리운 돌집 본관",
+      desc: "돌로 지은 본관에서 차를 마십니다. 소나무가 드리운 현관과 넝쿨 아치 너머 카페 입구, 12월의 코끼리 로고와 MERRY CHRISTMAS 장식이 겨울의 표정을 만듭니다.",
       target: "#spot-main"
     },
     bakery: {
-      num: "4", title: "베이커리",
-      img: "", alt: "",
-      desc: "본관 바로 뒤편에 자리한 베이커리입니다. 빵 종류와 운영시간은 아직 확인되지 않아, 확인되는 대로 채워 올립니다.",
-      todo: "사장님 확인 후 상세 정보 입력",
+      num: "4", title: "베이커리 · 건강빵집",
+      img: "assets/img/spot-bakery-1.webp", alt: "Natural Garden 529 BAKERY 간판과 신라호텔 20년 배너가 걸린 베이커리 외관",
+      desc: "신라호텔 20년, 이제는 정원에서 굽습니다. 제빵 장인이 손으로 빚는 건강빵집으로, 시그니처 무화과 깜빠뉴와 소금빵·단팥빵·한 봉지 순삭 러스크가 있습니다. 빵 판매는 본관 카페에서 합니다.",
+      todo: "가격·운영시간은 사장님 확인 후 확정",
       target: "#spot-bakery"
     },
     restaurant: {
-      num: "5", title: "레스토랑",
-      img: "assets/img/spot-annex-1.webp", alt: "정원 안쪽에 자리한 흰 건물, 창가에 불이 켜져 있다",
-      desc: "정원 안쪽 흰 건물에서 식사를 합니다. 상호와 메뉴, 운영 방식은 사장님 확인 후 정리해 올립니다.",
-      todo: "사장님 확인 후 상세 정보 입력",
+      num: "5", title: "레스토랑 · BEST SET MENU",
+      img: "assets/img/spot-restaurant-menu-1.webp", alt: "내추럴가든529 BEST SET MENU 배너",
+      desc: "현장 BEST SET MENU 배너에서 확인한 피자 & 파스타 2인 세트(식전빵+샐러드+파스타/리조또 택 2+미니피자+디저트 2)와 패밀리 4인 세트(식전빵+샐러드+파스타/리조또 택 2+피자+한우 안심 스테이크+디저트 4).",
+      todo: "가격·위치·운영시간은 사장님 확인 후 확정",
       target: "#spot-restaurant"
     },
     building2: {
