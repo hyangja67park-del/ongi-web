@@ -1158,6 +1158,9 @@ ol {
   border-radius: 5px;
   box-shadow: 0 30px 56px -48px rgba(28, 25, 23, 0.5);
 }
+.voice-card + .voice-card {
+  margin-top: 24px;
+}
 .voice-top {
   display: flex;
   flex-wrap: wrap;
@@ -2213,6 +2216,9 @@ textarea:focus {
   }
   .voice-card {
     padding: 26px 22px 22px;
+  }
+  .voice-card + .voice-card {
+    margin-top: 16px;
   }
   .voice-quote p {
     font-size: 1.16rem;
