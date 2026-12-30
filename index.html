@@ -27,7 +27,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/pretendard-400.woff2?v=5" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/notoserifkr-600.woff2?v=5" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=20">
+<link rel="stylesheet" href="assets/css/style.css?v=21">
 <script src="https://superagers80.com/assets/js/jini-roof.js" defer></script>
 <script type="application/ld+json">
 {
@@ -36,6 +36,7 @@
   "name": "온기웹 스튜디오",
   "alternateName": "ONGI WEB STUDIO",
   "description": "가게와 회사의 매력을 담고, 사장님 일손까지 덜어주는 실전 AI 웹 스튜디오. 홍보 홈페이지와 업무 자동화 도구를 함께 만듭니다.",
+  "dateModified": "2026-12-30",
   "telephone": "+82-10-2499-0516",
   "founder": { "@type": "Person", "name": "박향자", "alternateName": "지니", "jobTitle": "온기웹 스튜디오 대표" },
   "areaServed": "대한민국",
@@ -314,8 +315,8 @@ body:has(#jiniRoof) #ongi-hero3d{--roof:57px}
       </div>
     </div>
     <div class="owh-cta">
-      <a class="owh-btn owh-btn-main" href="free-check/">내 가게 1분 무료진단</a>
-      <a class="owh-btn owh-btn-sub" href="tel:01024990516"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 3.5 9 3.2c.5 0 .9.3 1 .8l.8 3c.1.4 0 .8-.3 1L9 9.4a12 12 0 0 0 5.6 5.6l1.4-1.5c.3-.3.7-.4 1-.3l3 .8c.5.1.8.5.8 1l-.3 2.4c-.1.7-.7 1.2-1.4 1.2C11.3 18.6 5.4 12.7 5.4 4.9c0-.7.5-1.3 1.2-1.4Z"/></svg>전화 상담 010-2499-0516</a>
+      <a class="owh-btn owh-btn-main" href="free-check/">우리 가게도 무료 대상인가요?</a>
+      <a class="owh-btn owh-btn-sub" href="tel:01024990516"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 3.5 9 3.2c.5 0 .9.3 1 .8l.8 3c.1.4 0 .8-.3 1L9 9.4a12 12 0 0 0 5.6 5.6l1.4-1.5c.3-.3.7-.4 1-.3l3 .8c.5.1.8.5.8 1l-.3 2.4c-.1.7-.7 1.2-1.4 1.2C11.3 18.6 5.4 12.7 5.4 4.9c0-.7.5-1.3 1.2-1.4Z"/></svg>모르겠어요, 먼저 물어볼게요</a>
     </div>
     <div class="owh-foot">
       <p class="owh-hint">가게를 눌러 보세요</p>
@@ -1217,7 +1218,7 @@ async function boot(root, calm) {
         <p>검색·AI 노출 5문항, 문의 전환 5문항. 예·아니오로 눌러 보시면 1분 안에 <strong>100점 점수와 가장 급한 보완 3가지</strong>가 나옵니다. 설치도 회원가입도 없습니다.</p>
       </div>
       <div class="check-band-actions">
-        <a class="btn btn-primary" href="free-check/">1분 무료 자가진단 해보기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="free-check/">1분 무료 자가진단 해볼게요 <span aria-hidden="true">→</span></a>
         <p>점수가 낮아도 괜찮습니다. 고치는 법까지 같이 나옵니다.</p>
       </div>
     </div>
@@ -1396,8 +1397,8 @@ async function boot(root, calm) {
               <em>문자 언제든</em>
             </div>
             <div class="cta-actions">
-              <a class="btn btn-primary" href="tel:+821024990516">전화 상담 010-2499-0516</a>
-              <a class="btn btn-ghost" href="#contact">문의 문구 만들기</a>
+              <a class="btn btn-primary" href="tel:+821024990516">처음이에요, 전화로 물어볼게요</a>
+              <a class="btn btn-ghost" href="#contact">뭘 물어볼지 같이 정해요</a>
             </div>
           </div>
         </aside>
@@ -1498,7 +1499,7 @@ async function boot(root, calm) {
             <li>오픈 후 1개월 내 무상 수정 4회</li>
             <li>월 1회 점검 리포트와 소폭 수정 월 1회</li>
           </ul>
-          <a class="price-btn" href="tel:01024990516">기본 플랜 문의</a>
+          <a class="price-btn" href="tel:01024990516">기본으로도 충분할까요?</a>
         </article>
         <article class="price-card">
           <span class="price-badge">리포트 포함</span>
@@ -1512,7 +1513,7 @@ async function boot(root, calm) {
             <li>분기 1회 사진·메뉴·가격 교체</li>
             <li>행사·공지 페이지 연 4회</li>
           </ul>
-          <a class="price-btn" href="tel:01024990516">고급 플랜 문의</a>
+          <a class="price-btn" href="tel:01024990516">월별 리포트가 뭔가요?</a>
         </article>
         <article class="price-card is-recommended">
           <span class="price-badge is-rec">추천</span>
@@ -1527,12 +1528,84 @@ async function boot(root, calm) {
             <li>계절 디자인 교체 연 2회</li>
             <li>가게 방문 점검 연 2회</li>
           </ul>
-          <a class="price-btn" href="tel:01024990516">프리미엄 플랜 문의</a>
+          <a class="price-btn" href="tel:01024990516">SNS 매일 발행도 되나요?</a>
         </article>
       </div>
       <div class="price-common">
         <p><strong>세 플랜 모두 연납 전용</strong> — 1년분을 한 번에 선납합니다. <strong>모든 플랜 공통</strong> — 홈페이지·도메인·자료는 <b>100% 사장님 소유</b>입니다. 해지하시면 그대로 이관·백업해 드리고 위약금은 없습니다. 계약은 <b>1장짜리 간편 계약서</b>로 합니다. 도메인(연 1~2만 원 내외)과 외부 AI 도구·플랫폼 이용료는 사장님 명의 실비 별도이며, 플랫폼 정책 변경 시 예약 발행 등으로 운영 방식을 조정할 수 있습니다.</p>
         <p>검색 순위나 문의 수 같은 결과를 보장하지는 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HONEST · 숨은 비용 비교 · 반박 제거 · 6가지 체크표 -->
+  <section class="section section-honest" id="honest" aria-labelledby="honest-title">
+    <div class="wrap">
+      <div class="honest-grid">
+        <article class="honest-card">
+          <p class="eyebrow">HONEST COST · 숨은 비용</p>
+          <h2 id="honest-title">사장님이 블로그·지도·홈페이지를<br>직접 만지시는 일주일,<br><em>그 시간은 0원이 아닙니다.</em></h2>
+          <p>글 쓰고, 사진 고르고, 지도 정보를 고치는 시간은 영수증에 찍히지 않지만, 사장님의 하루를 그대로 가져갑니다.</p>
+          <p>그 일은 온기웍스가 맡겠습니다. 사장님은 가게 일에만 집중하시면 됩니다. 연 12만 원(부가세 별도)은 그 시간을 돌려드리는 관리비입니다.</p>
+          <ul class="cost-swap">
+            <li><span>직접 하시면</span><strong>블로그·지도·홈페이지에 일주일</strong></li>
+            <li><span>맡기시면</span><strong>사장님은 가게 일에만</strong></li>
+          </ul>
+        </article>
+        <article class="honest-card is-objection">
+          <p class="eyebrow">HONEST ANSWER · 솔직한 답</p>
+          <h2>“연 12만 원이면<br>허접한 거 아닌가요?”</h2>
+          <p>아닙니다. 지금 실제로 운영 중인 사이트 세 곳을 먼저 열어 보시고 판단해 주세요. 직접 찾아가 찍은 사진과 사장님 이야기로 만들었습니다.</p>
+          <ul class="objection-cases">
+            <li><a href="https://green-kihoek.pages.dev/" target="_blank" rel="noopener"><strong>그린기획</strong><span>포천 · 안전반사경</span></a></li>
+            <li><a href="https://saetbyeol-lighting.pages.dev/" target="_blank" rel="noopener"><strong>샛별조명</strong><span>남양주 · 조명 쇼룸</span></a></li>
+            <li><a href="https://seogwi-daycare.pages.dev/" target="_blank" rel="noopener"><strong>서귀어린이집</strong><span>서귀포 · 어린이집</span></a></li>
+          </ul>
+          <p class="objection-note"><strong>처음 세팅비 10만 원도 선착순 7곳은 무료</strong>입니다 — 연 12만 원(부가세 별도)을 1년분 선납해 주시고 후기·사례 공개에 동의해 주시면, 광고비 대신 실제 사례로 보여 드릴 수 있기 때문입니다.</p>
+        </article>
+      </div>
+
+      <div class="six-check" id="six-check">
+        <div class="six-head">
+          <p class="eyebrow">6 QUESTIONS · 어디든 똑같이</p>
+          <h2>홈페이지 맡기실 때 <em>어디든 똑같이 6가지</em> 물어보세요</h2>
+          <p>어느 곳에 맡기시든 아래 여섯 가지는 꼭 물어보시길 권합니다. 온기웍스의 답도 숨기지 않고 그대로 적었습니다.</p>
+        </div>
+        <div class="six-table-wrap">
+          <table class="six-table">
+            <caption>홈페이지를 맡길 때 어디든 똑같이 물어볼 6가지와 온기웍스의 답</caption>
+            <thead>
+              <tr><th scope="col">물어볼 것</th><th scope="col">온기웍스는</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="six-num">01</span>도메인은 누구 명의로 되나요?</th>
+                <td>사장님 본인 명의로 등록합니다. 이미 갖고 계신 도메인도 그대로 연결해 드립니다.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="six-num">02</span>네이버·구글 검색 등록도 해주나요?</th>
+                <td><strong>기본으로 세팅</strong>해 드립니다. 검색과 AI가 읽기 좋게 구조화 데이터와 sitemap도 함께 넣습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="six-num">03</span>월 관리비는 얼마인가요?</th>
+                <td>연 120,000원부터(부가세 별도, 월 1만 원 꼴)입니다. 도메인·외부 도구 실비만 따로인 정찰제입니다.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="six-num">04</span>나중에 값이 오르나요?</th>
+                <td>약정한 금액에서는 <strong>올리지 않습니다</strong>. 범위 밖 추가 작업은 미리 말씀드리고 시작합니다.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="six-num">05</span>해지하면 사진과 글은요?</th>
+                <td>사장님 자료 <strong>그대로 돌려 드립니다</strong>. 위약금은 없습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="six-num">06</span>수정은 어떻게 하나요?</th>
+                <td>문자·카톡 한 줄이면 반영합니다. 소폭 수정은 기본 월 1회, 고급·프리미엄은 월 2회입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="six-updated">최근 확인·수정: <time datetime="2026-12-30">2026년 12월 30일</time></p>
       </div>
     </div>
   </section>
@@ -1702,9 +1775,9 @@ async function boot(root, calm) {
           <div class="call-actions">
             <a class="btn btn-primary btn-lg" href="tel:+821024990516">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3.2c.5 0 .9.3 1 .8l.8 3c.1.4 0 .8-.3 1L9 9.4a12 12 0 0 0 5.6 5.6l1.4-1.5c.3-.3.7-.4 1-.3l3 .8c.5.1.8.5.8 1l-.3 2.4c-.1.7-.7 1.2-1.4 1.2C11.3 18.6 5.4 12.7 5.4 4.9c0-.7.5-1.3 1.2-1.4Z" fill="currentColor"/></svg>
-              전화 걸기
+              처음이에요, 전화할게요
             </a>
-            <a class="btn btn-outline-light btn-lg" href="sms:01024990516">문자 보내기</a>
+            <a class="btn btn-outline-light btn-lg" href="sms:01024990516">문자로 물어볼게요</a>
           </div>
           <p class="call-foot">온기웹 스튜디오 · 남양주 · 1인 스튜디오</p>
         </div>
@@ -1775,6 +1848,7 @@ async function boot(root, calm) {
       </a>
       <p class="footer-parent">온기웍스(ONGIWORKS) 산하 · 온기웹 스튜디오</p>
       <p class="footer-tag">가게와 회사의 매력을 담고,<br>사장님 일손까지 덜어주는<br>실전 AI 웹 스튜디오.</p>
+      <p class="footer-updated">최근 확인·수정: <time datetime="2026-12-30">2026년 12월 30일</time></p>
     </div>
     <div class="footer-col">
       <p class="footer-title">바로가기</p>

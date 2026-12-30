@@ -2523,3 +2523,329 @@ textarea:focus {
     text-align: left;
   }
 }
+
+/* ---------- honest cost (숨은 비용 · 반박 제거 · 6가지 체크표, 2026-12-30) ---------- */
+
+.section-honest {
+  background: var(--ivory-2);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.honest-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+.honest-card {
+  min-width: 0;
+  padding: 38px 34px 34px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px -34px rgba(28, 25, 23, 0.35);
+}
+.honest-card.is-objection {
+  border-top: 3px solid var(--terra);
+}
+.honest-card h2,
+.honest-card h3 {
+  margin-top: 16px;
+  font-size: clamp(1.3rem, 2.1vw, 1.62rem);
+  line-height: 1.5;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+}
+.honest-card h2 em,
+.honest-card h3 em {
+  font-style: normal;
+  color: var(--terra-deep);
+}
+.honest-card > p:not(.eyebrow) {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  line-height: 1.82;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.honest-card > p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.cost-swap {
+  display: grid;
+  gap: 7px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+.cost-swap li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.cost-swap span {
+  flex: none;
+  min-width: 4.8em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.cost-swap strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+.cost-swap li:last-child strong {
+  color: var(--terra-deep);
+}
+.objection-cases {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+.objection-cases a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--ivory);
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.objection-cases a:hover {
+  border-color: var(--terra);
+  background: var(--paper);
+}
+.objection-cases strong {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.objection-cases strong::after {
+  content: " ↗";
+  font-weight: 500;
+  color: var(--terra);
+}
+.objection-cases span {
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+.honest-card > p.objection-note {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.9rem;
+  line-height: 1.78;
+}
+.objection-note strong {
+  color: var(--terra-deep) !important;
+  font-weight: 700 !important;
+}
+
+.six-check {
+  margin-top: 22px;
+  padding: 44px 40px 30px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px -34px rgba(28, 25, 23, 0.35);
+}
+.six-head {
+  max-width: 720px;
+}
+.six-head h2 {
+  margin-top: 16px;
+  font-size: clamp(1.55rem, 2.7vw, 2.1rem);
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+}
+.six-head h2 em {
+  font-style: normal;
+  color: var(--terra-deep);
+}
+.six-head p:not(.eyebrow) {
+  margin-top: 14px;
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.six-table-wrap {
+  margin-top: 28px;
+}
+.six-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border-top: 2px solid var(--ink);
+}
+.six-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.six-table th,
+.six-table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.six-table thead th {
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--ivory);
+  border-bottom: 1px solid var(--line);
+}
+.six-table thead th:first-child {
+  width: 40%;
+}
+.six-table thead th:last-child {
+  color: var(--terra-deep);
+}
+.six-table tbody th {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.six-table .six-num {
+  display: inline-block;
+  margin-right: 8px;
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--terra);
+}
+.six-table tbody td {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+.six-table tbody td strong {
+  color: var(--terra-deep);
+  font-weight: 700;
+}
+.six-table tbody tr:last-child th,
+.six-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.six-updated {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  color: var(--muted);
+  text-align: right;
+}
+.six-updated time,
+.footer-updated time {
+  font-variant-numeric: tabular-nums;
+}
+.footer-updated {
+  margin-top: 18px;
+  font-size: 0.76rem;
+  letter-spacing: 0;
+  color: rgba(250, 248, 245, 0.42);
+}
+
+@media (max-width: 900px) {
+  .honest-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .honest-card {
+    padding: 28px 22px 24px;
+  }
+  .six-check {
+    margin-top: 16px;
+    padding: 32px 20px 24px;
+  }
+  .six-table-wrap {
+    margin-top: 22px;
+  }
+  .six-table thead th,
+  .six-table tbody th,
+  .six-table tbody td {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+}
+
+/* 좁은 폰(640px 이하): 2열 표를 문답 카드처럼 위아래로 펼쳐 큰 글씨로 읽는다 */
+@media (max-width: 640px) {
+  .six-table,
+  .six-table tbody,
+  .six-table tr,
+  .six-table th,
+  .six-table td {
+    display: block;
+    width: 100%;
+  }
+  .six-table thead {
+    display: none;
+  }
+  .six-table tr {
+    padding: 17px 0 15px;
+    border-bottom: 1px solid var(--line);
+  }
+  .six-table tbody tr:last-child {
+    border-bottom: 0;
+    padding-bottom: 4px;
+  }
+  .six-table tbody th,
+  .six-table tbody td {
+    padding: 0;
+    border: 0;
+  }
+  .six-table tbody th {
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  .six-table .six-num {
+    display: inline-block;
+    margin-right: 7px;
+    font-size: 0.82rem;
+  }
+  .six-table tbody td {
+    margin-top: 6px;
+    font-size: 0.98rem;
+    line-height: 1.66;
+  }
+  .six-table tbody td::before {
+    content: "온기웍스는";
+    display: block;
+    margin-bottom: 1px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--terra-deep);
+  }
+  .six-updated {
+    text-align: left;
+    font-size: 0.84rem;
+  }
+}
