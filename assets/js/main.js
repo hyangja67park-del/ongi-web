@@ -73,12 +73,12 @@
 
     if (!biz && needs.length === 0 && !memo) {
       return (
-        "안녕하세요, 온기웹 스튜디오에 문의드립니다.\n" +
+        "안녕하세요, 온기웍스에 문의드립니다.\n" +
         "가게 업종과 필요한 기능을 알려드리면 견적과 일정을 안내받을 수 있을까요?"
       );
     }
 
-    var lines = ["안녕하세요, 온기웹 스튜디오에 문의드립니다."];
+    var lines = ["안녕하세요, 온기웍스에 문의드립니다."];
     if (biz) lines.push("· 업종: " + biz);
     if (needs.length) lines.push("· 필요한 것: " + needs.join(", "));
     if (memo) lines.push("· 하고 싶은 말: " + memo);

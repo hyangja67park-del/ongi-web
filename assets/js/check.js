@@ -1,5 +1,5 @@
 /* ==========================================================================
-   온기웹 스튜디오 — 무료 자가진단 (/check/)
+   온기웍스 — 무료 자가진단 (/check/)
    모든 계산은 브라우저 안에서만. 서버 전송·저장 없음.
    ========================================================================== */
 (function () {
@@ -880,7 +880,7 @@
   function seoText(res) {
     if (!res) return "";
     var L = [];
-    L.push("[온기웹 무료 자가진단 · 홈페이지] " + today());
+    L.push("[온기웍스 무료 자가진단 · 홈페이지] " + today());
     if (res.target) L.push("대상: " + res.target);
     L.push("점수: " + res.score + "/100 (" + res.grade.label + ")");
     L.push("");
@@ -896,13 +896,13 @@
       if (v.w) L.push("- " + g + ": " + Math.round(v.got) + "/" + v.w);
     });
     L.push("");
-    L.push("정밀 진단·수리 문의 — 온기웹 스튜디오 010-2499-0516");
+    L.push("정밀 진단·수리 문의 — 온기웍스 010-2499-0516");
     return L.join("\n");
   }
   function croText(res) {
     if (!res) return "";
     var L = [];
-    L.push("[온기웹 무료 자가진단 · 상세페이지] " + today());
+    L.push("[온기웍스 무료 자가진단 · 상세페이지] " + today());
     L.push("전환율 점수: " + res.score + "/100 (" + res.grade.label + ")");
     L.push("");
     L.push("■ 먼저 고칠 3가지");
@@ -913,7 +913,7 @@
         L.push("   → " + f.fix);
       });
     L.push("");
-    L.push("정밀 진단·수리 문의 — 온기웹 스튜디오 010-2499-0516");
+    L.push("정밀 진단·수리 문의 — 온기웍스 010-2499-0516");
     return L.join("\n");
   }
   function stripTags(s) { var d = document.createElement("div"); d.innerHTML = s; return (d.textContent || "").trim(); }
@@ -921,7 +921,7 @@
   function checkText(res) {
     if (!res) return "";
     var L = [];
-    L.push("[온기웹 무료 자가진단 · 문의 전환 12항목] " + today());
+    L.push("[온기웍스 무료 자가진단 · 문의 전환 12항목] " + today());
     L.push("점수: " + res.score + "/100 (" + res.grade.label + ")");
     L.push("");
     L.push("■ 12항목 판정");
@@ -938,7 +938,7 @@
         L.push("   → " + f.fix);
       });
     L.push("");
-    L.push("정밀 진단·수리 문의 — 온기웹 스튜디오 010-2499-0516");
+    L.push("정밀 진단·수리 문의 — 온기웍스 010-2499-0516");
     return L.join("\n");
   }
 

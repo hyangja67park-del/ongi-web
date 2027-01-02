@@ -1,4 +1,4 @@
-# 온기웹 스튜디오 · ONGI WEB STUDIO
+# 온기웍스 · ONGIWORKS
 
 가게와 회사의 매력을 담고, 사장님 일손까지 덜어주는 실전 AI 웹 스튜디오의 포트폴리오 사이트입니다.
 
@@ -11,7 +11,8 @@
 - `assets/css/style.css` — 디자인 시스템 (아이보리 · 차콜 · 테라코타)
 - `assets/js/main.js` — 포트폴리오 필터, 문의 문구 생성기, 스크롤 리빌
 - `check/` — 내부 전용 자가진단 도구 (① 홈페이지 검색·AI 검색 진단 ② 상세페이지 전환율 진단). API 키 없이 브라우저에서만 동작. **비공개 잠금 상태** — 메인에서는 링크하지 않음
-- `free-check/` — 손님용 공개 1분 자가진단 (`https://hyangja67park-del.github.io/ongi-web/free-check/`, 메인 상단·메뉴·아래에서 링크, `noindex` 없음, sitemap 포함). 10문항 예/아니오 → 100점과 가장 급한 보완 3가지 → 결과 화면 '직접 해 보는 AI 질문 테스트'(동네·하는 일을 넣어 질문을 만들고 '질문 복사' 버튼으로 ChatGPT·네이버 지도 AI에 붙여 넣기) → A4 4장 정밀 리포트 무료 신청 연결. 내부 점수 산식·리포트 양식과 무관한 별도 로직
+- `free-check/` — 손님용 공개 **간편 무료진단 v2** (`https://hyangja67park-del.github.io/ongi-web/free-check/`, 메인 상단·메뉴·아래에서 링크, `noindex` 없음, sitemap 포함). 가게 이름·지역/하는 일·홈페이지 주소(없으면 '없어요')·연락처 네 칸 + 개인정보 동의 → 「신청 내용 확인」 화면에서 `문자로 무료진단 신청 보내기`(sms:)·`신청 내용 복사하기`로 전송. 자동 접수는 `assets/js/free-check-v2.js` 맨 위 `LEAD_ENDPOINT`에 Google Apps Script `/exec` 주소를 넣으면 켜짐(비어 있으면 외부 요청 0건). 스타일 `assets/css/free-check-v2.css`, 스크립트 `assets/js/free-check-v2.js`, 폰트 `assets/fonts/freecheck-v2-*.woff2`
+- `assets/css/free-check.css`·`assets/js/free-check.js` — 이전 v1 자가진단 (2027-01-02 v2로 교체, 지금은 쓰지 않음)
 - `templates/diagnosis-report.html` — 영업용 정밀 진단 리포트 양식 (A4 4장, 인쇄/PDF용). **비공개 잠금 상태**
 - `assets/img/` — 실제 제작 화면 캡처 (WebP)
 - `assets/fonts/` — Pretendard · Noto Serif KR 서브셋 (woff2)
